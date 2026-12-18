@@ -118,6 +118,7 @@ const PRODUCTS=[
 
  {id:"7up",name:"7UP",color:"#27a443"},
  {id:"dr-pepper-blackberry",name:"Dr Pepper Blackberry",color:"#642d6b"},
+ {id:"dr-pepper-zero-blackberry",name:"Dr Pepper Blackberry Zero Sugar",color:"#41134d"},
  {id:"dr-pepper-strawberries-&-cream",name:"Dr Pepper Strawberries & Cream",color:"#dd7f9c"},
  {id:"dr-pepper-zero-strawberries-&-cream",name:"Dr Pepper Zero Strawberries & Cream",color:"#b88d9d"},
  {id:"coke",name:"Coca-Cola",color:"#e41d2d"},
@@ -254,7 +255,7 @@ PRODUCTS.forEach(p=>{
  const o=document.createElement("option");o.value=p.id;o.textContent=p.name;ps.appendChild(o);
  const bo=document.createElement("option");bo.value=p.id;bo.textContent=p.name;$("backProduct").appendChild(bo);
 });
-const TWELVE_PRODUCTS=new Set(["7up","caffeine-free-diet-pepsi","caffeine-free-pepsi","coke","diet-dr-pepper","diet-mtn-dew","diet-pepsi","dr-pepper","dr-pepper-blackberry","dr-pepper-cherry","dr-pepper-cream-soda","dr-pepper-strawberries-&-cream","dr-pepper-zero","dr-pepper-zero-cherry","dr-pepper-zero-cream-soda","dr-pepper-zero-strawberries-&-cream","mtn-dew","mtn-dew-baja-blast","mtn-dew-code-red","mtn-dew-dirty","mtn-dew-voltage","mtn-dew-zero","mtn-dew-zero-baja-blast","mtn-dew-zero-code-red","pepsi","pepsi-real-sugar","pepsi-wild-cherry","pepsi-zero","pepsi-zero-wild-cherry","mug","mug-zero","crush-orange","crush-grape","crush-zero-orange","starry","starry-zero","pepsi-lto","mtn-dew-lto","dr-pepper-lto","crush-lto","brisk"]);
+const TWELVE_PRODUCTS=new Set(["7up","caffeine-free-diet-pepsi","caffeine-free-pepsi","coke","diet-dr-pepper","diet-mtn-dew","diet-pepsi","dr-pepper","dr-pepper-blackberry","dr-pepper-cherry","dr-pepper-cream-soda","dr-pepper-strawberries-&-cream","dr-pepper-zero","dr-pepper-zero-blackberry","dr-pepper-zero-cherry","dr-pepper-zero-cream-soda","dr-pepper-zero-strawberries-&-cream","mtn-dew","mtn-dew-baja-blast","mtn-dew-code-red","mtn-dew-dirty","mtn-dew-voltage","mtn-dew-zero","mtn-dew-zero-baja-blast","mtn-dew-zero-code-red","pepsi","pepsi-real-sugar","pepsi-wild-cherry","pepsi-zero","pepsi-zero-wild-cherry","mug","mug-zero","crush-orange","crush-grape","crush-zero-orange","starry","starry-zero","pepsi-lto","mtn-dew-lto","dr-pepper-lto","crush-lto","brisk"]);
 function availableForPackage(id,pkg){
  if(pkg==="6pk")return SIXPK_PRODUCTS.has(id);
  if(pkg==="24")return TWENTYFOUR_PRODUCTS.has(id);
