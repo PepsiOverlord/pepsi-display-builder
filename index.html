@@ -83,7 +83,7 @@ h2{font-size:16px;margin:0 0 3px}.sub{font-size:10px;color:#666;margin-bottom:14
 <div class="field"><label>BACK PRODUCT</label><select id="backProduct"></select></div>
 <div class="field"><label>BACK FACINGS</label><input id="backFacings" type="number" min="1" max="24" value="1"></div>
 <div class="field"><label>BACK DEPTH</label><input id="backDepth" type="number" min="1" max="12" value="1"></div>
-<div class="field"><label>BACK DEPTH HEIGHTS (BACK → FRONT)</label><input id="backDepthHeights" type="text" value="11" placeholder="11,10,9"><label class="checkrow" style="margin-top:7px;margin-bottom:0"><input id="backStairStep" type="checkbox"> Stair step automatically</label></div>
+<div class="field"><label>BACK DEPTH HEIGHTS (BACK → FRONT)</label><input id="backDepthHeights" type="text" value="11" placeholder="8,9,10,11"><label class="checkrow" style="margin-top:7px;margin-bottom:0"><input id="backStairStep" type="checkbox"> Stair step automatically</label></div>
 <div class="field"><label>BACK ORIENTATION</label><select id="backOrientation"><option value="long">Long side</option><option value="short">Short side</option></select></div>
 </div>
 <button id="deleteBtn" class="delete">Delete selected stack</button>
@@ -296,7 +296,22 @@ function parseList(id,depthId,fallback){
  while(vals.length<depth) vals.push(vals.length?vals[vals.length-1]:fallback);
  return vals.slice(0,depth);
 }
-function stairValues(start,depth){start=Math.max(1,+start||1);depth=Math.max(1,+depth||1);return Array.from({length:depth},(_,i)=>Math.max(1,start-i));}
+// Back depth values are stored BACK -> FRONT, so the tallest case belongs
+// at the inward end of an automatic staircase, not at the outside back edge.
+function backStairValues(tallest,depth){
+ tallest=Math.max(1,Math.min(15,+tallest||11));depth=Math.max(1,+depth||1);
+ return Array.from({length:depth},(_,i)=>Math.max(1,tallest-(depth-1-i)));
+}
+function backStairTop(heights){
+ const vals=heights.map(v=>parseInt(v,10)).filter(v=>Number.isFinite(v)&&v>0);
+ return vals.length?Math.max(...vals):11;
+}
+function backDepthForStack(s){
+ const hs=Array.isArray(s.backDepthHeights)&&s.backDepthHeights.length?s.backDepthHeights:Array(s.backDepth||1).fill(11);
+ // Also correct automatic staircases in older saved displays; manual lists
+ // are left exactly as stored.
+ return s.backStairStep?backStairValues(backStairTop(hs),s.backDepth||hs.length):hs;
+}
 function applyFrontStair(){
  if(!$("stairStep").checked)return;
  // HEIGHT is the tallest BACK case. Depth heights are stored FRONT -> BACK.
@@ -305,7 +320,12 @@ function applyFrontStair(){
  const vals=Array.from({length:depth},(_,i)=>Math.max(1,tallest-(depth-1-i)));
  $("depthHeights").value=vals.join(",");
 }
-function applyBackStair(){if(!$(`backStairStep`).checked)return;let depth=Math.max(1,+$("backDepth").value||1);let first=parseInt(($("backDepthHeights").value.split(",")[0]||"11").trim())||11;$("backDepthHeights").value=stairValues(first,depth).join(",");}
+function applyBackStair(){
+ if(!$("backStairStep").checked)return;
+ const depth=Math.max(1,+$("backDepth").value||1);
+ const tallest=backStairTop($("backDepthHeights").value.split(","));
+ $("backDepthHeights").value=backStairValues(tallest,depth).join(",");
+}
 function controlsToObject(){
  applyFrontStair();applyBackStair();
  let dh=parseDepthHeights();
@@ -325,7 +345,7 @@ function loadControls(s){
  }
  setCatalogTab("soda");
  $("packageType").value=s.packageType||"12";ps.value=s.product||"pepsi";let dh=s.depthHeights||Array(s.depth||1).fill(s.height||1);$("height").value=s.stairStep?Math.max(...dh):(dh[0]||s.height||1);$("facings").value=s.facings||1;$("depth").value=dh.length;$("depthHeights").value=dh.join(",");$("orientation").value=s.orientation||"long";$("caseHeight").value=s.caseHeight||38;$("stairStep").checked=!!s.stairStep;$("mixedEnabled").checked=!!s.mixedEnabled;$("mixedFrontProduct").value=s.mixedFrontProduct||"diet-pepsi";$("mixedFrontDepth").value=s.mixedFrontDepth||2;toggleMixedFields();
- $("backEnabled").checked=!!s.backEnabled;$("backPackageType").value=s.backPackageType||"12";$("backProduct").value=s.backProduct||s.product||"pepsi";$("backFacings").value=s.backFacings||1;let bdh=s.backDepthHeights||Array(s.backDepth||1).fill(11);$("backDepth").value=bdh.length;$("backDepthHeights").value=bdh.join(",");$("backOrientation").value=s.backOrientation||"short";$("backStairStep").checked=!!s.backStairStep;toggleBackFields();
+ $("backEnabled").checked=!!s.backEnabled;$("backPackageType").value=s.backPackageType||"12";$("backProduct").value=s.backProduct||s.product||"pepsi";$("backFacings").value=s.backFacings||1;let bdh=backDepthForStack(s);$("backDepth").value=bdh.length;$("backDepthHeights").value=bdh.join(",");$("backOrientation").value=s.backOrientation||"short";$("backStairStep").checked=!!s.backStairStep;toggleBackFields();
  selectedProduct=(currentView==="back" ? (s.backProduct||"pepsi") : (s.product||"pepsi"));syncButtons();
 }
 function toggleMixedFields(){$("mixedFields").classList.toggle("disabled",!$("mixedEnabled").checked)}
@@ -480,7 +500,7 @@ function makeStackElement(s,idx,viewOrientation,visibleColumns,productColumns){
  }
  return el;
 }
-function backAsStack(s){return {packageType:s.backPackageType||"12",product:s.backProduct||"mtn-dew",facings:s.backFacings||1,depth:s.backDepth||1,depthHeights:s.backDepthHeights||[11],height:(s.backDepthHeights||[11])[0],orientation:s.backOrientation||"short",caseHeight:s.caseHeight};}
+function backAsStack(s){const hs=backDepthForStack(s);return {packageType:s.backPackageType||"12",product:s.backProduct||"mtn-dew",facings:s.backFacings||1,depth:hs.length,depthHeights:hs,height:hs[0],orientation:s.backOrientation||"short",caseHeight:s.caseHeight};}
 let displayZoom=1;
 function fitBuild(){
  const build=$("build"),stage=$("displayStage"),content=$("stageContent");
@@ -1035,7 +1055,7 @@ $("backPackageType").onchange=()=>{
  if($("backPackageType").value==="6pk" && !SIXPK_PRODUCTS.has($("backProduct").value)) $("backProduct").value="pepsi";
  const h=$("backPackageType").value==="6pk"?8:11;
  const d=Math.max(1,+$("backDepth").value||1);
- $("backDepthHeights").value=$("backStairStep").checked?stairValues(h,d).join(","):Array(d).fill(h).join(",");
+ $("backDepthHeights").value=$("backStairStep").checked?backStairValues(h,d).join(","):Array(d).fill(h).join(",");
  selectedProduct=$("backProduct").value;syncButtons();
  updateBackSelected();
 };
