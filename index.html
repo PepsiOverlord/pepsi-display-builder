@@ -25,7 +25,6 @@ h2{font-size:16px;margin:0 0 3px}.sub{font-size:10px;color:#666;margin-bottom:14
 .stack{touch-action:pan-y}.build img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}.drag-target{box-shadow:inset 5px 0 #1478ff!important;outline:3px dashed #1478ff!important}.drag-source{opacity:.48}.stack{display:flex;align-items:flex-end;gap:0;cursor:pointer;outline-offset:3px}.stack.selected{outline:2px dashed #444}
 .column{display:flex;flex-direction:column-reverse;gap:0}.case{display:block;object-fit:fill;vertical-align:top}.case24box{position:relative;display:block;overflow:hidden;flex:0 0 auto}.case24box img{position:absolute;display:block;max-width:none;max-height:none}
 .right{overflow-y:auto;min-height:0}.right h3{font-size:14px;margin:0 0 12px}.field{margin-bottom:13px}.field label{display:block;font-size:9px;font-weight:bold;margin-bottom:5px}.field input,.field select{width:100%;padding:7px;border:1px solid #ccc;border-radius:5px}
-.delete{width:100%;padding:7px;border:1px solid #e3bcbc;color:#b00000;background:#fff;border-radius:5px;cursor:pointer;margin-top:5px}
 .info{font-size:10px;background:#f5f6f8;padding:9px;border-radius:6px;line-height:1.45;margin-top:12px}
 .counts{font-size:10px;margin-top:18px;border-top:1px solid #ddd;padding-top:12px}.countrow{display:flex;justify-content:space-between;margin:5px 0}.sectionhead{font-size:10px;font-weight:800;margin:16px 0 8px;padding-top:10px;border-top:1px solid #ddd}.checkrow{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;margin-bottom:10px}.checkrow input{width:auto}.backfields.disabled{opacity:.4;pointer-events:none}.back-placeholder{min-width:120px;height:90px;border:2px dashed #aaa;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:10px;color:#666;background:#fafafa;font-size:11px;font-weight:700;text-align:center;cursor:pointer}.back-placeholder.selected{outline:3px solid #111;border-color:#111}
 @media(max-width:820px){
@@ -55,41 +54,29 @@ h2{font-size:16px;margin:0 0 3px}.sub{font-size:10px;color:#666;margin-bottom:14
 <main class="main"><div class="toolbar"><button id="mobileProductsBtn" class="mobile-only">PRODUCTS</button><button id="frontBtn" class="active">FRONT SIDE</button><button id="leftBtn">LEFT SIDE</button><button id="rightBtn">RIGHT SIDE</button><button id="backBtn">BACKSIDE</button><button id="addBtn">+ Add stack</button><button id="reverseFlowBtn" type="button" title="Reverse front and backside stack order">⇄ Reverse Flow</button><button id="deleteTopBtn">Delete selected</button><button id="clearBtn">Clear</button><button id="exportBtn">Preview Display</button><button id="libraryBtn" type="button">Display Library ▾</button><label class="zoom-tools">Display zoom <input id="displayZoom" type="range" min="100" max="250" step="10" value="100"><output id="displayZoomValue">100%</output></label><button id="mobileSettingsBtn" class="mobile-only">SETTINGS</button></div>
 <div class="stage" id="displayStage"><div class="stage-content" id="stageContent"><div class="stage-title" id="viewTitle">Front view</div><div id="build" class="build"></div><div class="floor"></div></div></div></main>
 <aside class="right"><div id="gatoradeSettings" hidden>
-<h3>Gatorade stack settings</h3>
+<h3 id="gatoradeSettingsTitle">Front Gatorade stack settings</h3>
 <div class="field"><label>PACKAGE</label><select id="gatoradePackageType"><option value="8">8-Pack</option></select></div>
 <div class="field"><label>PRODUCT</label><select id="gatoradeProductSelect"></select></div>
 <div class="field"><label>ORIENTATION</label><select id="gatoradeOrientation"><option value="long">Long side</option><option value="short">Short side</option></select></div>
-<div class="field"><label>HEIGHT (CASES)</label><input id="gatoradeHeight" type="number" min="1" max="15" value="6"></div><div class="field"><label>FACINGS</label><input id="gatoradeFacings" type="number" min="1" max="8" value="1"></div><div class="field"><label>DEPTH</label><input id="gatoradeDepth" type="number" min="1" max="8" value="1"></div><label class="checkrow"><input id="gatoradeStairStep" type="checkbox"> Stair step automatically</label><div class="info">Each case layer = three 8-packs (24 bottles). Long case face: 3 short-side images. Short case face: 1 long-side image.</div>
-</div><div id="sodaSettings"><h3>Stack settings</h3>
+<div class="field"><label>HEIGHT (UNITS)</label><input id="gatoradeHeight" type="number" min="1" max="15" value="6"></div><div class="field"><label>FACINGS</label><input id="gatoradeFacings" type="number" min="1" max="8" value="1"></div><div class="field"><label>DEPTH</label><input id="gatoradeDepth" type="number" min="1" max="8" value="1"></div><label class="checkrow"><input id="gatoradeStairStep" type="checkbox"> Stair step automatically</label><div class="info">Each case layer = three 8-packs (24 bottles). Long case face: 3 short-side images. Short case face: 1 long-side image.</div>
+</div><div id="sodaSettings"><h3 id="stackSettingsTitle">Front stack settings</h3>
 <div class="field"><label>PACKAGE</label><select id="packageType"><option value="12">12-Pack</option><option value="24">24-Pack Slab</option><option value="6pk">6-Pack .5L Shell</option></select></div>
 <div class="field"><label>PRODUCT</label><select id="productSelect"></select></div>
-<div class="field"><label>HEIGHT (CASES)</label><input id="height" type="number" min="1" max="15" value="11"></div>
+<div class="field"><label>HEIGHT (UNITS)</label><input id="height" type="number" min="1" max="15" value="11"></div>
 <div class="field"><label>FACINGS</label><input id="facings" type="number" min="1" max="8" value="1"></div>
 <div class="field"><label>DEPTH</label><input id="depth" type="number" min="1" max="8" value="1"></div>
-<div class="field"><label>DEPTH HEIGHTS (FRONT → BACK; LOW → HIGH)</label><input id="depthHeights" type="text" value="11" placeholder="11,10,9,8,7"><label class="checkrow" style="margin-top:7px;margin-bottom:0"><input id="stairStep" type="checkbox"> Stair step automatically</label></div>
+<div class="field"><label id="depthHeightsLabel">DEPTH HEIGHTS (FRONT → BACK)</label><input id="depthHeights" type="text" value="11" placeholder="8,9,10,11"><label class="checkrow" style="margin-top:7px;margin-bottom:0"><input id="stairStep" type="checkbox"> Stair step automatically</label></div>
 <div class="sectionhead">MIXED DEPTH ROW</div>
 <label class="checkrow"><input id="mixedEnabled" type="checkbox"> Mix two products in this row</label>
 <div id="mixedFields" class="backfields disabled">
-<div class="field"><label>FRONT PRODUCT</label><select id="mixedFrontProduct"></select></div>
-<div class="field"><label>FRONT PRODUCT DEPTH (OF TOTAL DEPTH)</label><input id="mixedFrontDepth" type="number" min="1" max="12" value="2"></div>
+<div class="field"><label id="mixedProductLabel">FRONT PRODUCT</label><select id="mixedFrontProduct"></select></div>
+<div class="field"><label id="mixedDepthLabel">FRONT PRODUCT DEPTH (OF TOTAL DEPTH)</label><input id="mixedFrontDepth" type="number" min="1" max="12" value="2"></div>
 
 </div>
 <div class="field"><label>ORIENTATION</label><select id="orientation"><option value="long">Long side</option><option value="short">Short side</option></select></div>
 <div class="field"><label>CASE HEIGHT (SCREEN PX)</label><input id="caseHeight" type="number" min="15" max="100" value="38"></div>
-<div class="sectionhead">BACK SECTION — SAME PHYSICAL ROW</div>
-<label class="checkrow"><input id="backEnabled" type="checkbox"> Add product from backside</label>
-<div id="backFields" class="backfields disabled">
-<div class="field"><label>BACK PACKAGE</label><select id="backPackageType"><option value="12">12-Pack</option><option value="24">24-Pack Slab</option><option value="6pk">6-Pack .5L Shell</option></select></div>
-<div class="field"><label>BACK PRODUCT</label><select id="backProduct"></select></div>
-<div class="field"><label>BACK FACINGS</label><input id="backFacings" type="number" min="1" max="24" value="1"></div>
-<div class="field"><label>BACK DEPTH</label><input id="backDepth" type="number" min="1" max="12" value="1"></div>
-<div class="field"><label>BACK DEPTH HEIGHTS (BACK → FRONT)</label><input id="backDepthHeights" type="text" value="11" placeholder="8,9,10,11"><label class="checkrow" style="margin-top:7px;margin-bottom:0"><input id="backStairStep" type="checkbox"> Stair step automatically</label></div>
-<div class="field"><label>BACK ORIENTATION</label><select id="backOrientation"><option value="long">Long side</option><option value="short">Short side</option></select></div>
-</div>
-<button id="deleteBtn" class="delete">Delete selected stack</button>
-
-<div id="counts" class="counts"></div>
-</div></aside><div id="mobileScrim" class="mobile-scrim"></div></div>
+</div><div id="counts" class="counts"></div>
+</aside><div id="mobileScrim" class="mobile-scrim"></div></div>
 <div id="exportOverlay" class="export-overlay" hidden style="display:none" role="dialog" aria-modal="true" aria-label="Preview display image"><div class="export-dialog"><h3>Preview display</h3><p style="font-size:13px;color:#555">Select the views to include. The preview updates automatically. Overhead uses 24-pack top artwork from the assets folder.</p><div id="exportChoices"></div><div id="exportStatus" class="export-status" aria-live="polite"></div><div id="exportPreviewWrap" class="export-preview-wrap"><img id="exportPreviewImage" alt="Preview of the combined display views" hidden></div><div class="export-actions"><button id="exportZoom" type="button">Zoom in</button><button id="exportCopy" type="button" disabled>Copy image</button><button id="exportShare" type="button" hidden disabled>Share / Save</button><button id="exportCancel" type="button">Close Preview</button><button id="exportDownload" class="primary" type="button" disabled>Save PNG</button></div></div></div>
 <div id="libraryOverlay" class="library-overlay" hidden role="dialog" aria-modal="true" aria-label="Display Library"><div class="library-dialog"><h3>Display Library</h3><p>Open a prebuilt display to edit your own copy. Changes never overwrite the original template.</p><label for="librarySelect">Available templates</label><select id="librarySelect"></select><div class="library-actions"><button id="libraryLoad" class="primary" type="button">Open selected display</button><button id="libraryClose" type="button">Close</button></div><div class="library-divider"></div><h3>Template management</h3><p>Save your current build as a template in this browser. To publish it for everyone, download the library file and upload it to the root of your GitHub Pages project as <strong>display-library.json</strong>. Existing published templates are included in the download.</p><label for="libraryName">Template name</label><input id="libraryName" type="text" maxlength="100" placeholder="e.g. Kroger Holiday 12-Pack"><div class="library-actions"><button id="librarySave" type="button">Save current build</button><button id="libraryExport" type="button">Download library for GitHub</button><button id="libraryImport" type="button">Import library file</button><input id="libraryFile" type="file" accept=".json,application/json" hidden></div><div id="libraryStatus" class="library-note" aria-live="polite"></div></div></div>
 <script>
@@ -164,7 +151,7 @@ gatoradeList.appendChild(gatoradeHint);
 const gatoradeButtons=new Map();
 const gatoradeProductSelect=document.getElementById("gatoradeProductSelect");
 GATORADE_PRODUCTS.forEach(p=>{const option=document.createElement("option");option.value=p.id;option.textContent=p.name;gatoradeProductSelect.appendChild(option);});
-let selectedGatorade=GATORADE_PRODUCTS[0].id;
+let selectedGatorade=GATORADE_PRODUCTS[0].id, gatoradeCaseHeight=38;
 let activeCatalog="soda";
 for(const [heading,subset] of [
  ["Gatorade",GATORADE_PRODUCTS.filter(p=>!p.id.startsWith("zero-"))],
@@ -177,13 +164,13 @@ for(const [heading,subset] of [
   const button=document.createElement("button");button.type="button";button.className="prod";
   button.style.setProperty("--c",p.color);button.textContent=p.name;
   button.title=`${gatoradeAsset(p.id,"long")} / ${gatoradeAsset(p.id,"short")}`;
-  button.onclick=()=>{selectedGatorade=p.id;gatoradeProductSelect.value=p.id;syncGatoradeButtons();if(selectedIndex>=0 && stacks[selectedIndex].packageType==="8"){stacks[selectedIndex].product=p.id;render();}};
+  button.onclick=()=>{selectedGatorade=p.id;gatoradeProductSelect.value=p.id;syncGatoradeButtons();updateSelected();};
   items.appendChild(button);gatoradeButtons.set(p.id,button);
  }
  group.append(summary,items);gatoradeList.appendChild(group);
 }
 function syncGatoradeButtons(){gatoradeButtons.forEach((b,id)=>b.classList.toggle("active",id===selectedGatorade));}
-gatoradeProductSelect.onchange=()=>{selectedGatorade=gatoradeProductSelect.value;syncGatoradeButtons();if(selectedIndex>=0 && stacks[selectedIndex].packageType==="8"){stacks[selectedIndex].product=selectedGatorade;render();}};
+gatoradeProductSelect.onchange=()=>{selectedGatorade=gatoradeProductSelect.value;syncGatoradeButtons();updateSelected();};
 syncGatoradeButtons();
 function setCatalogTab(tab){
  const isGatorade=tab==="gatorade";
@@ -196,8 +183,11 @@ function setCatalogTab(tab){
   const btn=document.getElementById(id);btn.classList.toggle("active",active);btn.setAttribute("aria-pressed",String(active));
  }
 }
-document.getElementById("sodaTab").onclick=()=>setCatalogTab("soda");
-document.getElementById("gatoradeTab").onclick=()=>setCatalogTab("gatorade");
+function chooseCatalog(tab){
+ if(tab!==activeCatalog){selectedIndex=-1;setCatalogTab(tab);render();}
+}
+document.getElementById("sodaTab").onclick=()=>chooseCatalog("soda");
+document.getElementById("gatoradeTab").onclick=()=>chooseCatalog("gatorade");
 const STANDARD={long:{w:1515,h:471},short:{w:460,h:471}};
 const TWENTYFOUR={long:{w:2200,h:733},short:{w:1260,h:733}};
 const TWENTYFOUR_PRODUCTS=new Set(["diet-dr-pepper","diet-mtn-dew","diet-pepsi","dr-pepper","dr-pepper-zero","mtn-dew","mtn-dew-baja-blast","mtn-dew-zero","pepsi","pepsi-wild-cherry","pepsi-zero"]);
@@ -208,7 +198,7 @@ const SIXPK_DIMENSIONS={long:{inches:22},short:{inches:15},heightInches:10.5};
 // Approximate 12-pack layer height establishes one scale for all packages.
 const TWELVEPACK_HEIGHT_INCHES=5;
 const SIXPK_PRODUCTS=new Set(["diet-dr-pepper","diet-mtn-dew","diet-pepsi","dr-pepper","mtn-dew","pepsi"]);
-let selectedProduct="pepsi", selectedIndex=-1, stacks=[], currentView="front";
+let selectedProduct="pepsi", selectedIndex=-1, stacks=[], currentView="front", editorSide="front";
 const $=id=>document.getElementById(id), products=$("products"), ps=$("productSelect");
 // Organize the sidebar by parent brand without changing product IDs or assets.
 const PRODUCT_GROUPS=[
@@ -246,14 +236,13 @@ PRODUCT_GROUPS.forEach((group,groupIndex)=>{
  members.forEach(p=>{
   const b=document.createElement("button");b.type="button";b.className="prod";
   b.style.setProperty("--c",p.color);b.textContent=p.name;
-  b.onclick=()=>{selectedProduct=p.id;syncButtons();if(currentView==="back"){$("backProduct").value=p.id;if(selectedIndex>=0){const s=stacks[selectedIndex];s.backEnabled=true;s.backProduct=p.id;$("backEnabled").checked=true;toggleBackFields();render();}}else{ps.value=p.id;if(selectedIndex>=0){stacks[selectedIndex].product=p.id;render();}}};
+  b.onclick=()=>{ps.value=p.id;selectedProduct=p.id;syncButtons();updateSelected();};
   items.appendChild(b);productButtons.set(p.id,b);productGroupById.set(p.id,section);
  });
 });
 // Keep the existing settings dropdowns and mixed-depth product choices intact.
 PRODUCTS.forEach(p=>{
  const o=document.createElement("option");o.value=p.id;o.textContent=p.name;ps.appendChild(o);
- const bo=document.createElement("option");bo.value=p.id;bo.textContent=p.name;$("backProduct").appendChild(bo);
 });
 const TWELVE_PRODUCTS=new Set(["7up","caffeine-free-diet-pepsi","caffeine-free-pepsi","coke","diet-dr-pepper","diet-mtn-dew","diet-pepsi","dr-pepper","dr-pepper-blackberry","dr-pepper-cherry","dr-pepper-cream-soda","dr-pepper-strawberries-&-cream","dr-pepper-zero","dr-pepper-zero-blackberry","dr-pepper-zero-cherry","dr-pepper-zero-cream-soda","dr-pepper-zero-strawberries-&-cream","mtn-dew","mtn-dew-baja-blast","mtn-dew-code-red","mtn-dew-dirty","mtn-dew-voltage","mtn-dew-zero","mtn-dew-zero-baja-blast","mtn-dew-zero-code-red","pepsi","pepsi-real-sugar","pepsi-wild-cherry","pepsi-zero","pepsi-zero-wild-cherry","mug","mug-zero","crush-orange","crush-grape","crush-zero-orange","starry","starry-zero","pepsi-lto","mtn-dew-lto","dr-pepper-lto","crush-lto","brisk"]);
 function availableForPackage(id,pkg){
@@ -262,8 +251,12 @@ function availableForPackage(id,pkg){
  return true;
 }
 function refreshProductSidebar(){
- const pkg=currentView==="back"?$("backPackageType").value:$("packageType").value;
+ const pkg=$("packageType").value;
  productButtons.forEach((b,id)=>{b.hidden=!availableForPackage(id,pkg);});
+ for(const select of [ps,$("mixedFrontProduct")]){
+  for(const opt of select.options)opt.disabled=!availableForPackage(opt.value,pkg);
+  if(!availableForPackage(select.value,pkg))select.value="pepsi";
+ }
  products.querySelectorAll(".product-group").forEach(group=>{
   group.hidden=![...group.querySelectorAll(".prod")].some(b=>!b.hidden);
  });
@@ -290,12 +283,6 @@ function parseDepthHeights(){
  while(vals.length<depth) vals.push(vals.length?vals[vals.length-1]:fallback);
  return vals.slice(0,depth);
 }
-function parseList(id,depthId,fallback){
- const depth=Math.max(1,+$(depthId).value||1);
- let vals=$(id).value.split(",").map(v=>Math.max(1,Math.min(15,parseInt(v.trim())||0))).filter(Boolean);
- while(vals.length<depth) vals.push(vals.length?vals[vals.length-1]:fallback);
- return vals.slice(0,depth);
-}
 // Back depth values are stored BACK -> FRONT, so the tallest case belongs
 // at the inward end of an automatic staircase, not at the outside back edge.
 function backStairValues(tallest,depth){
@@ -312,87 +299,87 @@ function backDepthForStack(s){
  // are left exactly as stored.
  return s.backStairStep?backStairValues(backStairTop(hs),s.backDepth||hs.length):hs;
 }
-function applyFrontStair(){
+function applyStair(){
  if(!$("stairStep").checked)return;
- // HEIGHT is the tallest BACK case. Depth heights are stored FRONT -> BACK.
+ // Shared editor always uses outside -> center. Both staircases climb inward.
  const depth=Math.max(1,+$("depth").value||1);
  const tallest=Math.max(1,+$("height").value||1);
- const vals=Array.from({length:depth},(_,i)=>Math.max(1,tallest-(depth-1-i)));
- $("depthHeights").value=vals.join(",");
-}
-function applyBackStair(){
- if(!$("backStairStep").checked)return;
- const depth=Math.max(1,+$("backDepth").value||1);
- const tallest=backStairTop($("backDepthHeights").value.split(","));
- $("backDepthHeights").value=backStairValues(tallest,depth).join(",");
+ $("depthHeights").value=backStairValues(tallest,depth).join(",");
 }
 function controlsToObject(){
- applyFrontStair();applyBackStair();
- let dh=parseDepthHeights();
- let bdh=parseList("backDepthHeights","backDepth",11);
- return {frontEnabled:true,packageType:$("packageType").value,product:ps.value,height:$("stairStep").checked?Math.max(...dh):dh[0],facings:Math.max(1,+$("facings").value||1),depth:dh.length,depthHeights:dh,orientation:$("orientation").value,caseHeight:+$("caseHeight").value||38,
- mixedEnabled:$("mixedEnabled").checked,mixedFrontProduct:$("mixedFrontProduct").value,mixedFrontDepth:Math.max(1,+$("mixedFrontDepth").value||2),stairStep:$("stairStep").checked,backStairStep:$("backStairStep").checked,backEnabled:$("backEnabled").checked,backPackageType:$("backPackageType").value,backProduct:$("backProduct").value||"mtn-dew",backFacings:Math.max(1,+$("backFacings").value||1),backDepth:bdh.length,backDepthHeights:bdh,backOrientation:$("backOrientation").value};
+ applyStair();
+ const dh=parseDepthHeights();
+ return {packageType:$("packageType").value,product:ps.value||"pepsi",height:$("stairStep").checked?Math.max(...dh):dh[0],facings:Math.max(1,+$("facings").value||1),depth:dh.length,depthHeights:dh,orientation:$("orientation").value,caseHeight:+$("caseHeight").value||38,
+ mixedEnabled:$("mixedEnabled").checked,mixedFrontProduct:$("mixedFrontProduct").value||"pepsi",mixedFrontDepth:Math.max(1,+$("mixedFrontDepth").value||2),stairStep:$("stairStep").checked};
 }
-function loadControls(s){
+function hasSection(s,side=editorSide){return !!s&&(side==="back"?!!s.backEnabled:s.frontEnabled!==false);}
+function sectionForEditor(s){return hasSection(s)?(editorSide==="back"?backAsStack(s):s):null;}
+function writeSection(row,section,side=editorSide){
+ if(side==="back"){
+  // Keep the established saved-display schema; new back-only options are additive.
+  Object.assign(row,{backEnabled:true,backPackageType:section.packageType,backProduct:section.product,backFacings:section.facings,backDepth:section.depth,backDepthHeights:[...section.depthHeights],backOrientation:section.orientation,backCaseHeight:section.caseHeight,backStairStep:!!section.stairStep,backMixedEnabled:!!section.mixedEnabled,backMixedFrontProduct:section.mixedFrontProduct||section.product,backMixedFrontDepth:section.mixedFrontDepth||2});
+ }else{
+  // Legacy attached rows shared the front case scale. Preserve the old back
+  // scale before any front edit makes the two independent.
+  if(row.backEnabled&&!row.backCaseHeight)row.backCaseHeight=row.caseHeight||38;
+  Object.assign(row,section,{frontEnabled:true,depthHeights:[...section.depthHeights]});
+ }
+ return row;
+}
+function updateEditorLabels(){
+ const back=editorSide==="back", face=back?"Back":"Front";
+ $("stackSettingsTitle").textContent=face+" stack settings";
+ $("gatoradeSettingsTitle").textContent=face+" Gatorade stack settings";
+ $("depthHeightsLabel").textContent=back?"DEPTH HEIGHTS (BACK → FRONT)":"DEPTH HEIGHTS (FRONT → BACK)";
+ $("mixedProductLabel").textContent=back?"BACK PRODUCT":"FRONT PRODUCT";
+ $("mixedDepthLabel").textContent=(back?"BACK":"FRONT")+" PRODUCT DEPTH (OF TOTAL DEPTH)";
+ $("addBtn").textContent=back?"+ Add backside stack":"+ Add stack";
+}
+function loadControls(row){
+ const s=sectionForEditor(row);if(!s)return;
  if(s.packageType==="8"){
-  setCatalogTab("gatorade");selectedGatorade=s.product;gatoradeProductSelect.value=s.product;
+  setCatalogTab("gatorade");selectedGatorade=s.product;gatoradeProductSelect.value=s.product;gatoradeCaseHeight=s.caseHeight||38;
   $("gatoradeOrientation").value=s.orientation||"long";
   $("gatoradeHeight").value=s.stairStep?Math.max(...(s.depthHeights||[s.height||6])):(s.height||6);
   $("gatoradeFacings").value=s.facings||1;
   $("gatoradeDepth").value=s.depth||1;
-   $("gatoradeStairStep").checked=!!s.stairStep;
+  $("gatoradeStairStep").checked=!!s.stairStep;
   syncGatoradeButtons();return;
  }
  setCatalogTab("soda");
- $("packageType").value=s.packageType||"12";ps.value=s.product||"pepsi";let dh=s.depthHeights||Array(s.depth||1).fill(s.height||1);$("height").value=s.stairStep?Math.max(...dh):(dh[0]||s.height||1);$("facings").value=s.facings||1;$("depth").value=dh.length;$("depthHeights").value=dh.join(",");$("orientation").value=s.orientation||"long";$("caseHeight").value=s.caseHeight||38;$("stairStep").checked=!!s.stairStep;$("mixedEnabled").checked=!!s.mixedEnabled;$("mixedFrontProduct").value=s.mixedFrontProduct||"diet-pepsi";$("mixedFrontDepth").value=s.mixedFrontDepth||2;toggleMixedFields();
- $("backEnabled").checked=!!s.backEnabled;$("backPackageType").value=s.backPackageType||"12";$("backProduct").value=s.backProduct||s.product||"pepsi";$("backFacings").value=s.backFacings||1;let bdh=backDepthForStack(s);$("backDepth").value=bdh.length;$("backDepthHeights").value=bdh.join(",");$("backOrientation").value=s.backOrientation||"short";$("backStairStep").checked=!!s.backStairStep;toggleBackFields();
- selectedProduct=(currentView==="back" ? (s.backProduct||"pepsi") : (s.product||"pepsi"));syncButtons();
+ const dh=s.depthHeights||Array(s.depth||1).fill(s.height||1);
+ $("packageType").value=s.packageType||"12";ps.value=s.product||"pepsi";
+ $("height").value=s.stairStep?Math.max(...dh):(dh[0]||s.height||1);
+ $("facings").value=s.facings||1;$("depth").value=dh.length;$("depthHeights").value=dh.join(",");
+ $("orientation").value=s.orientation||"long";$("caseHeight").value=s.caseHeight||38;
+ $("stairStep").checked=!!s.stairStep;$("mixedEnabled").checked=!!s.mixedEnabled;
+ $("mixedFrontProduct").value=s.mixedFrontProduct||"diet-pepsi";$("mixedFrontDepth").value=s.mixedFrontDepth||2;
+ toggleMixedFields();selectedProduct=ps.value;syncButtons();
 }
 function toggleMixedFields(){$("mixedFields").classList.toggle("disabled",!$("mixedEnabled").checked)}
-function toggleBackFields(){$("backFields").classList.toggle("disabled",!$("backEnabled").checked)}
 function gatoradeDepthHeights(height,depth,stairStep){
  const h=Math.max(1,Math.min(15,+height||6)),d=Math.max(1,Math.min(8,+depth||1));
  return Array.from({length:d},(_,i)=>stairStep?Math.max(1,h-(d-1-i)):h);
 }
-function addGatoradeStack(){
- const prev=stacks[selectedIndex];
- const s={frontEnabled:true,packageType:"8",product:selectedGatorade,
-  height:Math.max(1,+$("gatoradeHeight").value||6),facings:Math.max(1,+$("gatoradeFacings").value||1),
-  depth:Math.max(1,+$("gatoradeDepth").value||1),orientation:$("gatoradeOrientation").value,
-  caseHeight:prev?.caseHeight||38,backEnabled:false,stairStep:$("gatoradeStairStep").checked};
- s.depthHeights=gatoradeDepthHeights(s.height,s.depth,s.stairStep);
- const at=selectedIndex>=0?selectedIndex+1:stacks.length;
- stacks.splice(at,0,s);selectedIndex=at;render();
+function gatoradeControlsToObject(){
+ const height=Math.max(1,+$("gatoradeHeight").value||6),depth=Math.max(1,+$("gatoradeDepth").value||1),stairStep=$("gatoradeStairStep").checked;
+ return {packageType:"8",product:gatoradeProductSelect.value||selectedGatorade,height,facings:Math.max(1,+$("gatoradeFacings").value||1),depth,depthHeights:gatoradeDepthHeights(height,depth,stairStep),orientation:$("gatoradeOrientation").value,caseHeight:gatoradeCaseHeight,stairStep,mixedEnabled:false};
 }
-function addStack(){
- // The visible settings panel is the source of truth for every new stack.
- // Read fresh arrays from the controls, never inherit stale settings from a
- // neighboring stack or restore defaults after adding.
- const s=controlsToObject();
- const insertAt=selectedIndex>=0?selectedIndex+1:stacks.length;
- stacks.splice(insertAt,0,s);
- selectedIndex=insertAt;
- selectedProduct=s.product;
- syncButtons();
+function readEditor(){return activeCatalog==="gatorade"?gatoradeControlsToObject():controlsToObject();}
+function addForCurrentView(){
+ // The form remains sticky across adds and face switches. A backside stack is
+ // a distinct logical section; it never silently modifies an existing front.
+ const section=readEditor(), isBack=editorSide==="back";
+ const row=isBack?writeSection({frontEnabled:false,backEnabled:true,packageType:"12",product:"pepsi",facings:1,depth:1,height:1,depthHeights:[1],orientation:"long",caseHeight:section.caseHeight},section):writeSection({backEnabled:false},section);
+ const insertAt=isBack?(selectedIndex>=0?selectedIndex:0):(selectedIndex>=0?selectedIndex+1:stacks.length);
+ stacks.splice(insertAt,0,row);selectedIndex=insertAt;
+ if(activeCatalog==="gatorade"){selectedGatorade=section.product;syncGatoradeButtons();}else{selectedProduct=section.product;syncButtons();}
  render();
 }
 function updateSelected(){
- if(selectedIndex<0)return;
- const s=stacks[selectedIndex];
- if(currentView==="back"){
-   applyBackStair();
-   const bdh=parseList("backDepthHeights","backDepth",11);
-   s.backEnabled=$("backEnabled").checked;
-   s.backPackageType=$("backPackageType").value;
-   s.backProduct=$("backProduct").value||s.backProduct||s.product||"pepsi";
-   s.backFacings=Math.max(1,+$("backFacings").value||1);
-   s.backDepth=bdh.length;s.backDepthHeights=bdh;s.backOrientation=$("backOrientation").value;s.backStairStep=$("backStairStep").checked;
- }else{
-   applyFrontStair();
-   const dh=parseDepthHeights();
-   s.packageType=$("packageType").value;s.product=ps.value;s.height=($("stairStep").checked?Math.max(...dh):dh[0]);s.facings=Math.max(1,+$("facings").value||1);s.depth=dh.length;s.depthHeights=dh;s.orientation=$("orientation").value;s.caseHeight=+$("caseHeight").value||38;s.stairStep=$("stairStep").checked;s.mixedEnabled=$("mixedEnabled").checked;s.mixedFrontProduct=$("mixedFrontProduct").value;s.mixedFrontDepth=Math.max(1,+$("mixedFrontDepth").value||1);
- }
- render();
+ const row=stacks[selectedIndex],s=sectionForEditor(row);if(!s)return;
+ if((s.packageType==="8")!==(activeCatalog==="gatorade"))return;
+ writeSection(row,readEditor());render();
 }
 function caseMetrics(s,viewOrientation){
  if(s.packageType==="8"){
@@ -500,7 +487,8 @@ function makeStackElement(s,idx,viewOrientation,visibleColumns,productColumns){
  }
  return el;
 }
-function backAsStack(s){const hs=backDepthForStack(s);return {packageType:s.backPackageType||"12",product:s.backProduct||"mtn-dew",facings:s.backFacings||1,depth:hs.length,depthHeights:hs,height:hs[0],orientation:s.backOrientation||"short",caseHeight:s.caseHeight};}
+function backAsStack(s){const hs=backDepthForStack(s);return {packageType:s.backPackageType||"12",product:s.backProduct||"mtn-dew",facings:s.backFacings||1,depth:hs.length,depthHeights:hs,height:hs[0],orientation:s.backOrientation||"short",caseHeight:s.backCaseHeight||s.caseHeight||38,stairStep:!!s.backStairStep,mixedEnabled:!!s.backMixedEnabled,mixedFrontProduct:s.backMixedFrontProduct||s.backProduct||"mtn-dew",mixedFrontDepth:s.backMixedFrontDepth||2};}
+function productAtDepth(section,i){return section.mixedEnabled&&i<(section.mixedFrontDepth||1)?section.mixedFrontProduct:section.product;}
 let displayZoom=1;
 function fitBuild(){
  const build=$("build"),stage=$("displayStage"),content=$("stageContent");
@@ -537,7 +525,7 @@ function render(){
    stacks.forEach((s,idx)=>{
      if(s.frontEnabled===false)return;
      const dh=s.depthHeights||[s.height];
-     if(s.mixedEnabled && dh.length>1){
+     if(s.mixedEnabled){
        // A front-facing camera sees the nearest product, plus taller cases
        // behind it above the front stack. Render back-to-front in one footprint.
        const {caseW,displayH}=caseMetrics(s,s.orientation);
@@ -552,7 +540,7 @@ function render(){
        lane.onclick=e=>{e.stopPropagation();selectedIndex=idx;loadControls(stacks[idx]);render()};
        // Paint furthest first, nearest last. Each layer shares the same bottom.
        for(let d=dh.length-1;d>=0;d--){
-         const product=d<Math.min(dh.length,s.mixedFrontDepth||1)?s.mixedFrontProduct:s.product;
+         const product=productAtDepth(s,d);
          const layer=makeStackElement({...s,product,height:dh[d]},idx,s.orientation,s.facings);
          layer.classList.remove("selected");layer.style.outline="none";
          layer.style.position="absolute";layer.style.left="0";layer.style.bottom="0";
@@ -578,7 +566,7 @@ function render(){
      lane.dataset.stackIndex=String(idx);
      lane.onclick=e=>{e.stopPropagation();selectedIndex=idx;loadControls(stacks[idx]);render()};
      for(let d=dh.length-1;d>=0;d--){
-       const layer=makeStackElement({...b,height:dh[d]},idx,b.orientation,b.facings);
+       const layer=makeStackElement({...b,product:productAtDepth(b,d),height:dh[d]},idx,b.orientation,b.facings);
        layer.classList.remove("selected");layer.style.outline="none";
        layer.style.position="absolute";layer.style.left="0";layer.style.bottom="0";
        layer.style.zIndex=String(dh.length-d);layer.onclick=null;
@@ -614,7 +602,7 @@ function render(){
        const ori=s.orientation==="long"?"short":"long";
        const m=caseMetrics(s,ori);
        const hs=(s.depthHeights||[s.height]).slice(); // FRONT -> inward
-       frontParts.push({idx,s,ori,m,hs,prods:hs.map((_,i)=>s.mixedEnabled && i<Math.min(hs.length,s.mixedFrontDepth||1)?s.mixedFrontProduct:s.product),facings:Math.max(1,+s.facings||1)});
+       frontParts.push({idx,s,ori,m,hs,prods:hs.map((_,i)=>productAtDepth(s,i)),facings:Math.max(1,+s.facings||1)});
        frontSpan=Math.max(frontSpan,m.caseW*hs.length);
        maxH=Math.max(maxH,m.displayH*Math.max(...hs));
      }
@@ -623,7 +611,7 @@ function render(){
        const ori=b.orientation==="long"?"short":"long";
        const m=caseMetrics(b,ori);
        const hs=(b.depthHeights||[b.height]).slice(); // BACK -> inward
-       backParts.push({idx,s:b,ori,m,hs,facings:Math.max(1,+b.facings||1)});
+       backParts.push({idx,s:b,ori,m,hs,prods:hs.map((_,i)=>productAtDepth(b,i)),facings:Math.max(1,+b.facings||1)});
        backSpan=Math.max(backSpan,m.caseW*hs.length);
        maxH=Math.max(maxH,m.displayH*Math.max(...hs));
      }
@@ -727,7 +715,7 @@ function render(){
 
  // Four-view PNG export: render the existing geometry, not an AI approximation.
  const EXPORT_VIEWS=[{id:"overhead",title:"Overhead (24-packs)"},{id:"front",title:"Front side",btn:"frontBtn"},{id:"right",title:"Right side",btn:"rightBtn"},{id:"back",title:"Backside",btn:"backBtn"},{id:"left",title:"Left side",btn:"leftBtn"}];
- function hasViewContent(id){return id==="overhead"?stacks.some(s=>s.packageType==="24"||s.backEnabled&&s.backPackageType==="24"):id==="back"?stacks.some(s=>s.backEnabled):id==="front"?stacks.some(s=>s.frontEnabled!==false):stacks.some(s=>s.frontEnabled!==false||s.backEnabled)}
+ function hasViewContent(id){return id==="overhead"?stacks.some(s=>s.frontEnabled!==false&&s.packageType==="24"||s.backEnabled&&s.backPackageType==="24"):id==="back"?stacks.some(s=>s.backEnabled):id==="front"?stacks.some(s=>s.frontEnabled!==false):stacks.some(s=>s.frontEnabled!==false||s.backEnabled)}
    let previewBlob=null, previewUrl=null, previewSequence=0, previewBusy=false;
   function clearPreviewUrl(){if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}}
   function closePreview(){previewSequence++;$("exportOverlay").hidden=true;$("exportOverlay").style.display="none";clearPreviewUrl();previewBlob=null;$("exportPreviewImage").hidden=true;$("exportPreviewImage").removeAttribute("src");$("exportDownload").disabled=true;$("exportCopy").disabled=true;$("exportShare").disabled=true;}
@@ -819,7 +807,7 @@ async function exportCaptureOverhead(){
       const hs=s.depthHeights||[s.height||1];
       for(let f=0;f<(s.facings||1);f++){
         for(let d=0;d<hs.length;d++){
-          const id=s.mixedEnabled&&d<(s.mixedFrontDepth||1)?s.mixedFrontProduct:s.product;
+          const id=productAtDepth(s,d);
           units.push({x:x+f*face,y:d*deep,w:face,h:deep,id,orientation:s.orientation,section:"front"});
         }
       }
@@ -830,24 +818,23 @@ async function exportCaptureOverhead(){
       x+=(s.facings||1)*caseMetrics({...s,caseHeight:baseHeight},s.orientation).caseW;
     }
   }
-  // Back sections share the same left/right physical rows and extend from
-  // the far end of the front section, rather than forming another row.
+  // Back sections use the visible back-face row widths, in physical left-to-right
+  // order, and extend beyond the front section.
   let rowX=0;
   for(const s of stacks){
-    const frontWidth=(s.facings||1)*(s.packageType==="24"?overheadFace(s.orientation):caseMetrics({...s,caseHeight:baseHeight},s.orientation).caseW);
-    if(s.backEnabled&&s.backPackageType==="24"){
-      const b=backAsStack(s);
-      const face=overheadFace(b.orientation);
+    if(!s.backEnabled)continue;
+    const b=backAsStack(s), hs=b.depthHeights||[b.height||1];
+    const face=b.packageType==="24"?overheadFace(b.orientation):caseMetrics({...b,caseHeight:baseHeight},b.orientation).caseW;
+    if(b.packageType==="24"){
       const deep=overheadDepth(b.orientation);
-      const hs=b.depthHeights||[b.height||1];
       for(let f=0;f<(b.facings||1);f++){
         for(let d=0;d<hs.length;d++){
-          units.push({x:rowX+f*face,y:frontDepth+d*deep,w:face,h:deep,id:b.product,orientation:b.orientation,section:"back"});
+          units.push({x:rowX+f*face,y:frontDepth+(hs.length-1-d)*deep,w:face,h:deep,id:productAtDepth(b,d),orientation:b.orientation,section:"back"});
         }
       }
       backDepth=Math.max(backDepth,hs.length*deep);
     }
-    rowX+=frontWidth;
+    rowX+=(b.facings||1)*face;
   }
   if(!units.length)throw new Error("Add at least one 24-pack to use the overhead preview.");
   const maxX=Math.max(...units.map(u=>u.x+u.w));
@@ -991,102 +978,45 @@ function exportCompose(panels){
     setTimeout(()=>URL.revokeObjectURL(url),30000);
   };
 new ResizeObserver(fitBuild).observe($("build").parentElement);
-function renderCounts(){let totals={},grand=0;function add(pkg,prod,fac,hs){let n=hs.reduce((a,b)=>a+b,0)*fac,key=pkg+"|"+prod;totals[key]=(totals[key]||0)+n;grand+=n}stacks.forEach(s=>{if(s.frontEnabled!==false){const hs=s.depthHeights||[s.height];if(s.mixedEnabled){hs.forEach((h,i)=>add(s.packageType||"12",i<Math.min(hs.length,s.mixedFrontDepth||1)?s.mixedFrontProduct:s.product,s.facings,[h]))}else add(s.packageType||"12",s.product,s.facings,hs)}if(s.backEnabled){let b=backAsStack(s);add(b.packageType,b.product,b.facings,b.depthHeights)}});let h="<b>Case count</b>";[...PRODUCTS,...GATORADE_PRODUCTS].forEach(p=>{["12","24","6pk","8"].forEach(pkg=>{let key=pkg+"|"+p.id;if(totals[key])h+=`<div class="countrow"><span>${p.name} ${pkg==="8"?"8pk × 3":pkg==="6pk"?"6pk":pkg==="24"?"24pk":"12pk"}</span><b>${totals[key]}</b></div>`})});h+=`<hr><div class="countrow"><b>Total</b><b>${grand}</b></div>`;$("counts").innerHTML=h}
-["gatoradeOrientation","gatoradeHeight","gatoradeFacings","gatoradeDepth","gatoradeStairStep"].forEach(id=>$(id).addEventListener("change",()=>{
- if(selectedIndex<0||stacks[selectedIndex].packageType!=="8")return;
- const s=stacks[selectedIndex];s.orientation=$("gatoradeOrientation").value;
- s.height=Math.max(1,+$("gatoradeHeight").value||6);
- s.stairStep=$("gatoradeStairStep").checked;
- s.facings=Math.max(1,+$("gatoradeFacings").value||1);
- s.depth=Math.max(1,+$("gatoradeDepth").value||1);
- s.depthHeights=gatoradeDepthHeights(s.height,s.depth,s.stairStep);render();
-}));
+function renderCounts(){
+ const unitsPerCase=2,totals=new Map();let grandUnits=0;
+ function addSection(section){
+  const hs=section.depthHeights||[section.height||1],facings=section.facings||1,pkg=section.packageType||"12";
+  hs.forEach((h,i)=>{const units=h*facings,key=pkg+"|"+productAtDepth(section,i);totals.set(key,(totals.get(key)||0)+units);grandUnits+=units;});
+ }
+ for(const row of stacks){if(row.frontEnabled!==false)addSection(row);if(row.backEnabled)addSection(backAsStack(row));}
+ const cases=units=>String(units/unitsPerCase);
+ let html="<b>Case count</b><div style=\"color:#666;margin-top:4px\">2 units = 1 case</div>";
+ for(const p of [...PRODUCTS,...GATORADE_PRODUCTS])for(const pkg of ["12","24","6pk","8"]){
+  const units=totals.get(pkg+"|"+p.id);if(!units)continue;
+  const pack=pkg==="8"?"8pk × 3":pkg==="6pk"?"6pk":pkg==="24"?"24pk":"12pk";
+  html+=`<div class="countrow"><span>${p.name} ${pack}</span><b>${cases(units)}</b></div>`;
+ }
+ html+=`<hr><div class="countrow"><b>Total cases</b><b>${cases(grandUnits)}</b></div>`;
+ $("counts").innerHTML=html;
+}
+["gatoradeOrientation","gatoradeHeight","gatoradeFacings","gatoradeDepth","gatoradeStairStep"].forEach(id=>$(id).addEventListener("change",updateSelected));
 $("mixedEnabled").onchange=()=>{toggleMixedFields();updateSelected()};
 ["mixedFrontProduct","mixedFrontDepth"].forEach(id=>$(id).onchange=updateSelected);
 ps.onchange=()=>{selectedProduct=ps.value;syncButtons();updateSelected()};
 $("packageType").onchange=()=>{
- if($("packageType").value==="6pk"){
-   if(!SIXPK_PRODUCTS.has(ps.value)){ps.value="pepsi";selectedProduct="pepsi";syncButtons()}
-   $("height").value=8;
-   if($("stairStep").checked){applyFrontStair()}else{
-     const d=Math.max(1,+$("depth").value||1);
-     $("depthHeights").value=Array(d).fill(8).join(",");
-   }
- }else if($("packageType").value==="24"){
-   if(!TWENTYFOUR_PRODUCTS.has(ps.value)){ps.value="pepsi";selectedProduct="pepsi";syncButtons()}
-   $("height").value=11;
-   if($("stairStep").checked){applyFrontStair()}else{
-     const d=Math.max(1,+$("depth").value||1);
-     $("depthHeights").value=Array(d).fill(11).join(",");
-   }
- }else{
-   $("height").value=11;
-   if($("stairStep").checked){applyFrontStair()}else{
-     const d=Math.max(1,+$("depth").value||1);
-     $("depthHeights").value=Array(d).fill(11).join(",");
-   }
- }
- refreshProductSidebar();
- updateSelected();
+ const pkg=$("packageType").value,h=pkg==="6pk"?8:11;
+ refreshProductSidebar();selectedProduct=ps.value;
+ $("height").value=h;
+ if($("stairStep").checked)applyStair();else $("depthHeights").value=Array(Math.max(1,+$("depth").value||1)).fill(h).join(",");
+ syncButtons();updateSelected();
 };
 ["facings","caseHeight","orientation"].forEach(id=>$(id).oninput=updateSelected);
 $("depthHeights").oninput=()=>{let vals=$("depthHeights").value.split(",").map(v=>v.trim()).filter(Boolean);if(vals.length){$("depth").value=vals.length;$("height").value=$("stairStep").checked?Math.max(...vals.map(Number)):vals[0]}updateSelected()};
-$("depth").oninput=()=>{if($("stairStep").checked){applyFrontStair()}else{let d=Math.max(1,+$("depth").value||1), vals=parseDepthHeights();$("depthHeights").value=vals.slice(0,d).join(",")}updateSelected()};
-$("height").oninput=()=>{if($("stairStep").checked){applyFrontStair()}else{let vals=parseDepthHeights();vals[0]=Math.max(1,+$("height").value||1);$("depthHeights").value=vals.join(",")}updateSelected()};
-$("stairStep").onchange=()=>{if($("stairStep").checked)applyFrontStair();updateSelected()};
-function updateBackSelected(){
- if(selectedIndex<0)return;
- const s=stacks[selectedIndex];
- applyBackStair();
- const bdh=parseList("backDepthHeights","backDepth",11);
- s.backEnabled=$("backEnabled").checked;
- s.backPackageType=$("backPackageType").value;
- s.backProduct=$("backProduct").value||s.backProduct||s.product||"pepsi";
- s.backFacings=Math.max(1,+$("backFacings").value||1);
- s.backDepth=bdh.length;
- s.backDepthHeights=bdh;
- s.backOrientation=$("backOrientation").value;
- s.backStairStep=$("backStairStep").checked;
- render();
-}
-$("backEnabled").onchange=()=>{toggleBackFields();updateBackSelected()};
-$("backPackageType").onchange=()=>{
- if($("backPackageType").value==="24" && !TWENTYFOUR_PRODUCTS.has($("backProduct").value)) $("backProduct").value="pepsi";
- if($("backPackageType").value==="6pk" && !SIXPK_PRODUCTS.has($("backProduct").value)) $("backProduct").value="pepsi";
- const h=$("backPackageType").value==="6pk"?8:11;
- const d=Math.max(1,+$("backDepth").value||1);
- $("backDepthHeights").value=$("backStairStep").checked?backStairValues(h,d).join(","):Array(d).fill(h).join(",");
- selectedProduct=$("backProduct").value;syncButtons();
- updateBackSelected();
-};
-["backFacings","backOrientation"].forEach(id=>$(id).oninput=updateBackSelected);
-$("backProduct").onchange=()=>{if(selectedIndex<0)return;selectedProduct=$("backProduct").value;syncButtons();$("backEnabled").checked=true;toggleBackFields();updateBackSelected();};
-$("backDepthHeights").oninput=()=>{let vals=$("backDepthHeights").value.split(",").map(v=>v.trim()).filter(Boolean);if(vals.length)$("backDepth").value=vals.length;updateBackSelected()};
-$("backDepth").oninput=()=>{if($("backStairStep").checked){applyBackStair()}else{let vals=parseList("backDepthHeights","backDepth",11);$("backDepthHeights").value=vals.join(",")}updateBackSelected()};
-$("backStairStep").onchange=()=>{if($("backStairStep").checked)applyBackStair();updateBackSelected()};
-function addForCurrentView(){
- if(activeCatalog==="gatorade"){addGatoradeStack();return;}
- if(currentView!=="back"){addStack();return;}
- // Backside camera reverses physical row order. Keep the front settings as
- // entered even though this new physical row is a back-only stack.
- const insertAt=selectedIndex>=0?selectedIndex:0;
- const s={...controlsToObject(),frontEnabled:false,backEnabled:true};
- stacks.splice(insertAt,0,s);
- selectedIndex=insertAt;
- $("backEnabled").checked=true;toggleBackFields();
- selectedProduct=s.backProduct;syncButtons();
- render();
-}
+$("depth").oninput=()=>{if($("stairStep").checked){applyStair()}else{let d=Math.max(1,+$("depth").value||1), vals=parseDepthHeights();$("depthHeights").value=vals.slice(0,d).join(",")}updateSelected()};
+$("height").oninput=()=>{if($("stairStep").checked){applyStair()}else{let vals=parseDepthHeights();vals[0]=Math.max(1,+$("height").value||1);$("depthHeights").value=vals.join(",")}updateSelected()};
+$("stairStep").onchange=()=>{if($("stairStep").checked)applyStair();updateSelected()};
 function deleteSelected(){
- if(selectedIndex<0)return;
- if(currentView==="back" && stacks[selectedIndex].backEnabled && stacks[selectedIndex].frontEnabled!==false){
-   // Attached backside: remove only the back section and preserve its front.
-   stacks[selectedIndex].backEnabled=false;
-   loadControls(stacks[selectedIndex]);render();return;
- }
- stacks.splice(selectedIndex,1);
- selectedIndex=Math.min(selectedIndex,stacks.length-1);
- if(selectedIndex>=0)loadControls(stacks[selectedIndex]);
+ const row=stacks[selectedIndex];if(!hasSection(row))return;
+ // Templates may contain both faces of one row. Delete the selected face only.
+ if(editorSide==="back"&&row.frontEnabled!==false){row.backEnabled=false;selectedIndex=-1;}
+ else if(editorSide==="front"&&row.backEnabled){row.frontEnabled=false;selectedIndex=-1;}
+ else {stacks.splice(selectedIndex,1);selectedIndex=-1;}
  render();
 }
 // Reverse the physical left-to-right order of entire rows. Attached backside
@@ -1100,13 +1030,14 @@ $("reverseFlowBtn").onclick=()=>{
  render();
 };
 $("addBtn").onclick=addForCurrentView;$("clearBtn").onclick=()=>{stacks=[];selectedIndex=-1;render()};
-$("deleteBtn").onclick=deleteSelected;$("deleteTopBtn").onclick=deleteSelected;
+$("deleteTopBtn").onclick=deleteSelected;
 function setView(view,title,btnId){
+ // Only front/back tabs change the editor target. Side cameras are inspections
+ // of the same display. A new target does not inherit selection from the other face.
+ if((view==="front"||view==="back")&&view!==editorSide){editorSide=view;selectedIndex=-1;}
  currentView=view;$("viewTitle").textContent=title;
  ["frontBtn","leftBtn","rightBtn","backBtn"].forEach(id=>$(id).classList.toggle("active",id===btnId));
- $("addBtn").textContent=view==="back"?"+ Add backside stack":"+ Add stack";
- selectedProduct=view==="back"?$("backProduct").value:ps.value;syncButtons();
- render();
+ updateEditorLabels();selectedProduct=ps.value;syncButtons();render();
 }
 $("frontBtn").onclick=()=>setView("front","Front side","frontBtn");
 $("leftBtn").onclick=()=>setView("left","Left side","leftBtn");
@@ -1227,12 +1158,12 @@ function libraryStatus(msg){$("libraryStatus").textContent=msg;}
 $("libraryBtn").onclick=()=>{$("libraryOverlay").hidden=false;refreshLibrary();};
 $("libraryClose").onclick=()=>{$("libraryOverlay").hidden=true;};
 $("libraryOverlay").addEventListener("click",e=>{if(e.target===$("libraryOverlay"))$("libraryOverlay").hidden=true;});
-$("libraryLoad").onclick=()=>{const t=allTemplates().find(x=>x.name.toLowerCase()===$("librarySelect").value);if(!t)return;if(stacks.length&&!confirm("Replace the current display with '"+t.name+"'? Unsaved edits will be lost."))return;stacks=JSON.parse(JSON.stringify(t.stacks));selectedIndex=stacks.length?0:-1;currentView="front";setView("front","Front side","frontBtn");if(selectedIndex>=0)loadControls(stacks[selectedIndex]);render();$("libraryOverlay").hidden=true;};
+$("libraryLoad").onclick=()=>{const t=allTemplates().find(x=>x.name.toLowerCase()===$("librarySelect").value);if(!t)return;if(stacks.length&&!confirm("Replace the current display with '"+t.name+"'? Unsaved edits will be lost."))return;stacks=JSON.parse(JSON.stringify(t.stacks));editorSide=stacks.some(s=>s.frontEnabled!==false)?"front":stacks.some(s=>s.backEnabled)?"back":"front";selectedIndex=stacks.findIndex(s=>hasSection(s));setView(editorSide,editorSide==="back"?"Backside":"Front side",editorSide==="back"?"backBtn":"frontBtn");if(selectedIndex>=0)loadControls(stacks[selectedIndex]);render();$("libraryOverlay").hidden=true;};
 $("librarySave").onclick=()=>{const name=$("libraryName").value.trim();if(!name){libraryStatus("Enter a template name first.");return;}if(!stacks.length){libraryStatus("Build a display before saving.");return;}const existing=allTemplates().find(t=>t.name.toLowerCase()===name.toLowerCase());if(existing&&!confirm("Replace your local copy of '"+existing.name+"'? Published templates on GitHub will not change."))return;const t={name,stacks:JSON.parse(JSON.stringify(stacks))};localTemplates=localTemplates.filter(x=>x.name.toLowerCase()!==name.toLowerCase());localTemplates.push(t);try{localStorage.setItem(LIBRARY_KEY,JSON.stringify(localTemplates));}catch(e){libraryStatus("Browser storage failed: "+e.message);return;}refreshLibrary();$("librarySelect").value=name.toLowerCase();libraryStatus("Saved locally. Download the library and publish display-library.json to share with everyone.");};
 $("libraryExport").onclick=()=>{const data=JSON.stringify({version:1,templates:allTemplates()},null,2);const url=URL.createObjectURL(new Blob([data],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="display-library.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);libraryStatus("Downloaded display-library.json. Upload it alongside index.html on GitHub to publish templates.");};
 $("libraryImport").onclick=()=>$("libraryFile").click();
 $("libraryFile").onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{const incoming=normalizeTemplates(JSON.parse(await file.text()));const map=new Map(localTemplates.map(t=>[t.name.toLowerCase(),t]));incoming.forEach(t=>map.set(t.name.toLowerCase(),t));localTemplates=[...map.values()];localStorage.setItem(LIBRARY_KEY,JSON.stringify(localTemplates));refreshLibrary();libraryStatus("Imported "+incoming.length+" template(s) into this browser. Download and publish to share.");}catch(err){libraryStatus("Import failed: "+err.message);}e.target.value="";};
 if(location.protocol.startsWith("http")){fetch("./display-library.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("No published library yet");return r.json();}).then(data=>{publishedTemplates=normalizeTemplates(data);refreshLibrary();}).catch(()=>{});}
 refreshLibrary();
-syncButtons();ps.value="pepsi";$("backProduct").value="pepsi";$("backOrientation").value="short";render();
+ps.value="pepsi";selectedProduct=ps.value;updateEditorLabels();syncButtons();render();
 </script></body></html>
