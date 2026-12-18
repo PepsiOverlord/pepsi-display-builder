@@ -978,21 +978,34 @@ function exportCompose(panels){
     setTimeout(()=>URL.revokeObjectURL(url),30000);
   };
 new ResizeObserver(fitBuild).observe($("build").parentElement);
+// The number of retail units represented by one visible stack layer differs
+// by package. A loaded 6pk shell and a three-pack Gatorade layer are already
+// complete cases, so their accounting count must not be divided again.
+const CASE_CONVERSION={
+ "12":{unitsPerLayer:1,unitsPerCase:2},
+ "24":{unitsPerLayer:1,unitsPerCase:1},
+ "6pk":{unitsPerLayer:4,unitsPerCase:4},
+ "8":{unitsPerLayer:3,unitsPerCase:3}
+};
 function renderCounts(){
- const unitsPerCase=2,totals=new Map();let grandUnits=0;
+ const totals=new Map();let grandCases=0;
  function addSection(section){
   const hs=section.depthHeights||[section.height||1],facings=section.facings||1,pkg=section.packageType||"12";
-  hs.forEach((h,i)=>{const units=h*facings,key=pkg+"|"+productAtDepth(section,i);totals.set(key,(totals.get(key)||0)+units);grandUnits+=units;});
+  const conversion=CASE_CONVERSION[pkg]||CASE_CONVERSION["12"];
+  hs.forEach((h,i)=>{
+   const cases=h*facings*conversion.unitsPerLayer/conversion.unitsPerCase;
+   const key=pkg+"|"+productAtDepth(section,i);
+   totals.set(key,(totals.get(key)||0)+cases);grandCases+=cases;
+  });
  }
  for(const row of stacks){if(row.frontEnabled!==false)addSection(row);if(row.backEnabled)addSection(backAsStack(row));}
- const cases=units=>String(units/unitsPerCase);
- let html="<b>Case count</b><div style=\"color:#666;margin-top:4px\">2 units = 1 case</div>";
+ let html="<b>Case count</b><div style=\"color:#666;margin-top:4px\">12pk: 2 packs per case. 24pk, loaded 6pk shells and Gatorade layers count as full cases.</div>";
  for(const p of [...PRODUCTS,...GATORADE_PRODUCTS])for(const pkg of ["12","24","6pk","8"]){
-  const units=totals.get(pkg+"|"+p.id);if(!units)continue;
-  const pack=pkg==="8"?"8pk × 3":pkg==="6pk"?"6pk":pkg==="24"?"24pk":"12pk";
-  html+=`<div class="countrow"><span>${p.name} ${pack}</span><b>${cases(units)}</b></div>`;
+  const cases=totals.get(pkg+"|"+p.id);if(!cases)continue;
+  const pack=pkg==="8"?"8pk × 3":pkg==="6pk"?"6pk shell":pkg==="24"?"24pk":"12pk";
+  html+=`<div class="countrow"><span>${p.name} ${pack}</span><b>${cases}</b></div>`;
  }
- html+=`<hr><div class="countrow"><b>Total cases</b><b>${cases(grandUnits)}</b></div>`;
+ html+=`<hr><div class="countrow"><b>Total cases</b><b>${grandCases}</b></div>`;
  $("counts").innerHTML=html;
 }
 ["gatoradeOrientation","gatoradeHeight","gatoradeFacings","gatoradeDepth","gatoradeStairStep"].forEach(id=>$(id).addEventListener("change",updateSelected));
