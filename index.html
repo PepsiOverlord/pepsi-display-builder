@@ -63,10 +63,10 @@ h2{font-size:16px;margin:0 0 3px}.sub{font-size:10px;color:#666;margin-bottom:14
 </div><div id="sodaSettings"><h3>Stack settings</h3>
 <div class="field"><label>PACKAGE</label><select id="packageType"><option value="12">12-Pack</option><option value="24">24-Pack Slab</option><option value="6pk">6-Pack .5L Shell</option></select></div>
 <div class="field"><label>PRODUCT</label><select id="productSelect"></select></div>
-<div class="field"><label>HEIGHT (CASES)</label><input id="height" type="number" min="1" max="15" value="6"></div>
+<div class="field"><label>HEIGHT (CASES)</label><input id="height" type="number" min="1" max="15" value="11"></div>
 <div class="field"><label>FACINGS</label><input id="facings" type="number" min="1" max="8" value="1"></div>
 <div class="field"><label>DEPTH</label><input id="depth" type="number" min="1" max="8" value="1"></div>
-<div class="field"><label>DEPTH HEIGHTS (FRONT → BACK; LOW → HIGH)</label><input id="depthHeights" type="text" value="6" placeholder="11,10,9,8,7"><label class="checkrow" style="margin-top:7px;margin-bottom:0"><input id="stairStep" type="checkbox"> Stair step automatically</label></div>
+<div class="field"><label>DEPTH HEIGHTS (FRONT → BACK; LOW → HIGH)</label><input id="depthHeights" type="text" value="11" placeholder="11,10,9,8,7"><label class="checkrow" style="margin-top:7px;margin-bottom:0"><input id="stairStep" type="checkbox"> Stair step automatically</label></div>
 <div class="sectionhead">MIXED DEPTH ROW</div>
 <label class="checkrow"><input id="mixedEnabled" type="checkbox"> Mix two products in this row</label>
 <div id="mixedFields" class="backfields disabled">
@@ -310,8 +310,8 @@ function controlsToObject(){
  applyFrontStair();applyBackStair();
  let dh=parseDepthHeights();
  let bdh=parseList("backDepthHeights","backDepth",11);
- return {frontEnabled:true,packageType:$("packageType").value,product:ps.value,height:dh[0],facings:+$("facings").value||1,depth:dh.length,depthHeights:dh,orientation:$("orientation").value,caseHeight:+$("caseHeight").value||38,
- mixedEnabled:$("mixedEnabled").checked,mixedFrontProduct:$("mixedFrontProduct").value,mixedFrontDepth:+$("mixedFrontDepth").value||2,stairStep:$("stairStep").checked,backStairStep:$("backStairStep").checked,backEnabled:$("backEnabled").checked,backPackageType:$("backPackageType").value,backProduct:$("backProduct").value||"mtn-dew",backFacings:+$("backFacings").value||1,backDepth:bdh.length,backDepthHeights:bdh,backOrientation:$("backOrientation").value};
+ return {frontEnabled:true,packageType:$("packageType").value,product:ps.value,height:$("stairStep").checked?Math.max(...dh):dh[0],facings:Math.max(1,+$("facings").value||1),depth:dh.length,depthHeights:dh,orientation:$("orientation").value,caseHeight:+$("caseHeight").value||38,
+ mixedEnabled:$("mixedEnabled").checked,mixedFrontProduct:$("mixedFrontProduct").value,mixedFrontDepth:Math.max(1,+$("mixedFrontDepth").value||2),stairStep:$("stairStep").checked,backStairStep:$("backStairStep").checked,backEnabled:$("backEnabled").checked,backPackageType:$("backPackageType").value,backProduct:$("backProduct").value||"mtn-dew",backFacings:Math.max(1,+$("backFacings").value||1),backDepth:bdh.length,backDepthHeights:bdh,backOrientation:$("backOrientation").value};
 }
 function loadControls(s){
  if(s.packageType==="8"){
@@ -342,42 +342,19 @@ function addGatoradeStack(){
   caseHeight:prev?.caseHeight||38,backEnabled:false,stairStep:$("gatoradeStairStep").checked};
  s.depthHeights=gatoradeDepthHeights(s.height,s.depth,s.stairStep);
  const at=selectedIndex>=0?selectedIndex+1:stacks.length;
- stacks.splice(at,0,s);selectedIndex=at;render();loadControls(s);
+ stacks.splice(at,0,s);selectedIndex=at;render();
 }
 function addStack(){
- // A new front stack inherits the complete front geometry/settings from the
- // currently selected neighboring stack. Product follows the currently selected
- // product button/dropdown so the user can quickly build matching adjacent facings.
- let s;
- if(selectedIndex>=0 && stacks[selectedIndex]){
-   const n=stacks[selectedIndex];
-   s={
-     frontEnabled:true,
-     packageType:n.packageType||"12",
-     product:ps.value||selectedProduct||n.product||"pepsi",
-     height:n.height,
-     facings:n.facings,
-     depth:n.depth,
-     depthHeights:[...(n.depthHeights||[n.height])],
-     orientation:n.orientation,
-     caseHeight:n.caseHeight,
-     stairStep:!!n.stairStep,mixedEnabled:!!n.mixedEnabled,mixedFrontProduct:n.mixedFrontProduct||"diet-pepsi",mixedFrontDepth:n.mixedFrontDepth||2,
-     backEnabled:false
-   };
- }else{
-   s=controlsToObject();
-   if((s.packageType||"12")==="12"){
-     s.height=11;
-     s.depth=1;
-     s.depthHeights=[11];
-     s.stairStep=false;
-   }
- }
+ // The visible settings panel is the source of truth for every new stack.
+ // Read fresh arrays from the controls, never inherit stale settings from a
+ // neighboring stack or restore defaults after adding.
+ const s=controlsToObject();
  const insertAt=selectedIndex>=0?selectedIndex+1:stacks.length;
  stacks.splice(insertAt,0,s);
  selectedIndex=insertAt;
+ selectedProduct=s.product;
+ syncButtons();
  render();
- loadControls(stacks[selectedIndex]);
 }
 function updateSelected(){
  if(selectedIndex<0)return;
@@ -1070,17 +1047,14 @@ $("backStairStep").onchange=()=>{if($("backStairStep").checked)applyBackStair();
 function addForCurrentView(){
  if(activeCatalog==="gatorade"){addGatoradeStack();return;}
  if(currentView!=="back"){addStack();return;}
- // Backside camera reverses physical row order. Inserting BEFORE the selected
- // physical row places the new stack immediately to its RIGHT on screen.
+ // Backside camera reverses physical row order. Keep the front settings as
+ // entered even though this new physical row is a back-only stack.
  const insertAt=selectedIndex>=0?selectedIndex:0;
- const s={frontEnabled:false,packageType:"12",product:"pepsi",height:1,facings:1,depth:1,depthHeights:[1],orientation:"long",caseHeight:+$("caseHeight").value||38,stairStep:false,
-   backEnabled:true,backPackageType:$("backPackageType").value||"12",backProduct:$("backProduct").value||"pepsi",
-   backFacings:Math.max(1,+$("backFacings").value||1),backDepthHeights:parseList("backDepthHeights","backDepth",11),
-   backOrientation:$("backOrientation").value||"short",backStairStep:$("backStairStep").checked};
- s.backDepth=s.backDepthHeights.length;
+ const s={...controlsToObject(),frontEnabled:false,backEnabled:true};
  stacks.splice(insertAt,0,s);
  selectedIndex=insertAt;
- loadControls(s);
+ $("backEnabled").checked=true;toggleBackFields();
+ selectedProduct=s.backProduct;syncButtons();
  render();
 }
 function deleteSelected(){
@@ -1111,7 +1085,7 @@ function setView(view,title,btnId){
  currentView=view;$("viewTitle").textContent=title;
  ["frontBtn","leftBtn","rightBtn","backBtn"].forEach(id=>$(id).classList.toggle("active",id===btnId));
  $("addBtn").textContent=view==="back"?"+ Add backside stack":"+ Add stack";
- if(selectedIndex>=0)loadControls(stacks[selectedIndex]);
+ selectedProduct=view==="back"?$("backProduct").value:ps.value;syncButtons();
  render();
 }
 $("frontBtn").onclick=()=>setView("front","Front side","frontBtn");
