@@ -1,6 +1,6 @@
 // Online visitors receive the latest HTML; cached pages remain available offline.
-const CACHE = 'display-builder-v23';
-const SHELL = ['./', './index.html', './manifest.webmanifest'];
+const CACHE = 'display-builder-v29';
+const SHELL = ['./', './index.html', './manifest.webmanifest','./display-library.json'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });
@@ -21,7 +21,7 @@ self.addEventListener('fetch', event => {
     }).catch(async()=> (await caches.match(request)) || (await caches.match('./index.html')) || Response.error()));
     return;
   }
-  event.respondWith(fetch(request).then(response => {
+  event.respondWith(fetch(request,{cache:'no-cache'}).then(response => {
     if(response.ok && response.type === 'basic'){
       const copy=response.clone();event.waitUntil(caches.open(CACHE).then(cache=>cache.put(request,copy)));
     }

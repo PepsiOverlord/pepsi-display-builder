@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Display Builder">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Display Builder — Physical XYZ Grid V7</title>
+<title>Display Builder — Product Catalog</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#eef1f5;color:#111}
 .app{display:grid;grid-template-columns:165px minmax(0,1fr) 230px;height:100vh;height:100dvh;overflow:hidden}
@@ -129,24 +129,37 @@ button.primary,#exportBtn,#addBtn,.export-actions .primary,.library-actions .pri
 @media(max-width:650px){:root{--head:57px}.brand{font-size:16px;gap:7px}.brand b{border:0;padding:0}.globe{width:27px;height:27px}.tools{gap:4px}.top button{font-size:0;gap:0;width:35px}.workbar>div{flex-wrap:wrap}.views{flex:1}.views button{padding:6px;font-size:11px}#addBtn{font-size:11px;padding:6px;gap:3px}.edits{gap:2px!important;margin-top:7px}.edits button{font-size:11px;padding:4px}.edits button svg{display:none}.shop label{flex:1;display:grid;min-width:0}.shop label:last-child{flex:1.35}.shop select{min-width:0;width:100%}.zoom-tools input{display:none}.export-actions button{font-size:12px;padding:7px}.store-controls input{margin:0}.top{gap:4px}}
 #palletOptions[hidden]{display:none!important}.shop label:first-child{flex:0 1 auto}.workbar .shop{justify-content:flex-start;gap:14px}.shop select{min-width:0}#storeStatus:empty{display:none}
 @media(max-width:650px){.workbar .shop label{flex:1 1 120px}.workbar .shop{gap:6px}}
+
+@media(min-width:701px){.store-scene{max-width:calc((100dvh - 290px) * 1.776);min-width:min(440px,100%);margin:auto}}
+.export-dialog .export-actions{position:sticky;bottom:-22px;padding:10px 0;background:white;z-index:2;margin-top:6px}
+.catalog-tabs .catalog-tab{padding:8px 3px;font-size:12px}
+[hidden],.product-group[hidden],.product-group .prod[hidden]{display:none!important}
+#placementNote,#orientationHint{font-size:12px;color:var(--muted);margin:-3px 0 14px;line-height:1.45}
+#placementNote:empty{display:none}
+.countrow .itemText{display:block;line-height:1.35}.itemText small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+#products .sample:not(.small){width:34%;aspect-ratio:1.85;box-shadow:none}
+#products .prod{overflow-wrap:anywhere}
+#products .prod.active:after{align-self:center}
+#build .column,#build .stack{flex:none}
+#build img.case{flex:none}
+.field select,.shop select{padding-block:2px;line-height:normal}#packageType,#productSelect{min-width:0}.field.pair:has(#productSelect){display:block}.field.pair #productSelect{width:100%;margin-top:5px} @media(min-width:901px){.field.pair #packageType{font-size:12px}}
+@media (max-width:1100px){.segments button{font-size:12px;padding:7px 3px}}
+#isotonicBrands{margin-top:8px}#sizes{margin-top:8px;width:100%;box-sizing:border-box}
+#sizes button{font-size:12px;line-height:17px;padding:7px 0;min-width:0;flex:1 1 0;white-space:normal}
+#sizes button span{display:block}
+#replacePrevious{width:100%;border:1px solid #abc6f9;border-radius:7px;background:#edf4ff;color:#1149b4;font-size:12px;font-weight:600;padding:8px;margin:0 0 12px;cursor:pointer}
+.tray-layer{display:block;position:absolute;bottom:0;left:0;width:100%;height:35%;pointer-events:none;max-width:none}
 </style></head>
 <body><header class="top"><div class="brand"><span class="globe"></span><b>Display Builder</b></div><div class="tools"><button id="libraryBtn" title="Display Library" aria-label="Display Library"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6V4h7l2 3h9v13H3Z"/></svg>Display Library</button><button id="storePreviewBtn" title="Store Preview" aria-label="Store Preview"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 17l6-6 5 5 3-3 4 4 M15 8h1"/></svg>Store Preview</button><button id="exportBtn" title="Preview Display" aria-label="Preview Display"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 14v7h16v-7"/></svg>Preview Display</button></div></header><div class="app">
-<aside class="left"><h2>Products</h2><div class="catalog-tabs"><button type="button" id="sodaTab" class="catalog-tab active" aria-pressed="true">Soda</button><button type="button" id="gatoradeTab" class="catalog-tab" aria-pressed="false">Gatorade</button></div><label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6"/></svg><input type="search" id="search" placeholder="Search products" aria-label="Search products"></label><div id="noResults" hidden>No matching products</div><div id="products" class="soda-list"></div><div id="gatoradeProducts" class="gatorade-list" hidden></div></aside>
+<aside class="left"><h2>Products</h2><div class="catalog-tabs"><button type="button" id="sodaTab" class="catalog-tab active" aria-pressed="true">CSD</button><button type="button" id="gatoradeTab" class="catalog-tab" aria-pressed="false">Isotonic</button><button type="button" class="catalog-tab" id="teaTab" aria-pressed="false">Tea</button></div><div class="segments" id="isotonicBrands" role="group" aria-label="Isotonic brand" hidden></div><div class="segments" id="sizes" role="group" aria-label="Package size"></div><input type="hidden" id="packageType" value="12"><label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6"/></svg><input type="search" id="search" placeholder="Search products" aria-label="Search products"></label><div id="noResults" hidden>No matching products</div><div id="products" class="soda-list"></div></aside>
 <main class="main"><div class="workbar"><div><nav class="views" aria-label="Display angle"><button id="frontBtn" class="active">Front</button><button id="leftBtn">Left</button><button id="rightBtn">Right</button><button id="backBtn">Backside</button></nav><button class="action" id="addBtn">+ Add stack</button></div>
 <div class="shop"><label>Display base<select id="baseType"><option value="floor">None</option><option value="riser">Grocery Pallet/Plastic</option><option value="wood">Grocery Pallet</option><option value="plastic">Pepsi Pallet</option></select></label>
 <label id="palletOptions" hidden>Pallet orientation<select id="palletFace"><option value="long">Long side out</option><option value="short">Short side out</option></select></label></div>
 <div class="edits"><button id="mobileProductsBtn" class="mobile-only">Products</button><button id="mobileSettingsBtn" class="mobile-only">Settings</button><button id="reverseFlowBtn" title="Reverse flow" aria-label="Reverse flow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18l-4-4M21 16H3l4 4"/></svg>Reverse flow</button><button id="deleteTopBtn" title="Delete selected" aria-label="Delete selected"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>Delete selected</button><button id="clearBtn">Clear</button></div></div><div class="stage" id="displayStage"><div class="stage-content" id="stageContent"><div class="stage-title" id="viewTitle">Front view</div><div id="build" class="build"></div><canvas id="support" hidden></canvas><div class="empty" id="empty"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l10 5v10l-10 5-10-5V7z M2 7l10 5 10-5M12 12v10M7 4.5l10 5"/></svg><strong id="emptyTitle">Build your display</strong>Choose a product and select <b>+ Add stack</b>.</div></div></div>
 <div class="zoom-tools"><button id="zoomOut" aria-label="Zoom out">−</button><input aria-label="Zoom" id="displayZoom" type="range" min="50" max="250" step="10" value="100"><output id="displayZoomValue">100%</output><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomFit" title="Fit display" aria-label="Fit display"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div></main>
-<aside class="right"><div id="gatoradeSettings" hidden>
-<h3 id="gatoradeSettingsTitle">Front Gatorade stack settings</h3>
-<div class="field pair"><label for="gatoradePackageType">Package</label><select id="gatoradePackageType"><option value="8">8-Pack</option></select></div>
-<div class="field pair"><label for="gatoradeProductSelect">Product</label><select id="gatoradeProductSelect"></select></div>
-<div class="field"><label for="gatoradeOrientation">Orientation</label><select hidden id="gatoradeOrientation"><option value="long">Long side</option><option value="short">Short side</option></select><div class="segments"><button data-target="gatoradeOrientation" data-orientation="long">Long side</button><button data-target="gatoradeOrientation" data-orientation="short">Short side</button></div></div>
-<div class="metrics"><div class="field"><label for="gatoradeHeight">Height</label><input id="gatoradeHeight" type="number" min="1" max="15" value="6"></div><div class="field"><label for="gatoradeFacings">Facings</label><input id="gatoradeFacings" type="number" min="1" max="8" value="1"></div><div class="field"><label for="gatoradeDepth">Depth</label><input id="gatoradeDepth" type="number" min="1" max="8" value="1"></div></div><label class="checkrow"><input id="gatoradeStairStep" type="checkbox"> Auto stair step</label><div class="info">Each case layer = three 8-packs (24 bottles). Long case face: 3 short-side images. Short case face: 1 long-side image.</div>
-</div><div id="sodaSettings"><h3 id="stackSettingsTitle">Front stack settings</h3>
-<div class="field pair"><label for="packageType">Package</label><select id="packageType"><option value="12">12-Pack</option><option value="24">24-Pack Slab</option><option value="6pk">6-Pack .5L Shell</option></select></div>
+<aside class="right"><div id="sodaSettings"><h3 id="stackSettingsTitle">Front stack settings</h3>
 <div class="field pair"><label for="productSelect">Product</label><select id="productSelect"></select></div>
-<div class="metrics"><div class="field"><label for="height">Height</label><input id="height" type="number" min="1" max="15" value="11"></div>
+<button id="replacePrevious" type="button" hidden></button><p id="placementNote"></p><div class="metrics"><div class="field"><label for="height">Height</label><input id="height" type="number" min="1" max="15" value="11"></div>
 <div class="field"><label for="facings">Facings</label><input id="facings" type="number" min="1" max="8" value="1"></div>
 <div class="field"><label for="depth">Depth</label><input id="depth" type="number" min="1" max="8" value="1"></div></div>
 <div class="field"><label id="depthHeightsLabel">DEPTH HEIGHTS (FRONT → BACK)</label><input id="depthHeights" type="text" value="11" placeholder="8,9,10,11"><label class="checkrow" style="margin-top:7px;margin-bottom:0"><input id="stairStep" type="checkbox"> Auto stair step</label></div>
@@ -158,7 +171,7 @@ button.primary,#exportBtn,#addBtn,.export-actions .primary,.library-actions .pri
 
 </div>
 <div class="field"><label for="orientation">Orientation</label><select hidden id="orientation"><option value="long">Long side</option><option value="short">Short side</option></select><div class="segments"><button data-target="orientation" data-orientation="long">Long side</button><button data-target="orientation" data-orientation="short">Short side</button></div></div>
-<div class="field pair"><label for="caseHeight">Case height (px)</label><input id="caseHeight" type="number" min="15" max="100" value="38"></div>
+<label class="checkrow" id="trayRow" hidden><input type="checkbox" id="tray"> Include cardboard tray</label><p id="orientationHint" hidden>The case is deeper than it is wide.</p><div class="field pair"><label for="caseHeight">Scale (px / 5 in)</label><input id="caseHeight" type="number" min="15" max="100" value="38"></div>
 </div><div id="counts" class="counts"></div>
 </aside><div id="mobileScrim" class="mobile-scrim"></div></div>
 <div id="exportOverlay" class="export-overlay" hidden style="display:none" role="dialog" aria-modal="true" aria-label="Preview display image"><div class="export-dialog"><h3>Preview display</h3><p style="font-size:13px;color:#555">Select the views to include. The preview updates automatically. Overhead uses 24-pack top artwork from the assets folder.</p><div id="exportChoices"></div><div id="exportStatus" class="export-status" aria-live="polite"></div><div id="exportPreviewWrap" class="export-preview-wrap"><img id="exportPreviewImage" alt="Preview of the combined display views" hidden></div><div class="export-actions"><button id="exportZoom" type="button">Zoom in</button><button id="exportCopy" type="button" disabled>Copy image</button><button id="exportShare" type="button" hidden disabled>Share / Save</button><button id="exportCancel" type="button">Close Preview</button><button id="exportDownload" class="primary" type="button" disabled>Save PNG</button></div></div></div>
@@ -217,10 +230,6 @@ const PRODUCTS=[
  {id:"mtn-dew-lto",name:"Mtn Dew LTO",color:"#48bd21"},
  {id:"dr-pepper-lto",name:"Dr Pepper LTO",color:"#a31327"},
  {id:"crush-lto",name:"Crush LTO",color:"#f58220"}];
-PRODUCTS.forEach(p=>{let o=document.createElement("option");o.value=p.id;o.textContent=p.name;document.getElementById("mixedFrontProduct").appendChild(o)});
-// Gatorade 8-pack asset catalog. Filenames match the supplied PNG naming convention.
-// This first update adds the selection tab and registers the art; 8-pack display
-// geometry and stack placement are intentionally reserved for the next update.
 const GATORADE_PRODUCTS=[
  {id:"cool-blue",name:"Cool Blue",color:"#168bd1"},
  {id:"fruit-punch",name:"Fruit Punch",color:"#d51b2b"},
@@ -237,63 +246,7 @@ const GATORADE_PRODUCTS=[
  {id:"zero-lemon-lime",name:"Zero Lemon Lime",color:"#c9e51c"},
  {id:"zero-orange",name:"Zero Orange",color:"#f58a17"}
 ];
-function gatoradeAsset(id,orientation){
- return `assets/${id}-8-${orientation}.png`;
-}
-const gatoradeList=document.getElementById("gatoradeProducts");
-const gatoradeHint=document.createElement("p");gatoradeHint.className="gatorade-note";
-gatoradeHint.textContent="Select a flavor, then Add stack to place a 24-bottle case (3 × 8-packs).";
-gatoradeList.appendChild(gatoradeHint);
-const gatoradeButtons=new Map();
-const gatoradeProductSelect=document.getElementById("gatoradeProductSelect");
-GATORADE_PRODUCTS.forEach(p=>{const option=document.createElement("option");option.value=p.id;option.textContent=p.name;gatoradeProductSelect.appendChild(option);});
-let selectedGatorade=GATORADE_PRODUCTS[0].id, gatoradeCaseHeight=38;
-let activeCatalog="soda";
-for(const [heading,subset] of [
- ["Gatorade",GATORADE_PRODUCTS.filter(p=>!p.id.startsWith("zero-"))],
- ["Gatorade Zero",GATORADE_PRODUCTS.filter(p=>p.id.startsWith("zero-"))]
-]){
- const group=document.createElement("details");group.className="product-group";group.open=true;
- const summary=document.createElement("summary");summary.textContent=heading;
- const items=document.createElement("div");items.className="product-group-items";
- for(const p of subset){
-  const button=document.createElement("button");button.type="button";button.className="prod";
-  button.style.setProperty("--c",p.color);button.textContent=p.name;button.prepend(sample(p));
-  button.title=`${gatoradeAsset(p.id,"long")} / ${gatoradeAsset(p.id,"short")}`;
-  button.onclick=()=>{selectedGatorade=p.id;gatoradeProductSelect.value=p.id;syncGatoradeButtons();updateSelected();};
-  items.appendChild(button);gatoradeButtons.set(p.id,button);
- }
- group.append(summary,items);gatoradeList.appendChild(group);
-}
-function syncGatoradeButtons(){gatoradeButtons.forEach((b,id)=>b.classList.toggle("active",id===selectedGatorade));}
-gatoradeProductSelect.onchange=()=>{selectedGatorade=gatoradeProductSelect.value;syncGatoradeButtons();updateSelected();};
-syncGatoradeButtons();
-function setCatalogTab(tab){
- const isGatorade=tab==="gatorade";
- activeCatalog=tab;updateCatalog();
- document.getElementById("products").hidden=isGatorade;
- gatoradeList.hidden=!isGatorade;
- document.getElementById("gatoradeSettings").hidden=!isGatorade;
- document.getElementById("sodaSettings").hidden=isGatorade;
- for(const [id,active] of [["sodaTab",!isGatorade],["gatoradeTab",isGatorade]]){
-  const btn=document.getElementById(id);btn.classList.toggle("active",active);btn.setAttribute("aria-pressed",String(active));
- }
-}
-function chooseCatalog(tab){
- if(tab!==activeCatalog){selectedIndex=-1;$("search").value="";setCatalogTab(tab);render();}
-}
-document.getElementById("sodaTab").onclick=()=>chooseCatalog("soda");
-document.getElementById("gatoradeTab").onclick=()=>chooseCatalog("gatorade");
 const STANDARD={long:{w:1515,h:471},short:{w:460,h:471}};
-const TWENTYFOUR={long:{w:2200,h:733},short:{w:1260,h:733}};
-const TWENTYFOUR_PRODUCTS=new Set(["diet-dr-pepper","diet-mtn-dew","diet-pepsi","dr-pepper","dr-pepper-zero","mtn-dew","mtn-dew-baja-blast","mtn-dew-zero","pepsi","pepsi-wild-cherry","pepsi-zero"]);
-// Independent physical footprint for loaded 6-pack .5L shells.
-// Long side = 22 in, short side = 15 in (1.25 ft).
-// Provisional loaded-shell height; calibrate with a measured shell if available.
-const SIXPK_DIMENSIONS={long:{inches:22},short:{inches:15},heightInches:10.5};
-// Approximate 12-pack layer height establishes one scale for all packages.
-const TWELVEPACK_HEIGHT_INCHES=5;
-const SIXPK_PRODUCTS=new Set(["diet-dr-pepper","diet-mtn-dew","diet-pepsi","dr-pepper","mtn-dew","pepsi"]);
 let selectedProduct="pepsi", selectedIndex=-1, stacks=[], currentView="front", editorSide="front";
 const $=id=>document.getElementById(id), products=$("products"), ps=$("productSelect");
 // Organize the sidebar by parent brand without changing product IDs or assets.
@@ -315,68 +268,487 @@ const PRIORITY_FLAVORS={
  "Mountain Dew":["mtn-dew","diet-mtn-dew","mtn-dew-zero","mtn-dew-baja-blast"],
  "Dr Pepper":["dr-pepper","diet-dr-pepper","dr-pepper-zero"]
 };
-const productButtons=new Map(), productGroupById=new Map();
-PRODUCT_GROUPS.forEach((group,groupIndex)=>{
- const preferred=PRIORITY_FLAVORS[group.name]||[];
- const members=PRODUCTS.filter(group.matches).sort((a,b)=>{
-  const ai=preferred.indexOf(a.id),bi=preferred.indexOf(b.id);
-  return (ai<0?Infinity:ai)-(bi<0?Infinity:bi);
- });
- if(!members.length)return;
- const section=document.createElement("details");
- section.className="product-group";
- section.open=groupIndex===0;
- const heading=document.createElement("summary");heading.textContent=group.name;heading.prepend(sample(members[0],true));
- const items=document.createElement("div");items.className="product-group-items";
- section.append(heading,items);products.appendChild(section);
- members.forEach(p=>{
-  const b=document.createElement("button");b.type="button";b.className="prod";
-  b.style.setProperty("--c",p.color);b.textContent=p.name;b.prepend(sample(p));
-  b.onclick=()=>{ps.value=p.id;selectedProduct=p.id;syncButtons();updateSelected();};
-  items.appendChild(b);productButtons.set(p.id,b);productGroupById.set(p.id,section);
- });
-});
-// Keep the existing settings dropdowns and mixed-depth product choices intact.
-PRODUCTS.forEach(p=>{
- const o=document.createElement("option");o.value=p.id;o.textContent=p.name;ps.appendChild(o);
-});
-const TWELVE_PRODUCTS=new Set(["7up","caffeine-free-diet-pepsi","caffeine-free-pepsi","coke","diet-dr-pepper","diet-mtn-dew","diet-pepsi","dr-pepper","dr-pepper-blackberry","dr-pepper-cherry","dr-pepper-cream-soda","dr-pepper-strawberries-&-cream","dr-pepper-zero","dr-pepper-zero-blackberry","dr-pepper-zero-cherry","dr-pepper-zero-cream-soda","dr-pepper-zero-strawberries-&-cream","mtn-dew","mtn-dew-baja-blast","mtn-dew-code-red","mtn-dew-dirty","mtn-dew-voltage","mtn-dew-zero","mtn-dew-zero-baja-blast","mtn-dew-zero-code-red","pepsi","pepsi-real-sugar","pepsi-wild-cherry","pepsi-zero","pepsi-zero-wild-cherry","mug","mug-zero","crush-orange","crush-grape","crush-zero-orange","starry","starry-zero","pepsi-lto","mtn-dew-lto","dr-pepper-lto","crush-lto","brisk"]);
-function availableForPackage(id,pkg){
- if(pkg==="6pk")return SIXPK_PRODUCTS.has(id);
- if(pkg==="24")return TWENTYFOUR_PRODUCTS.has(id);
- return true;
-}
-function refreshProductSidebar(){
- const pkg=$("packageType").value;
- productButtons.forEach((b,id)=>{b.hidden=!availableForPackage(id,pkg);});
- for(const select of [ps,$("mixedFrontProduct")]){
-  for(const opt of select.options)opt.disabled=!availableForPackage(opt.value,pkg);
-  if(!availableForPackage(select.value,pkg))select.value="pepsi";
+// One product per flavor, with package membership kept separately for saved IDs.
+const PACKS={
+ "8": {
+  "label": "8-Pack",
+  "suffix": "8",
+  "ids": [
+   "cool-blue",
+   "fruit-punch",
+   "glacier-cherry",
+   "glacier-freeze",
+   "lemon-lime",
+   "orange",
+   "riptide-rush",
+   "zero-cool-blue",
+   "zero-fruit-punch",
+   "zero-glacier-cherry",
+   "zero-glacier-freeze",
+   "zero-grape",
+   "zero-lemon-lime",
+   "zero-orange"
+  ],
+  "height": 6,
+  "unitsPerLayer": 3,
+  "unitsPerCase": 3,
+  "note": "One case holds three 8-packs."
+ },
+ "12": {
+  "label": "12-Pack",
+  "suffix": "12",
+  "ids": [
+   "7up",
+   "caffeine-free-diet-pepsi",
+   "caffeine-free-pepsi",
+   "coke",
+   "diet-dr-pepper",
+   "diet-mtn-dew",
+   "diet-pepsi",
+   "dr-pepper",
+   "dr-pepper-blackberry",
+   "dr-pepper-cherry",
+   "dr-pepper-cream-soda",
+   "dr-pepper-strawberries-&-cream",
+   "dr-pepper-zero",
+   "dr-pepper-zero-blackberry",
+   "dr-pepper-zero-cherry",
+   "dr-pepper-zero-cream-soda",
+   "dr-pepper-zero-strawberries-&-cream",
+   "mtn-dew",
+   "mtn-dew-baja-blast",
+   "mtn-dew-code-red",
+   "mtn-dew-dirty",
+   "mtn-dew-voltage",
+   "mtn-dew-zero",
+   "mtn-dew-zero-baja-blast",
+   "mtn-dew-zero-code-red",
+   "pepsi",
+   "pepsi-real-sugar",
+   "pepsi-wild-cherry",
+   "pepsi-zero",
+   "pepsi-zero-wild-cherry",
+   "mug",
+   "mug-zero",
+   "crush-orange",
+   "crush-grape",
+   "crush-zero-orange",
+   "starry",
+   "starry-zero",
+   "pepsi-lto",
+   "mtn-dew-lto",
+   "dr-pepper-lto",
+   "crush-lto",
+   "brisk"
+  ],
+  "height": 11,
+  "unitsPerLayer": 1,
+  "unitsPerCase": 2,
+  "note": ""
+ },
+ "24": {
+  "label": "24-Pack Slab",
+  "suffix": "24",
+  "ids": [
+   "diet-dr-pepper",
+   "diet-mtn-dew",
+   "diet-pepsi",
+   "dr-pepper",
+   "dr-pepper-zero",
+   "mtn-dew",
+   "mtn-dew-baja-blast",
+   "mtn-dew-zero",
+   "pepsi",
+   "pepsi-wild-cherry",
+   "pepsi-zero"
+  ],
+  "height": 11,
+  "unitsPerLayer": 1,
+  "unitsPerCase": 1,
+  "note": ""
+ },
+ "6pk": {
+  "inches": [
+   15.7,
+   11.5,
+   9.18
+  ],
+  "grid": [
+   6,
+   4
+  ],
+  "unitsPerLayer": 4,
+  "unitsPerCase": 4,
+  "label": "6-Pack .5L Shell",
+  "suffix": "6pk",
+  "ids": [
+   "pepsi",
+   "diet-pepsi",
+   "pepsi-zero",
+   "pepsi-wild-cherry",
+   "caffeine-free-diet-pepsi",
+   "mtn-dew",
+   "diet-mtn-dew",
+   "mtn-dew-code-red",
+   "mtn-dew-baja-blast",
+   "mtn-dew-zero",
+   "dr-pepper",
+   "diet-dr-pepper",
+   "dr-pepper-zero",
+   "dr-pepper-cream-soda",
+   "dr-pepper-strawberries-&-cream",
+   "crush-grape",
+   "crush-orange"
+  ],
+  "height": 8,
+  "note": "One shell holds four 6-packs (24 bottles)."
+ },
+ "g12": {
+  "inches": [
+   15.8,
+   10.4,
+   7.1
+  ],
+  "grid": [
+   6,
+   4
+  ],
+  "unitsPerLayer": 2,
+  "unitsPerCase": 2,
+  "label": "12-Pack",
+  "suffix": "12pk",
+  "ids": [
+   "fruit-punch",
+   "lemon-lime",
+   "cool-blue",
+   "glacier-freeze",
+   "orange",
+   "glacier-cherry",
+   "zero-cool-blue",
+   "zero-fruit-punch",
+   "zero-lemon-lime",
+   "zero-orange",
+   "zero-grape",
+   "zero-glacier-freeze"
+  ],
+  "height": 8,
+  "note": "One case holds two 12-packs (24 bottles)."
+ },
+ "propel12": {
+  "inches": [
+   10.41,
+   8.13,
+   7.56
+  ],
+  "grid": [
+   4,
+   3
+  ],
+  "unitsPerLayer": 1,
+  "unitsPerCase": 1,
+  "label": "0.5L 12-Pack",
+  "suffix": "12pk",
+  "ids": [
+   "propel-kiwi-strawberry",
+   "propel-lemon",
+   "propel-grape",
+   "propel-berry",
+   "propel-black-cherry",
+   "propel-watermelon"
+  ],
+  "height": 8,
+  "note": "One 12-pack equals one case."
+ },
+ "propel8": {
+  "inches": [
+   10.24,
+   15.36,
+   6.6
+  ],
+  "grid": [
+   4,
+   6
+  ],
+  "unitsPerLayer": 3,
+  "unitsPerCase": 3,
+  "label": "12oz 8-Pack",
+  "suffix": "8pk",
+  "ids": [
+   "propel-kiwi-strawberry",
+   "propel-grape",
+   "propel-tropical-punch"
+  ],
+  "height": 8,
+  "note": "One case holds three 8-packs (24 bottles)."
+ },
+ "lipton12": {
+  "inches": [
+   10.41,
+   8.13,
+   7.56
+  ],
+  "grid": [
+   4,
+   3
+  ],
+  "unitsPerLayer": 1,
+  "unitsPerCase": 2,
+  "label": "0.5L 12-Pack",
+  "suffix": "12pk",
+  "ids": [
+   "lipton-green-tea",
+   "lipton-zero-sugar-green-tea",
+   "lipton-peach",
+   "lipton-zero-sugar-peach",
+   "lipton-zero-sugar-mixed-berry",
+   "lipton-zero-sugar-white-raspberry",
+   "lipton-zero-sugar-pineapple-mango"
+  ],
+  "height": 8,
+  "note": "Place individual packs. Two packs make one case."
+ },
+ "leaf12": {
+  "inches": [
+   10.41,
+   8.13,
+   7.56
+  ],
+  "grid": [
+   4,
+   3
+  ],
+  "unitsPerLayer": 1,
+  "unitsPerCase": 2,
+  "label": "0.5L 12-Pack",
+  "suffix": "12pk",
+  "ids": [
+   "pure-leaf-sweet-tea",
+   "pure-leaf-unsweetened-tea",
+   "pure-leaf-raspberry",
+   "pure-leaf-zero-sugar-sweet-tea"
+  ],
+  "height": 8,
+  "note": "Place individual packs. Two packs make one case."
+ },
+ "leaf6": {
+  "inches": [
+   7.9,
+   5.3,
+   7.85
+  ],
+  "grid": [
+   3,
+   2
+  ],
+  "unitsPerLayer": 1,
+  "unitsPerCase": 2,
+  "label": "0.5L 6-Pack",
+  "suffix": "6pk",
+  "ids": [
+   "pure-leaf-sweet-tea",
+   "pure-leaf-unsweetened-tea",
+   "pure-leaf-extra-sweet-tea",
+   "pure-leaf-raspberry",
+   "pure-leaf-lemon",
+   "pure-leaf-zero-sugar-sweet-tea",
+   "pure-leaf-blackberry"
+  ],
+  "height": 8,
+  "note": "Place individual packs. Two packs make one case."
  }
- products.querySelectorAll(".product-group").forEach(group=>{
-  group.hidden=![...group.querySelectorAll(".prod")].some(b=>!b.hidden);
+};
+const groupsByCategory={
+ CSD:PRODUCT_GROUPS,
+ Isotonic:[{name:"Gatorade",keys:["8","g12"]},{name:"Propel",keys:["propel12","propel8"]}],
+ Tea:[{name:"Lipton",keys:["lipton12"]},{name:"Pure Leaf",keys:["leaf12","leaf6"]}]
+};
+const brandOf=new Map(),items=new Map(),buttonById=new Map(),groupByBrand=new Map();
+const rememberedChoice=new Map(),lastSize=new Map();
+const sizeGroups={
+ CSD:[["12pk","12"],["0.5L 6pk","6pk"],["24pk","24"]],
+ Isotonic:[["20oz 8pk","8"],["12oz 12pk","g12"],["12oz 8pk","propel8"],["0.5L 12pk","propel12"]],
+ Tea:[["0.5L 6pk","leaf6"],["0.5L 12pk","lipton12","leaf12"]]
+};
+const hasTray=key=>key==="8"||key==="g12";
+let priorTarget=null, isotonicBrand="Gatorade", trayPreference=false;
+function sizesFor(category){
+ const keys=new Set(groupsByCategory[category].filter(g=>category!=="Isotonic"||g.name===isotonicBrand).flatMap(g=>g.keys).filter(k=>PACKS[k]?.ids.length));
+ return sizeGroups[category].map(([title,...members])=>[title,...members.filter(k=>keys.has(k))]).filter(row=>row.length>1);
+}
+function groupSize(key){return sizesFor(activeCatalog).find(r=>r.slice(1).includes(key))}
+function visibleSize(group){
+ return groupSize(sizeSelect.value)?.slice(1).find(k=>group.keys.includes(k));
+}
+function showSizes(){
+ const brands=$("isotonicBrands");brands.hidden=activeCatalog!=="Isotonic";
+ brands.replaceChildren(...["Gatorade","Propel"].map(name=>{
+  const b=document.createElement("button");b.type="button";b.textContent=name;
+  b.classList.toggle("active",name===isotonicBrand);b.setAttribute("aria-pressed",String(name===isotonicBrand));
+  b.onclick=()=>{if(name===isotonicBrand)return;isotonicBrand=name;const rows=sizesFor("Isotonic");const saved=rememberedChoice.get("Isotonic"+name);browse("Isotonic",rows.find(r=>r.includes(saved?.[1]))||rows[0]);};return b;
+ }));
+ const nodes=sizesFor(activeCatalog).map(([name,...keys])=>{
+   const b=document.createElement('button');b.type="button";b.dataset.size=name;
+   b.setAttribute("aria-label",name);
+   const active=keys.includes(sizeSelect.value);
+   b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));
+   name.split(" ").forEach(t=>{const span=document.createElement("span");span.textContent=t;b.append(span)});
+   b.onclick=()=>{if(!active)browse(activeCatalog,[name,...keys])};
+   return b;
  });
+ $("sizes").replaceChildren(...nodes);
+}
+function browse(category,row){
+ const [name,...keys]=row;
+ const prior=lastSize.get(category+name);
+ const key=keys.find(k=>allowed(selectedProduct,k))||keys.find(k=>brandOf.get(selectedProduct)?.keys.includes(k))||prior?.[1]||keys[0];
+ const id=allowed(selectedProduct,key)?selectedProduct:prior?.[1]===key?prior[0]:PACKS[key].ids[0];
+ if(hasSection(stacks[selectedIndex]))priorTarget=stacks[selectedIndex];
+ selectedIndex=-1;$("search").value="";
+ choose(id,key);render();
+}
+function chooseCatalog(category){
+ if(category===activeCatalog)return;
+ const saved=rememberedChoice.get(category),rows=sizesFor(category);
+ browse(category,rows.find(r=>r.includes(saved?.[1]))||rows[0]);
+}
+function showReplacement(){
+ const idx=stacks.indexOf(priorTarget),b=$("replacePrevious");
+ b.hidden=selectedIndex>=0||idx<0||!hasSection(priorTarget);
+ if(!b.hidden)b.textContent="Replace product on "+(editorSide==="back"?"back":"front")+" stack "+(idx+1);
+}
+$("replacePrevious").onclick=()=>{
+ const row=priorTarget,section=sectionForEditor(row);
+ if(!section||!stacks.includes(row))return;
+ const key=sizeSelect.value;
+ const changed={...section,product:ps.value,packageType:key,tray:hasTray(key)&&$("tray").checked};
+ if(!allowed(section.mixedFrontProduct,key)){changed.mixedFrontProduct=ps.value;changed.mixedEnabled=false}
+ writeSection(row,changed);selectedIndex=stacks.indexOf(row);loadControls(row);render()
+};
+let activeCatalog="CSD",activeBrand="Pepsi",manualHeight=false;
+const sizeSelect=$("packageType"),mixedSelect=$("mixedFrontProduct");
+const titleCase=s=>s.split("-").map(x=>x[0].toUpperCase()+x.slice(1)).join(" ");
+const colors={kiwi:"#7abe24",lemon:"#e1bf26",grape:"#893ba6",berry:"#db298d",black:"#9a1644",watermelon:"#ec4d4f",tropical:"#fa7834",green:"#70ac27",peach:"#f59135",sweet:"#174baa",unsweetened:"#a22b22",raspberry:"#bd0051",extra:"#773caf",blackberry:"#683389"};
+function fullName(id){
+ const p=items.get(id),group=brandOf.get(id);
+ return group.category==="CSD"?p.name:group.name+" "+p.name;
+}
+function allowed(id,key){return !!PACKS[key]?.ids.includes(id)}
+function asset(id,o,key="12"){
+ const pkg=PACKS[key];
+ return 'assets/'+id+'-'+pkg.suffix+'-'+o+'.png'+((pkg.grid||key==='8')?'?v=28':'');
+}
+function gatoradeAsset(id,o){return asset(id,o,"8")}
+function options(select,values,value){
+ select.replaceChildren(...values.map(([v,n])=>new Option(n,v)));
+ select.value=value;
+}
+function choose(id,key,editing=false){
+ const brand=brandOf.get(id);
+ 
+ if(!brand||!allowed(id,key))return;
+ const previous=sizeSelect.value;
+ selectedProduct=id;activeBrand=brand.name;activeCatalog=brand.category;
+ if(activeCatalog==="Isotonic"){isotonicBrand=brand.name;rememberedChoice.set("Isotonic"+brand.name,[id,key]);}
+ if(!editing&&(previous!==key||selectedIndex<0))$("tray").checked=hasTray(key)&&trayPreference;
+ rememberedChoice.set(activeCatalog,[id,key]);
+ sizeSelect.value=key;
+ lastSize.set(activeCatalog+groupSize(key)[0],[id,key]);
+ showSizes();
+ const sorted=groupsByCategory[activeCatalog].flatMap(b=>b.members.filter(p=>allowed(p.id,key)));
+ const menu=sorted.map(p=>[p.id,p.name]);
+ const oldMix=mixedSelect.value;
+ options(ps,menu,id);
+ options(mixedSelect,menu,allowed(oldMix,key)?oldMix:id);
+ if(!editing&&previous!==key&&!manualHeight){
+   const h=PACKS[key].height;
+   $("height").value=h;
+   $("depthHeights").value=Array(integer("depth",8)).fill(h).join(",");
+   applyStair();
+ }
+ groupByBrand.get(activeBrand).open=true;
+ syncButtons();
+}
+for(const [category,groups] of Object.entries(groupsByCategory)){
+ for(const group of groups){
+  group.category=category;
+  if(category==="CSD"){
+   group.keys=["12","24","6pk"];
+   const priority=PRIORITY_FLAVORS[group.name]||[];
+   const rank=p=>priority.includes(p.id)?priority.indexOf(p.id):999;
+   group.members=PRODUCTS.filter(group.matches).sort((a,b)=>rank(a)-rank(b));
+  }else if(group.name==="Gatorade"){
+   group.members=GATORADE_PRODUCTS;
+  }else{
+   group.members=[...new Set(group.keys.flatMap(k=>PACKS[k].ids))].map(id=>{
+    const flavor=id.replace(/^(propel|lipton|pure-leaf)-/,"");
+    return {id,name:titleCase(flavor),color:colors[flavor.replace("zero-sugar-","").split("-")[0]]||"#678"};
+   });
+  }
+  const section=document.createElement("details"),heading=document.createElement("summary"),list=document.createElement("div");
+  section.className="product-group";heading.textContent=group.name;heading.prepend(sample(group.members[0],true));
+  list.className="product-group-items";section.append(heading,list);products.append(section);
+  groupByBrand.set(group.name,section);
+  for(const p of group.members){
+   if(items.has(p.id))throw Error("Duplicate product "+p.id);
+   items.set(p.id,p);brandOf.set(p.id,group);
+   const b=document.createElement("button");b.className="prod";b.type="button";b.textContent=p.name;b.prepend(sample(p));
+   b.dataset.id=p.id;list.append(b);buttonById.set(p.id,b);
+   b.onclick=()=>{
+    const key=visibleSize(group);
+    choose(p.id,key);updateSelected();
+   };
+  }
+ }
 }
 function syncButtons(){
- refreshProductSidebar();
- productButtons.forEach((b,id)=>b.classList.toggle("active",id===selectedProduct));
+ for(const tab of document.querySelectorAll(".catalog-tab")){
+  const active=tab.textContent===activeCatalog;tab.classList.toggle("active",active);tab.setAttribute("aria-pressed",String(active));
+ }
+ for(const [id,b] of buttonById)b.classList.toggle("active",id===selectedProduct);
+ const pkg=PACKS[sizeSelect.value];
+ $("trayRow").hidden=!hasTray(sizeSelect.value);
+ if($("trayRow").hidden)$("tray").checked=false;
+ showReplacement();
+ $("placementNote").textContent=pkg.note||"";
+ $("orientationHint").hidden=sizeSelect.value!=="propel8";
+ document.querySelector('[data-orientation="long"]').textContent=sizeSelect.value==="propel8"?"Front · 4 bottles":"Long side";
+ document.querySelector('[data-orientation="short"]').textContent=sizeSelect.value==="propel8"?"Side · 6 bottles":"Short side";
  updateCatalog();
- const group=productGroupById.get(selectedProduct);if(group && !group.hidden)group.open=true;
 }
-function missingBlackberryShort(){
- const svg='<svg xmlns="http://www.w3.org/2000/svg" width="460" height="471"><rect width="100%" height="100%" fill="#f2e9f3"/><text x="230" y="210" font-family="Arial" font-size="30" font-weight="bold" text-anchor="middle" fill="#57205e">BLACKBERRY</text><text x="230" y="250" font-family="Arial" font-size="21" text-anchor="middle" fill="#57205e">Short-side art needed</text></svg>';
- return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+function updateCatalog(){
+ const query=$("search").value.trim().toLowerCase(),words=query.split(/\s+/);
+ let found=false;
+ function thumbnail(node,id,key,view){
+   const src=asset(id,view,key);
+   if(node.dataset.src===src)return;
+   node.dataset.src=src;
+   const img=new Image();img.loading="lazy";img.alt="";img.src=src;
+   node.replaceChildren(img);
+ }
+ for(const [brand,section] of groupByBrand){
+   const group=brandOf.get(section.querySelector(".prod").dataset.id);
+   section.hidden=activeCatalog!==group.category;if(section.hidden)continue;
+   const key=visibleSize(group);let first;
+   for(const p of group.members){
+    const b=buttonById.get(p.id);
+    b.hidden=!allowed(p.id,key)||!words.every(t=>(p.name+" "+brand+" "+p.id).toLowerCase().includes(t));
+    if(b.hidden)continue;
+    first??=p;thumbnail(b.firstChild,p.id,key,"long");
+   }
+   section.hidden=!first;
+   if(first){found=true;thumbnail(section.querySelector("summary .sample"),first.id,key,"short")}
+   if(query){section.dataset.open??=String(section.open);section.open=!!first}
+   else if(section.dataset.open!==undefined){section.open=section.dataset.open==="true";delete section.dataset.open}
+ }
+ $("noResults").hidden=found;
 }
-function asset(id,o,pkg){
-  if(pkg==="8")return gatoradeAsset(id,o);
-   if(pkg==="6pk") return `assets/${id}-6pk-${o}.png`;
-  if(pkg==="24") return `assets/${id}-24-${o}.png`;
-  return `assets/${id}-12-${o}.png`;
-}
+for(const tab of document.querySelectorAll(".catalog-tab"))tab.onclick=()=>chooseCatalog(tab.textContent);
+$("search").oninput=updateCatalog;
+function integer(id,max,min=1){return Math.max(min,Math.min(max,Math.floor(Number($(id).value)||min)))}
 function parseDepthHeights(){
- const depth=Math.max(1,+$("depth").value||1);
+ const depth=integer("depth",8);
  let vals=$("depthHeights").value.split(",").map(v=>Math.max(1,Math.min(15,parseInt(v.trim())||0))).filter(Boolean);
- const fallback=Math.max(1,+$("height").value||1);
+ const fallback=integer("height",15);
  while(vals.length<depth) vals.push(vals.length?vals[vals.length-1]:fallback);
  return vals.slice(0,depth);
 }
@@ -391,7 +763,7 @@ function backStairTop(heights){
  return vals.length?Math.max(...vals):11;
 }
 function backDepthForStack(s){
- const hs=Array.isArray(s.backDepthHeights)&&s.backDepthHeights.length?s.backDepthHeights:Array(s.backDepth||1).fill(11);
+ const hs=Array.isArray(s.backDepthHeights)&&s.backDepthHeights.length?s.backDepthHeights:Array(s.backDepth||1).fill(PACKS[s.backPackageType]?.height||11);
  // Also correct automatic staircases in older saved displays; manual lists
  // are left exactly as stored.
  return s.backStairStep?backStairValues(backStairTop(hs),s.backDepth||hs.length):hs;
@@ -399,22 +771,22 @@ function backDepthForStack(s){
 function applyStair(){
  if(!$("stairStep").checked)return;
  // Shared editor always uses outside -> center. Both staircases climb inward.
- const depth=Math.max(1,+$("depth").value||1);
- const tallest=Math.max(1,+$("height").value||1);
+ const depth=integer("depth",8);
+ const tallest=integer("height",15);
  $("depthHeights").value=backStairValues(tallest,depth).join(",");
 }
 function controlsToObject(){
  applyStair();
  const dh=parseDepthHeights();
- return {packageType:$("packageType").value,product:ps.value||"pepsi",height:$("stairStep").checked?Math.max(...dh):dh[0],facings:Math.max(1,+$("facings").value||1),depth:dh.length,depthHeights:dh,orientation:$("orientation").value,caseHeight:+$("caseHeight").value||38,
- mixedEnabled:$("mixedEnabled").checked,mixedFrontProduct:$("mixedFrontProduct").value||"pepsi",mixedFrontDepth:Math.max(1,+$("mixedFrontDepth").value||2),stairStep:$("stairStep").checked};
+ return {tray:hasTray(sizeSelect.value)&&$("tray").checked,packageType:$("packageType").value,product:ps.value||"pepsi",height:$("stairStep").checked?Math.max(...dh):dh[0],facings:integer("facings",8),depth:dh.length,depthHeights:dh,orientation:$("orientation").value,caseHeight:integer("caseHeight",100,15),
+ mixedEnabled:$("mixedEnabled").checked,mixedFrontProduct:$("mixedFrontProduct").value||"pepsi",mixedFrontDepth:integer("mixedFrontDepth",12),stairStep:$("stairStep").checked};
 }
 function hasSection(s,side=editorSide){return !!s&&(side==="back"?!!s.backEnabled:s.frontEnabled!==false);}
 function sectionForEditor(s){return hasSection(s)?(editorSide==="back"?backAsStack(s):s):null;}
 function writeSection(row,section,side=editorSide){
  if(side==="back"){
   // Keep the established saved-display schema; new back-only options are additive.
-  Object.assign(row,{backEnabled:true,backPackageType:section.packageType,backProduct:section.product,backFacings:section.facings,backDepth:section.depth,backDepthHeights:[...section.depthHeights],backOrientation:section.orientation,backCaseHeight:section.caseHeight,backStairStep:!!section.stairStep,backMixedEnabled:!!section.mixedEnabled,backMixedFrontProduct:section.mixedFrontProduct||section.product,backMixedFrontDepth:section.mixedFrontDepth||2});
+  Object.assign(row,{backEnabled:true,backTray:!!section.tray,backPackageType:section.packageType,backProduct:section.product,backFacings:section.facings,backDepth:section.depth,backDepthHeights:[...section.depthHeights],backOrientation:section.orientation,backCaseHeight:section.caseHeight,backStairStep:!!section.stairStep,backMixedEnabled:!!section.mixedEnabled,backMixedFrontProduct:section.mixedFrontProduct||section.product,backMixedFrontDepth:section.mixedFrontDepth||2});
  }else{
   // Legacy attached rows shared the front case scale. Preserve the old back
   // scale before any front edit makes the two independent.
@@ -426,89 +798,68 @@ function writeSection(row,section,side=editorSide){
 function updateEditorLabels(){
  const back=editorSide==="back", face=back?"Back":"Front";
  $("stackSettingsTitle").innerHTML='Stack settings <span class="face-tag">'+face+'</span>';
- $("gatoradeSettingsTitle").innerHTML='Gatorade <span class="face-tag">'+face+'</span>';
  $("depthHeightsLabel").textContent=back?"Depth heights (back → front)":"Depth heights (front → back)";
  $("mixedProductLabel").textContent=face+" product";
  $("mixedDepthLabel").textContent=face+" product depth";
  $("addBtn").textContent=back?"+ Add back stack":"+ Add stack";
 }
 function loadControls(row){
+ priorTarget=null;
  $("search").value="";
  const s=sectionForEditor(row);if(!s)return;
- if(s.packageType==="8"){
-  setCatalogTab("gatorade");selectedGatorade=s.product;gatoradeProductSelect.value=s.product;gatoradeCaseHeight=s.caseHeight||38;
-  $("gatoradeOrientation").value=s.orientation||"long";
-  $("gatoradeHeight").value=s.stairStep?Math.max(...(s.depthHeights||[s.height||6])):(s.height||6);
-  $("gatoradeFacings").value=s.facings||1;
-  $("gatoradeDepth").value=s.depth||1;
-  $("gatoradeStairStep").checked=!!s.stairStep;
-  syncGatoradeButtons();return;
- }
- setCatalogTab("soda");
+ choose(s.product,s.packageType||"12",true);
+ $("tray").checked=hasTray(s.packageType)&&s.tray===true;
  const dh=s.depthHeights||Array(s.depth||1).fill(s.height||1);
  $("packageType").value=s.packageType||"12";ps.value=s.product||"pepsi";
  $("height").value=s.stairStep?Math.max(...dh):(dh[0]||s.height||1);
  $("facings").value=s.facings||1;$("depth").value=dh.length;$("depthHeights").value=dh.join(",");
  $("orientation").value=s.orientation||"long";$("caseHeight").value=s.caseHeight||38;
  $("stairStep").checked=!!s.stairStep;$("mixedEnabled").checked=!!s.mixedEnabled;
- $("mixedFrontProduct").value=s.mixedFrontProduct||"diet-pepsi";$("mixedFrontDepth").value=s.mixedFrontDepth||2;
+ $("mixedFrontProduct").value=allowed(s.mixedFrontProduct,s.packageType)?s.mixedFrontProduct:s.product;$("mixedFrontDepth").value=s.mixedFrontDepth||2;
  toggleMixedFields();selectedProduct=ps.value;syncButtons();
 }
 function toggleMixedFields(){$("mixedFields").classList.toggle("disabled",!$("mixedEnabled").checked)}
-function gatoradeDepthHeights(height,depth,stairStep){
- const h=Math.max(1,Math.min(15,+height||6)),d=Math.max(1,Math.min(8,+depth||1));
- return Array.from({length:d},(_,i)=>stairStep?Math.max(1,h-(d-1-i)):h);
-}
-function gatoradeControlsToObject(){
- const height=Math.max(1,+$("gatoradeHeight").value||6),depth=Math.max(1,+$("gatoradeDepth").value||1),stairStep=$("gatoradeStairStep").checked;
- return {packageType:"8",product:gatoradeProductSelect.value||selectedGatorade,height,facings:Math.max(1,+$("gatoradeFacings").value||1),depth,depthHeights:gatoradeDepthHeights(height,depth,stairStep),orientation:$("gatoradeOrientation").value,caseHeight:gatoradeCaseHeight,stairStep,mixedEnabled:false};
-}
-function readEditor(){return activeCatalog==="gatorade"?gatoradeControlsToObject():controlsToObject();}
+function readEditor(){return controlsToObject()}
 function addForCurrentView(){
  // The form remains sticky across adds and face switches. A backside stack is
  // a distinct logical section; it never silently modifies an existing front.
+ priorTarget=null;
+ $("tray").checked=hasTray(sizeSelect.value)&&trayPreference;
  const section=readEditor(), isBack=editorSide==="back";
  const row=isBack?writeSection({frontEnabled:false,backEnabled:true,packageType:"12",product:"pepsi",facings:1,depth:1,height:1,depthHeights:[1],orientation:"long",caseHeight:section.caseHeight},section):writeSection({backEnabled:false},section);
  const insertAt=isBack?(selectedIndex>=0?selectedIndex:0):(selectedIndex>=0?selectedIndex+1:stacks.length);
  stacks.splice(insertAt,0,row);selectedIndex=insertAt;
- if(activeCatalog==="gatorade"){selectedGatorade=section.product;syncGatoradeButtons();}else{selectedProduct=section.product;syncButtons();}
+ selectedProduct=section.product;syncButtons();
  render();
 }
 function updateSelected(){
  const row=stacks[selectedIndex],s=sectionForEditor(row);if(!s)return;
- if((s.packageType==="8")!==(activeCatalog==="gatorade"))return;
  writeSection(row,readEditor());render();
 }
 function caseMetrics(s,viewOrientation){
- if(s.packageType==="8"){
-  // Physical case: long face = 3 short-side 8-pack assets; short face = 1 long-side asset.
+ const key=s.packageType||"12",reference=s.caseHeight||38;
+ const physical=PACKS[key]?.inches;
+ if(physical){
+  const px=reference/5;
+  return {displayH:physical[2]*px,caseW:physical[viewOrientation==="long"?0:1]*px};
+ }
+ if(key==="8"){  // Physical case: long face = 3 short-side 8-pack assets; short face = 1 long-side asset.
   // Both orientations have the same bottle height. Use a shared fixed geometry for testing.
   const displayH=Math.round((s.caseHeight||38)*2.15);
   const shortAssetW=Math.round(displayH*.68);
-  // Tighten Gatorade side-profile depth spacing without changing soda geometry.
-  // The -8-long PNG is 1774×887 with ~252px transparent padding on each side.
-  // Use the visible four-bottle width, not the padded image width.
+  // Preserve the original case footprint across both views.
   const longAssetW=Math.round(displayH*(1270/887));
   return {displayH,caseW:viewOrientation==="long"?shortAssetW*3:longAssetW};
- }
 
- const pkg=s.packageType||"12";
- const pixelsPerInch=s.caseHeight/TWELVEPACK_HEIGHT_INCHES;
- const displayH = pkg==="6pk"
-   ? Math.round(SIXPK_DIMENSIONS.heightInches*pixelsPerInch)
-   : s.caseHeight;
- const twelvePackW = Math.round(s.caseHeight*(STANDARD[viewOrientation].w/STANDARD[viewOrientation].h));
- const caseW = pkg==="6pk"
-   ? Math.round(SIXPK_DIMENSIONS[viewOrientation].inches*pixelsPerInch)
-   : pkg==="24"
-     ? (viewOrientation==="long" ? twelvePackW : twelvePackW * 2)
-     : twelvePackW;
- // Apply tested 6-pack proportions to every 6-pack flavor.
- // 12-packs and 24-packs retain their original geometry.
- if(pkg==="6pk"){
-   return {displayH:Math.round(displayH*1.18),caseW:Math.round(caseW*0.85)};
  }
- return {displayH,caseW:pkg==="24" && s.side24Width ? s.side24Width : caseW};
+ const factor=STANDARD[viewOrientation];
+ return {displayH:reference,caseW:Math.round(reference*factor.w/factor.h)*(key==="24"&&viewOrientation==="short"?2:1)};
+}
+function trayLayer(box,product,orientation){
+ box.style.position="relative";
+ const layer=new Image();layer.alt="";layer.className="tray-layer";layer.draggable=false;
+ layer.src="assets/tray-"+(product.startsWith("zero-")?"zero":"regular")+"-"+orientation+".png?v=28";
+ box.appendChild(layer);
 }
 function makeStackElement(s,idx,viewOrientation,visibleColumns,productColumns){
  const {displayH,caseW}=caseMetrics(s,viewOrientation);
@@ -528,31 +879,21 @@ function makeStackElement(s,idx,viewOrientation,visibleColumns,productColumns){
         // Short CASE face = one 8-pack LONG face (4 bottles across).
         const caseBox=document.createElement("div");
         caseBox.style.cssText=`display:flex;flex:0 0 auto;width:${caseW}px;height:${displayH}px;overflow:hidden`;
-        // The 8-pack long PNG has ~252px transparent padding on each side
-        // (1774x887 canvas, ~1270px visible product). Crop padding via the
-        // containing box; never squeeze the visible bottles.
-        if(viewOrientation==="short")caseBox.style.position="relative";
         const pieces=viewOrientation==="long"?3:1;
         const imageSide=viewOrientation==="long"?"short":"long";
         for(let piece=0;piece<pieces;piece++){
           const im=document.createElement("img");im.className="case";
           im.src=gatoradeAsset(caseProduct,imageSide);
-          const imageW=viewOrientation==="short" ? displayH*(1774/887) : caseW/pieces;
+          const imageW=caseW/pieces;
           im.style.width=imageW+"px";
           im.style.height=displayH+"px";
-          if(viewOrientation==="short"){
-            im.style.position="absolute";
-            im.style.left=(-(imageW-caseW)/2)+"px";
-            im.style.top="0";
-            im.style.maxWidth="none";
-          }else{
-            im.style.flex="0 0 "+imageW+"px";
-          }
+          im.style.flex="0 0 "+imageW+"px";
           im.onerror=()=>{
             im.style.outline="2px solid red";im.alt="missing: "+im.src;
           };
           caseBox.appendChild(im);
         }
+        if(s.tray===true)trayLayer(caseBox,caseProduct,viewOrientation);
         col.appendChild(caseBox);
       }else if(pkg==="24"){
        // 24pk locked physical rule:
@@ -576,17 +917,21 @@ function makeStackElement(s,idx,viewOrientation,visibleColumns,productColumns){
      }else{
        let im=document.createElement("img");im.className="case";
        im.src=asset(caseProduct,viewOrientation,pkg);
-       im.width=caseW;im.height=displayH;
+       im.style.width=caseW+"px";im.style.height=displayH+"px";
        im.onerror=()=>{im.style.outline="2px solid red";im.alt="missing"};
-       col.appendChild(im);
+       if(pkg==="g12"&&s.tray===true){
+         const wrap=document.createElement("div");
+         wrap.style.cssText="flex:none;width:"+caseW+"px;height:"+displayH+"px";
+         wrap.appendChild(im);trayLayer(wrap,caseProduct,viewOrientation);col.appendChild(wrap);
+       }else col.appendChild(im);
      }
    }
    el.appendChild(col);
  }
  return el;
 }
-function backAsStack(s){const hs=backDepthForStack(s);return {packageType:s.backPackageType||"12",product:s.backProduct||"mtn-dew",facings:s.backFacings||1,depth:hs.length,depthHeights:hs,height:hs[0],orientation:s.backOrientation||"short",caseHeight:s.backCaseHeight||s.caseHeight||38,stairStep:!!s.backStairStep,mixedEnabled:!!s.backMixedEnabled,mixedFrontProduct:s.backMixedFrontProduct||s.backProduct||"mtn-dew",mixedFrontDepth:s.backMixedFrontDepth||2};}
-function productAtDepth(section,i){return section.mixedEnabled&&i<(section.mixedFrontDepth||1)?section.mixedFrontProduct:section.product;}
+function backAsStack(s){const hs=backDepthForStack(s);return {tray:s.backTray===true,packageType:s.backPackageType||"12",product:s.backProduct||"mtn-dew",facings:s.backFacings||1,depth:hs.length,depthHeights:hs,height:hs[0],orientation:s.backOrientation||"short",caseHeight:s.backCaseHeight||s.caseHeight||38,stairStep:!!s.backStairStep,mixedEnabled:!!s.backMixedEnabled,mixedFrontProduct:s.backMixedFrontProduct||s.backProduct||"mtn-dew",mixedFrontDepth:s.backMixedFrontDepth||2};}
+function productAtDepth(section,i){return section.mixedEnabled&&allowed(section.mixedFrontProduct,section.packageType)&&i<(section.mixedFrontDepth||1)?section.mixedFrontProduct:section.product;}
 let displayZoom=1;
 function setBase(base,face,legacyStore){
  const fallback=legacyStore==="meijer"?"riser":legacyStore==="eagle"?"wood":"floor";
@@ -600,35 +945,6 @@ function sample(p,small=false){
  const box=document.createElement("span");box.className="sample"+(small?" small":"");box.style.setProperty("--c",p.color);
  box.dataset.sku=p.id;box.dataset.gatorade=String(GATORADE_PRODUCTS.includes(p));box.setAttribute("aria-hidden","true");return box;
 }
-function updateCatalog(){
- const query=$("search").value.trim().toLowerCase(),pkg=$("packageType").value;
- let found=false;
- for(const [list,isG] of [[products,false],[gatoradeList,true]]){
-  for(const group of list.querySelectorAll(".product-group")){
-   let visible=false;
-   for(const btn of group.querySelectorAll(".prod")){
-    const id=btn.querySelector(".sample").dataset.sku;
-    btn.hidden=(!isG&&!availableForPackage(id,pkg))||!query.split(/\s+/).every(t=>(btn.textContent+" "+id+" "+group.querySelector("summary").textContent).toLowerCase().includes(t));
-    if(!btn.hidden)visible=true;
-   }
-   group.hidden=!visible;
-   if(query){if(group.dataset.wasOpen===undefined)group.dataset.wasOpen=String(group.open);group.open=visible}
-   else if(group.dataset.wasOpen!==undefined){group.open=group.dataset.wasOpen==="true";delete group.dataset.wasOpen}
-   if(visible&&isG===(activeCatalog==="gatorade"))found=true;
-  }
- }
- $("noResults").hidden=found;
- for(const box of document.querySelectorAll(".sample")){
-  const small=box.classList.contains("small"),id=box.dataset.sku;
-  const src=asset(id,small?"short":"long",box.dataset.gatorade==="true"?"8":small?"12":pkg);
-  if(box.dataset.src===src)continue;
-  box.dataset.src=src;
-  const img=new Image();img.alt="";img.loading="lazy";
-  img.onerror=()=>{if(box.dataset.src===src)box.textContent=id.split("-").map(w=>w[0]).join("").toUpperCase().slice(0,3)};
-  box.replaceChildren(img);img.src=src;
- }
-}
-$("search").oninput=updateCatalog;
 function syncOrientation(){
  document.querySelectorAll("[data-orientation]").forEach(btn=>{
  const on=$(btn.dataset.target).value===btn.dataset.orientation;
@@ -658,7 +974,7 @@ function palletLayout(width,view){
   }
   span=Math.max(width,front,back);
  }
- const one=unit*across,count=Math.max(1,Math.ceil(span/one));
+ const one=unit*across,count=Math.max(1,Math.ceil((span-0.00001)/one));
  return {width:one*count,count,height:Math.round(reference*.95)*(kind==="riser"?2:1)};
 }
 function drawSupport(ctx,w,h,kind,n){
@@ -692,7 +1008,7 @@ function drawSupport(ctx,w,h,kind,n){
 }
 function fitBuild(){
  const build=$("build"),stage=$("displayStage"),content=$("stageContent"),base=$("support");
- const w=build.offsetWidth,h=build.offsetHeight,visible=hasViewContent(currentView)&&w>0&&h>0;
+ const w=parseFloat(getComputedStyle(build).width),h=parseFloat(getComputedStyle(build).height),visible=hasViewContent(currentView)&&w>0&&h>0;
  const layout=palletLayout(visible?w:0,currentView),bh=layout.height,pw=layout.width;
  $("empty").hidden=visible;
  $("emptyTitle").textContent=stacks.length?"Add a stack on this side":"Build your display";
@@ -727,6 +1043,7 @@ $("displayZoom").oninput=()=>{
 };
 window.addEventListener("resize",()=>{if($("build").children.length)fitBuild()});
 function render(){
+ showReplacement();
  const build=$("build"); build.innerHTML="";
  const isSide=currentView==="left"||currentView==="right";
  build.classList.toggle("side-mode",isSide);
@@ -770,7 +1087,7 @@ function render(){
  else if(currentView==="back"){
    [...stacks].map((s,idx)=>({s,idx})).reverse().forEach(({s,idx})=>{
      if(!s.backEnabled)return;
-     const b=backAsStack(s), dh=b.depthHeights||[b.height];
+     const b=backAsStack(s), dh=b.mixedEnabled?b.depthHeights:[Math.max(...b.depthHeights)];
      const {caseW,displayH}=caseMetrics(b,b.orientation);
      const lane=document.createElement("div");
      lane.style.cssText=`position:relative;flex:0 0 auto;width:${caseW*b.facings}px;height:${displayH*Math.max(...dh)}px;cursor:pointer`;
@@ -828,39 +1145,8 @@ function render(){
        maxH=Math.max(maxH,m.displayH*Math.max(...hs));
      }
    });
-
-   // For a pallet made entirely of 24-packs, the side camera sees only
-   // the outside row. Keep front/back and all other package views unchanged.
-   const pure24Side=frontParts.length>0 && backParts.length===0 &&
-     frontParts.every(p=>p.s.packageType==="24" && !p.s.mixedEnabled);
-   if(pure24Side){
-     // Four short-side 24-packs equal three long-side 24-packs in depth.
-     // Side-only width overrides do not alter the front view.
-     const shortW=caseMetrics(frontParts[0].s,"short").caseW;
-     const sideW=ori=>ori==="short"?shortW:shortW*4/3;
-     const span=Math.max(...frontParts.map(p=>sideW(p.ori)*p.hs.length));
-     const visible=currentView==="left"?frontParts[0]:frontParts[frontParts.length-1];
-     const heights=visible.hs.slice();
-     if(currentView==="left")heights.reverse();
-     const el=makeStackElement({...visible.s,side24Width:sideW(visible.ori)},visible.idx,visible.ori,heights);
-     el.style.position="absolute";
-     el.style.left=(currentView==="left"?span-sideW(visible.ori)*heights.length:0)+"px";
-     el.style.bottom="0";
-     build.appendChild(el);
-     build.style.width=span+"px";
-     build.style.height=Math.max(1,...frontParts.map(p=>p.m.displayH*Math.max(...p.hs)))+"px";
-   }else{
    const totalSpan=Math.max(1,frontSpan+backSpan);
 
-   // Side camera X ordering: LEFT sees facing 0 first; RIGHT sees the highest
-   // facing index first. Facings affect occlusion only, never physical Z width.
-   function cameraRank(part){
-     return currentView==="left" ? 0 : Math.max(0,part.facings-1);
-   }
-
-   // Render one logical side profile. Since all facings of a single stack share
-   // the same depth-height profile today, they collapse to ONE side profile.
-   // This is the key fix: 3 facings no longer become 3 depth columns.
    function drawProfile(part, side){
      let hs=part.hs.slice();
      let prods=part.prods ? part.prods.slice() : hs.map(()=>part.s.product);
@@ -872,7 +1158,7 @@ function render(){
        physicalLeft=0;                 // hs already FRONT -> inward
      }else{
        hs.reverse();prods.reverse();  // inward -> BACK
-       physicalLeft=frontSpan;
+       physicalLeft=totalSpan-part.m.caseW*hs.length;
      }
 
      // LEFT SIDE is the mirror of that SAME physical axis.
@@ -890,7 +1176,6 @@ function render(){
      el.style.position="absolute";
      el.style.bottom="0";
      el.style.left=left+"px";
-     el.style.zIndex=String(100-cameraRank(part));
      el.onclick=null;
      build.appendChild(el);
    }
@@ -919,7 +1204,6 @@ function render(){
    build.appendChild(frontMark);build.appendChild(backMark);
    build.style.width=totalSpan+"px";
    build.style.height=Math.max(1,maxH)+"px";
-   }
  }
  fitBuild();
  renderCounts();
@@ -1007,11 +1291,10 @@ function loadTop24(id){
 async function exportCaptureOverhead(){
   const units=[];
   let x=0,frontDepth=0,backDepth=0;
-  const baseHeight=38;
-  // Shared 24-pack footprint: four long-side-out cases in depth occupy
-  // exactly the same distance as three short-side-out cases.
-  const overheadFace=orientation=>orientation==="long"?120:90;
-  const overheadDepth=orientation=>orientation==="long"?90:120;
+  const baseHeight=stacks.find(s=>s.frontEnabled!==false)?.caseHeight||stacks.find(s=>s.backEnabled)?.backCaseHeight||38;
+  // Match the front, back and side cameras.
+  const overheadFace=orientation=>caseMetrics({caseHeight:baseHeight,packageType:"24"},orientation).caseW;
+  const overheadDepth=orientation=>overheadFace(orientation==="long"?"short":"long");
   for(const s of stacks){
     if(s.packageType==="24"&&s.frontEnabled!==false){
       const face=overheadFace(s.orientation);
@@ -1087,12 +1370,11 @@ async function exportCaptureView(view){
   const build=$("build");
   await exportWaitForImages([...build.querySelectorAll("img")]);
   const base=build.getBoundingClientRect();
-  const factor=base.width/Math.max(1,build.offsetWidth)||1;
-  const w=Math.max(1,Math.ceil(build.offsetWidth));
-  const h=Math.max(1,Math.ceil(build.offsetHeight));
+  const w=parseFloat(getComputedStyle(build).width),h=parseFloat(getComputedStyle(build).height);
+  const factor=base.width/Math.max(1,w)||1;
   const canvas=document.createElement("canvas");
   const layout=palletLayout(w,view),bh=layout.height,pw=layout.width;
-  canvas.width=pw*EXPORT_DETAIL;canvas.height=(h+bh)*EXPORT_DETAIL;
+  canvas.width=Math.ceil(pw*EXPORT_DETAIL);canvas.height=Math.ceil((h+bh)*EXPORT_DETAIL);
   const ctx=canvas.getContext("2d");
   if(!ctx)throw new Error("Canvas unavailable");
   ctx.scale(EXPORT_DETAIL,EXPORT_DETAIL);
@@ -1300,58 +1582,72 @@ $("storeSave").onclick=()=>{
  },"image/png");
 };
 new ResizeObserver(fitBuild).observe($("build").parentElement);
-// The number of retail units represented by one visible stack layer differs
-// by package. A loaded 6pk shell and a three-pack Gatorade layer are already
-// complete cases, so their accounting count must not be divided again.
-const CASE_CONVERSION={
- "12":{unitsPerLayer:1,unitsPerCase:2},
- "24":{unitsPerLayer:1,unitsPerCase:1},
- "6pk":{unitsPerLayer:4,unitsPerCase:4},
- "8":{unitsPerLayer:3,unitsPerCase:3}
-};
-function renderCounts(){
- const totals=new Map();let grandCases=0;
- function addSection(section){
-  const hs=section.depthHeights||[section.height||1],facings=section.facings||1,pkg=section.packageType||"12";
-  const conversion=CASE_CONVERSION[pkg]||CASE_CONVERSION["12"];
-  hs.forEach((h,i)=>{
-   const cases=h*facings*conversion.unitsPerLayer/conversion.unitsPerCase;
-   const key=pkg+"|"+productAtDepth(section,i);
-   totals.set(key,(totals.get(key)||0)+cases);grandCases+=cases;
-  });
+// Round once for a SKU across all front, back and mixed-depth placements.
+function caseTotals(rows){
+ const totals=new Map();
+ function count(s){
+   const key=s.packageType||"12",pack=PACKS[key];
+   (s.depthHeights||[s.height||1]).forEach((height,d)=>{
+    const id=productAtDepth(s,d),sku=key+"|"+id;
+    const entry=totals.get(sku)||{id,key,units:0};
+    entry.units+=height*(s.facings||1)*pack.unitsPerLayer;
+    totals.set(sku,entry);
+   });
  }
- for(const row of stacks){if(row.frontEnabled!==false)addSection(row);if(row.backEnabled)addSection(backAsStack(row));}
- let html="<b>Case count</b>";
- for(const p of [...PRODUCTS,...GATORADE_PRODUCTS])for(const pkg of ["12","24","6pk","8"]){
-  const cases=totals.get(pkg+"|"+p.id);if(!cases)continue;
-  const pack=pkg==="8"?"8pk × 3":pkg==="6pk"?"6pk shell":pkg==="24"?"24pk":"12pk";
-  html+=`<div class="countrow"><span><i style="background:${p.color}"></i>${p.name} ${pack}</span><b>${cases}</b></div>`;
- }
- html+=`<div class="countrow"><b>Total cases</b><b>${grandCases}</b></div>`;
- $("counts").innerHTML=html;
+ for(const row of rows){if(row.frontEnabled!==false)count(row);if(row.backEnabled)count(backAsStack(row))}
+ let total=0;
+ for(const item of totals.values()){item.cases=Math.ceil(item.units/PACKS[item.key].unitsPerCase);total+=item.cases}
+ return {totals,total};
 }
-["gatoradeOrientation","gatoradeHeight","gatoradeFacings","gatoradeDepth","gatoradeStairStep"].forEach(id=>$(id).addEventListener("change",updateSelected));
+function renderCounts(){
+ const {totals,total}=caseTotals(stacks);
+ let html="<b>Case count</b>";
+ for(const p of items.values())for(const key of brandOf.get(p.id).keys){
+   const row=totals.get(key+"|"+p.id);if(!row)continue;
+   const pkg=PACKS[key];
+   html+='<div class="countrow" data-sku="'+key+'|'+p.id+'"><span><i style="background:'+p.color+'"></i><span class="itemText">'+fullName(p.id)+'<small>'+pkg.label+' · '+row.units+' retail unit'+(row.units===1?'':'s')+'</small></span></span><b>'+row.cases+'</b></div>';
+ }
+ $("counts").innerHTML=html+'<div class="countrow"><b>Total cases</b><b id="grandCases">'+total+'</b></div>';
+}
 $("mixedEnabled").onchange=()=>{toggleMixedFields();updateSelected()};
 ["mixedFrontProduct","mixedFrontDepth"].forEach(id=>$(id).onchange=updateSelected);
-ps.onchange=()=>{selectedProduct=ps.value;syncButtons();updateSelected()};
-$("packageType").onchange=()=>{
- const pkg=$("packageType").value,h=pkg==="6pk"?8:11;
- refreshProductSidebar();selectedProduct=ps.value;
- $("height").value=h;
- if($("stairStep").checked)applyStair();else $("depthHeights").value=Array(Math.max(1,+$("depth").value||1)).fill(h).join(",");
- syncButtons();updateSelected();
+ps.onchange=()=>{choose(ps.value,sizeSelect.value);updateSelected()};
+$("tray").onchange=()=>{trayPreference=$("tray").checked;updateSelected()};
+["facings","orientation"].forEach(id=>$(id).oninput=updateSelected);
+$("caseHeight").oninput=()=>{
+ const value=integer("caseHeight",100,15);
+ for(const s of stacks){s.caseHeight=value;if(s.backEnabled)s.backCaseHeight=value}
+ updateSelected();render();
 };
-["facings","caseHeight","orientation"].forEach(id=>$(id).oninput=updateSelected);
-$("depthHeights").oninput=()=>{let vals=$("depthHeights").value.split(",").map(v=>v.trim()).filter(Boolean);if(vals.length){$("depth").value=vals.length;$("height").value=$("stairStep").checked?Math.max(...vals.map(Number)):vals[0]}updateSelected()};
-$("depth").oninput=()=>{if($("stairStep").checked){applyStair()}else{let d=Math.max(1,+$("depth").value||1), vals=parseDepthHeights();$("depthHeights").value=vals.slice(0,d).join(",")}updateSelected()};
-$("height").oninput=()=>{if($("stairStep").checked){applyStair()}else{let vals=parseDepthHeights();vals[0]=Math.max(1,+$("height").value||1);$("depthHeights").value=vals.join(",")}updateSelected()};
-$("stairStep").onchange=()=>{if($("stairStep").checked)applyStair();updateSelected()};
+$("depthHeights").oninput=()=>{
+ manualHeight=true;
+ const vals=$("depthHeights").value.split(",").map(v=>parseInt(v,10)).filter(Number.isFinite).slice(0,8);
+ if(vals.length){$("depth").value=vals.length;$("height").value=$("stairStep").checked?Math.max(...vals):vals[0]}
+ updateSelected();
+};
+$("depth").oninput=()=>{if($("stairStep").checked)applyStair();else $("depthHeights").value=parseDepthHeights().join(",");updateSelected()};
+$("height").oninput=()=>{
+ manualHeight=true;
+ if($("stairStep").checked)applyStair();
+ else $("depthHeights").value=Array(integer("depth",8)).fill(integer("height",15)).join(",");
+ updateSelected();
+};
+$("stairStep").onchange=()=>{
+ if($("stairStep").checked)applyStair();
+ else $("depthHeights").value=Array(integer("depth",8)).fill(integer("height",15)).join(",");
+ updateSelected();
+};
+for(const [id,max,min] of [["depth",8,1],["facings",8,1],["height",15,1],["caseHeight",100,15],["mixedFrontDepth",12,1]]){
+ $(id).onblur=()=>{$(id).value=integer(id,max,min)};
+}
+function resetTray(){priorTarget=null;$("tray").checked=hasTray(sizeSelect.value)&&trayPreference;showReplacement()}
 function deleteSelected(){
  const row=stacks[selectedIndex];if(!hasSection(row))return;
  // Templates may contain both faces of one row. Delete the selected face only.
  if(editorSide==="back"&&row.frontEnabled!==false){row.backEnabled=false;selectedIndex=-1;}
  else if(editorSide==="front"&&row.backEnabled){row.frontEnabled=false;selectedIndex=-1;}
  else {stacks.splice(selectedIndex,1);selectedIndex=-1;}
+ resetTray();
  render();
 }
 // Reverse the physical left-to-right order of entire rows. Attached backside
@@ -1364,12 +1660,12 @@ $("reverseFlowBtn").onclick=()=>{
  if(selectedIndex>=0)loadControls(stacks[selectedIndex]);
  render();
 };
-$("addBtn").onclick=addForCurrentView;$("clearBtn").onclick=()=>{stacks=[];selectedIndex=-1;render()};
+$("addBtn").onclick=addForCurrentView;$("clearBtn").onclick=()=>{stacks=[];selectedIndex=-1;resetTray();render()};
 $("deleteTopBtn").onclick=deleteSelected;
 function setView(view,title,btnId){
  // Only front/back tabs change the editor target. Side cameras are inspections
  // of the same display. A new target does not inherit selection from the other face.
- if((view==="front"||view==="back")&&view!==editorSide){editorSide=view;selectedIndex=-1;}
+ if((view==="front"||view==="back")&&view!==editorSide){editorSide=view;selectedIndex=-1;resetTray();}
  currentView=view;$("viewTitle").textContent=title;
  ["frontBtn","leftBtn","rightBtn","backBtn"].forEach(id=>$(id).classList.toggle("active",id===btnId));
  updateEditorLabels();selectedProduct=ps.value;syncButtons();render();
@@ -1477,7 +1773,8 @@ $("mobileSettingsBtn").onclick=()=>{document.body.classList.remove("products-ope
 $("mobileScrim").onclick=closeMobilePanels;
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("pageshow",()=>{sessionStorage.removeItem("display-builder-sw-reloaded")},{once:true});
- window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>{reg.update().catch(()=>{});navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!sessionStorage.getItem("display-builder-sw-reloaded")){sessionStorage.setItem("display-builder-sw-reloaded","1");location.reload();}});}).catch(()=>{}));
+ const wasControlled=!!navigator.serviceWorker.controller;
+ window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>{reg.update().catch(()=>{});navigator.serviceWorker.addEventListener("controllerchange",()=>{if(wasControlled&&!stacks.length&&!sessionStorage.getItem("display-builder-sw-reloaded")){sessionStorage.setItem("display-builder-sw-reloaded","1");location.reload();}});}).catch(()=>{}));
 }
 
 // Display Library: published templates load from display-library.json; personal
@@ -1500,5 +1797,5 @@ $("libraryImport").onclick=()=>$("libraryFile").click();
 $("libraryFile").onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{const incoming=normalizeTemplates(JSON.parse(await file.text()));const map=new Map(localTemplates.map(t=>[t.name.toLowerCase(),t]));incoming.forEach(t=>map.set(t.name.toLowerCase(),t));localTemplates=[...map.values()];localStorage.setItem(LIBRARY_KEY,JSON.stringify(localTemplates));refreshLibrary();libraryStatus("Imported "+incoming.length+" template(s) into this browser. Download and publish to share.");}catch(err){libraryStatus("Import failed: "+err.message);}e.target.value="";};
 if(location.protocol.startsWith("http")){fetch("./display-library.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("No published library yet");return r.json();}).then(data=>{publishedTemplates=normalizeTemplates(data);refreshLibrary();}).catch(()=>{});}
 refreshLibrary();
-ps.value="pepsi";selectedProduct=ps.value;updateEditorLabels();syncButtons();render();
+choose("pepsi","12");updateEditorLabels();render();
 </script></body></html>
