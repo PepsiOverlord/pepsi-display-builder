@@ -159,13 +159,30 @@ button.primary,#exportBtn,#addBtn,.export-actions .primary,.library-actions .pri
 @media(min-width:901px) and (max-width:1100px){#sizes:has([data-size="2 Liter"]) button{font-size:11px}}
 #replacePrevious{width:100%;border:1px solid #abc6f9;border-radius:7px;background:#edf4ff;color:#1149b4;font-size:12px;font-weight:600;padding:8px;margin:0 0 12px;cursor:pointer}
 .tray-layer{display:block;position:absolute;bottom:0;left:0;width:100%;height:35%;pointer-events:none;max-width:none}
+/* Face controls share the toolbar with the two inspection cameras. */
+.views #leftBtn{margin-left:3px;border-left:1px solid var(--line)}
+.edits{flex-wrap:wrap}
+@media(min-width:901px) and (max-width:1199px){
+ .workbar .views button{padding-inline:7px;font-size:12px}
+ .workbar .edits button{padding-inline:4px;font-size:11px}
+ #addBtn{padding-inline:7px;font-size:12px}
+}
+@media(max-width:650px){
+ .workbar .views button{padding-inline:4px;min-height:32px}
+ .workbar .edits{justify-content:flex-start}
+ .workbar .edits button{min-height:32px;padding:4px 5px}
+ .workbar .edits #mobileProductsBtn,.workbar .edits #mobileSettingsBtn{font-weight:700;color:var(--blue)}
+ .views{min-width:0}
+}
+@media(max-width:379px){.workbar>div:first-child .views{flex-basis:100%}#addBtn{margin-left:auto}}
+
 </style></head>
 <body><header class="top"><div class="brand"><span class="globe"></span><b>Display Builder</b></div><div class="tools"><button id="libraryBtn" title="Display Library" aria-label="Display Library"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6V4h7l2 3h9v13H3Z"/></svg>Display Library</button><button id="storePreviewBtn" title="Store Preview" aria-label="Store Preview"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 17l6-6 5 5 3-3 4 4 M15 8h1"/></svg>Store Preview</button><button id="exportBtn" title="Preview Display" aria-label="Preview Display"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 14v7h16v-7"/></svg>Preview Display</button></div></header><div class="app">
 <aside class="left"><h2>Products</h2><div class="catalog-tabs"><button type="button" id="sodaTab" class="catalog-tab active" aria-pressed="true">CSD</button><button type="button" id="gatoradeTab" class="catalog-tab" aria-pressed="false">Isotonic</button><button type="button" class="catalog-tab" id="teaTab" aria-pressed="false">Tea</button><button class="catalog-tab" id="energyTab" type="button" aria-pressed="false">Energy</button></div><div class="segments" id="isotonicBrands" role="group" aria-label="Isotonic brand" hidden></div><div class="segments" id="sizes" role="group" aria-label="Package size"></div><input type="hidden" id="packageType" value="12"><label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6"/></svg><input type="search" id="search" placeholder="Search products" aria-label="Search products"></label><div id="noResults" hidden>No matching products</div><div id="products" class="soda-list"></div></aside>
-<main class="main"><div class="workbar"><div><nav class="views" aria-label="Display angle"><button id="frontBtn" class="active">Front</button><button id="leftBtn">Left</button><button id="rightBtn">Right</button><button id="backBtn">Backside</button></nav><button class="action" id="addBtn">+ Add stack</button></div>
+<main class="main"><div class="workbar"><div><nav class="views" aria-label="Display angle"><button id="frontBtn" class="active">Front</button><button id="centerBtn" title="Edit only the products between Front and Backside">Center</button><button id="backBtn">Backside</button><button id="leftBtn">Left</button><button id="rightBtn">Right</button></nav><button class="action" id="addBtn">+ Add stack</button></div>
 <div class="shop"><label>Display base<select id="baseType"><option value="floor">None</option><option value="riser">Grocery Pallet/Plastic</option><option value="wood">Grocery Pallet</option><option value="plastic">Pepsi Pallet</option></select></label>
 <label id="palletOptions" hidden>Pallet orientation<select id="palletFace"><option value="long">Long side out</option><option value="short">Short side out</option></select></label></div>
-<div class="edits"><button id="mobileProductsBtn" class="mobile-only">Products</button><button id="mobileSettingsBtn" class="mobile-only">Settings</button><button id="reverseFlowBtn" title="Reverse flow" aria-label="Reverse flow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18l-4-4M21 16H3l4 4"/></svg>Reverse flow</button><button id="deleteTopBtn" title="Delete selected" aria-label="Delete selected"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>Delete selected</button><button id="clearBtn">Clear</button></div></div><div class="stage" id="displayStage"><div class="stage-content" id="stageContent"><div class="stage-title" id="viewTitle">Front view</div><div id="build" class="build"></div><canvas id="support" hidden></canvas><div class="empty" id="empty"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l10 5v10l-10 5-10-5V7z M2 7l10 5 10-5M12 12v10M7 4.5l10 5"/></svg><strong id="emptyTitle">Build your display</strong>Choose a product and select <b>+ Add stack</b>.</div></div></div>
+<div class="edits"><button id="mobileProductsBtn" class="mobile-only">Products</button><button id="mobileSettingsBtn" class="mobile-only">Settings</button><button id="reverseFlowBtn" title="Reverse left-to-right stack order" aria-label="Reverse flow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18l-4-4M21 16H3l4 4"/></svg>Reverse flow</button><button id="swapFacesBtn" title="Exchange the front and backside products, keeping the center in place"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20V4m-4 4 4-4 4 4M17 4v16m-4-4 4 4 4-4"/></svg>Swap front/back</button><button id="deleteTopBtn" title="Delete selected" aria-label="Delete selected"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>Delete selected</button><button id="clearBtn">Clear</button></div></div><div class="stage" id="displayStage"><div class="stage-content" id="stageContent"><div class="stage-title" id="viewTitle">Front view</div><div id="build" class="build"></div><canvas id="support" hidden></canvas><div class="empty" id="empty"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l10 5v10l-10 5-10-5V7z M2 7l10 5 10-5M12 12v10M7 4.5l10 5"/></svg><strong id="emptyTitle">Build your display</strong>Choose a product and select <b>+ Add stack</b>.</div></div></div>
 <div class="zoom-tools"><button id="zoomOut" aria-label="Zoom out">−</button><input aria-label="Zoom" id="displayZoom" type="range" min="50" max="250" step="10" value="100"><output id="displayZoomValue">100%</output><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomFit" title="Fit display" aria-label="Fit display"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div></main>
 <aside class="right"><div id="sodaSettings"><h3 id="stackSettingsTitle">Front stack settings</h3>
 <div class="field pair"><label for="productSelect">Product</label><select id="productSelect"></select></div>
@@ -658,7 +675,7 @@ function chooseCatalog(category){
 function showReplacement(){
  const idx=stacks.indexOf(priorTarget),b=$("replacePrevious");
  b.hidden=selectedIndex>=0||idx<0||!hasSection(priorTarget);
- if(!b.hidden)b.textContent="Replace product on "+(editorSide==="back"?"back":"front")+" stack "+(idx+1);
+ if(!b.hidden)b.textContent="Replace product on "+editorSide+" stack "+(stacks.slice(0,idx+1).filter(s=>hasSection(s)).length);
 }
 $("replacePrevious").onclick=()=>{
  const row=priorTarget,section=sectionForEditor(row);
@@ -826,9 +843,19 @@ function controlsToObject(){
  return {tray:hasTray(sizeSelect.value)&&$("tray").checked,packageType:$("packageType").value,product:ps.value||"pepsi",height:$("stairStep").checked?Math.max(...dh):dh[0],facings:integer("facings",8),depth:dh.length,depthHeights:dh,orientation:$("orientation").value,caseHeight:integer("caseHeight",100,15),
  mixedEnabled:$("mixedEnabled").checked,mixedFrontProduct:$("mixedFrontProduct").value||"pepsi",mixedFrontDepth:integer("mixedFrontDepth",12),stairStep:$("stairStep").checked};
 }
-function hasSection(s,side=editorSide){return !!s&&(side==="back"?!!s.backEnabled:s.frontEnabled!==false);}
+// Center rows use the existing stack fields. Absent section means a legacy exterior row.
+const isCenter=row=>row?.section==="center";
+const hasCenter=()=>stacks.some(isCenter);
+function hasSection(s,side=editorSide){
+ if(!s)return false;
+ if(isCenter(s)||side==="center")return isCenter(s)&&side==="center";
+ return side==="back"?!!s.backEnabled:s.frontEnabled!==false;
+}
 function sectionForEditor(s){return hasSection(s)?(editorSide==="back"?backAsStack(s):s):null;}
 function writeSection(row,section,side=editorSide){
+ if(side==="center"){
+  return Object.assign(row,section,{section:"center",frontEnabled:false,backEnabled:false,depthHeights:[...section.depthHeights]});
+ }
  if(side==="back"){
   // Keep the established saved-display schema; new back-only options are additive.
   Object.assign(row,{backEnabled:true,backTray:!!section.tray,backPackageType:section.packageType,backProduct:section.product,backFacings:section.facings,backDepth:section.depth,backDepthHeights:[...section.depthHeights],backOrientation:section.orientation,backCaseHeight:section.caseHeight,backStairStep:!!section.stairStep,backMixedEnabled:!!section.mixedEnabled,backMixedFrontProduct:section.mixedFrontProduct||section.product,backMixedFrontDepth:section.mixedFrontDepth||2});
@@ -841,11 +868,11 @@ function writeSection(row,section,side=editorSide){
  return row;
 }
 function updateEditorLabels(){
- const back=editorSide==="back", face=back?"Back":"Front";
+ const back=editorSide==="back", face=back?"Back":editorSide==="center"?"Center":"Front";
  $("stackSettingsTitle").innerHTML='Stack settings <span class="face-tag">'+face+'</span>';
  $("depthHeightsLabel").textContent=back?"Depth heights (back → front)":"Depth heights (front → back)";
- $("mixedProductLabel").textContent=face+" product";
- $("mixedDepthLabel").textContent=face+" product depth";
+ $("mixedProductLabel").textContent=(editorSide==="center"?"Front":face)+" product";
+ $("mixedDepthLabel").textContent=(editorSide==="center"?"Front":face)+" product depth";
  $("addBtn").textContent=back?"+ Add back stack":"+ Add stack";
 }
 function loadControls(row){
@@ -1043,12 +1070,13 @@ function palletLayout(width,view){
  const unit=caseMetrics({packageType:"12",caseHeight:reference},"short").caseW;
  let span=width;
  if(!side){
-  let front=0,back=0;
+  let front=0,back=0,center=0;
   for(const s of stacks){
+   if(isCenter(s)){center+=caseMetrics(s,s.orientation||"long").caseW*(s.facings||1);continue}
    if(s.frontEnabled!==false)front+=caseMetrics(s,s.orientation||"long").caseW*(s.facings||1);
    if(s.backEnabled){const b=backAsStack(s);back+=caseMetrics(b,b.orientation).caseW*b.facings;}
   }
-  span=Math.max(width,front,back);
+  span=Math.max(width,front,center,back);
  }
  const one=unit*across,count=Math.max(1,Math.ceil((span-0.00001)/one));
  return {width:one*count,count,height:Math.round(reference*.95)*(kind==="riser"?2:1)};
@@ -1087,7 +1115,7 @@ function fitBuild(){
  const w=parseFloat(getComputedStyle(build).width),h=parseFloat(getComputedStyle(build).height),visible=hasViewContent(currentView)&&w>0&&h>0;
  const layout=palletLayout(visible?w:0,currentView),bh=layout.height,pw=layout.width;
  $("empty").hidden=visible;
- $("emptyTitle").textContent=stacks.length?"Add a stack on this side":"Build your display";
+ $("emptyTitle").textContent=currentView==="center"?"Add a center stack":stacks.length?"Add a stack on this side":"Build your display";
  const sw=stage.clientWidth,sh=stage.clientHeight;
  const fit=Math.max(.01,Math.min(1.25,(sw-48)/Math.max(1,pw),(sh-112)/Math.max(1,h+bh)));
  const scale=fit*displayZoom;
@@ -1118,15 +1146,122 @@ $("displayZoom").oninput=()=>{
  stage.scrollTop=stage.scrollHeight-stage.clientHeight;stage.scrollLeft=(stage.scrollWidth-stage.clientWidth)/2;
 };
 window.addEventListener("resize",()=>{if($("build").children.length)fitBuild()});
+// One floor plan in the existing drawing units. X runs left to right as
+// seen from Front, Z runs from the front edge to the back edge.
+// A section with no lanes has zero width and depth.
+function sectionPlan(rows=stacks){
+ const sections=["front","center","back"].map(name=>({name,lanes:[],width:0,depth:0,height:0}));
+ const add=(band,s,idx)=>{
+  const face=s.orientation||"long",side=face==="long"?"short":"long";
+  const {caseW,displayH}=caseMetrics(s,face),step=caseMetrics(s,side).caseW;
+  const hs=s.depthHeights?.length?s.depthHeights:Array(s.depth||1).fill(s.height||1);
+  const width=caseW*(s.facings||1),depth=hs.length*step,height=Math.max(...hs)*displayH;
+  band.lanes.push({idx,s,face,side,hs,step,caseW,width,depth,height,x:band.width,
+    products:hs.map((_,d)=>productAtDepth(s,d))});
+  band.width+=width;
+  band.depth=Math.max(band.depth,depth);band.height=Math.max(band.height,height);
+ };
+ rows.forEach((s,i)=>{
+  if(isCenter(s))return add(sections[1],s,i);
+  if(s.frontEnabled!==false)add(sections[0],s,i);
+  if(s.backEnabled)add(sections[2],backAsStack(s),i);
+ });
+ const width=Math.max(...sections.map(b=>b.width)),height=Math.max(...sections.map(b=>b.height));
+ let depth=0;
+ for(const band of sections){
+  band.z=depth;
+  for(const lane of band.lanes){
+   lane.x+=(width-band.width)/2;
+   lane.z=depth+(band.name==="back"?band.depth-lane.depth:0);
+  }
+  depth+=band.depth;
+ }
+ return {sections,width,depth,height};
+}
+
+// Front/back use the same footprint from opposite directions. The Center
+// editor isolates the middle row even when both outside faces obscure it.
+function projectFaces(build,plan,view){
+ const rear=view==="back",solo=view==="center";
+ const {sections,width}=plan;
+ const bands=solo?[sections[1]]:rear?sections:sections.slice().reverse();
+ build.style.width=width+"px";
+ build.style.height=(solo?sections[1].height:plan.height)+"px";
+ // Skip completely hidden rows behind solid cartons. Open bottles and
+ // shells keep their real transparent openings for the layers behind.
+ const covered=(lane,near)=>near.some(b=>{
+  let edge=lane.x;
+  for(const other of b.lanes){
+   if(other.x>edge+1e-6)break;
+   if(other.height>=lane.height&&["12","24"].includes(other.s.packageType||"12"))
+    edge=Math.max(edge,other.x+other.width);
+   if(edge>=lane.x+lane.width-1e-6)return true;
+  }
+  return false;
+ });
+ for(const [index,band] of bands.entries()){
+  const near=bands.slice(index+1);
+  const editable=band.name===view;
+  for(const lane of (rear?band.lanes.slice().reverse():band.lanes)){
+   if(!editable&&covered(lane,near))continue;
+   const {idx,s,face,hs,products,x,height,width:w}=lane;
+   const box=document.createElement("div");
+   box.dataset.section=band.name;
+   box.style.cssText='position:absolute;bottom:0;isolation:isolate;width:'+w+'px;height:'+height+'px;left:'+(rear?width-x-w:x)+'px';
+   if(editable){
+    box.dataset.stackIndex=String(idx);
+    box.style.cursor="pointer";box.style.touchAction="pan-y";
+    box.classList.toggle("selected",selectedIndex===idx);
+    box.onclick=e=>{e.stopPropagation();selectedIndex=idx;loadControls(stacks[idx]);render()};
+   }else box.style.pointerEvents="none";
+   // Draw only depth rows that can rise above the nearer ones. DOM and
+   // export canvas consume the same far-to-near image sequence.
+   const order=hs.map((_,d)=>d);
+   if((band.name==="back")!==rear)order.reverse();
+   const visible=[];
+   let skyline=0;
+   for(const d of order){
+    if(hs[d]>skyline){visible.push(d);skyline=hs[d]}
+   }
+   for(const d of visible.reverse()){
+    const layer=makeStackElement({...s,product:products[d],height:hs[d]},idx,face,s.facings||1);
+    layer.classList.remove("selected");layer.removeAttribute("data-stack-index");layer.onclick=null;
+    layer.style.cssText="position:absolute;bottom:0;left:0;pointer-events:none;isolation:isolate";
+    box.appendChild(layer);
+   }
+   build.appendChild(box);
+  }
+ }
+}
+function projectEnds(build,plan,view){
+ const mirror=view==="left";
+ for(const band of plan.sections){
+  // Paint the far X lane first. Facings occupy X, never extra depth.
+  for(const lane of (mirror?band.lanes.slice().reverse():band.lanes)){
+   const {idx,s,side,z,depth}=lane;
+   const reverse=(band.name==="back")!==mirror;
+   const order=a=>reverse?a.slice().reverse():a;
+   const el=makeStackElement(s,idx,side,order(lane.hs),order(lane.products));
+   el.classList.remove("selected");el.style.outline="none";
+   el.style.position="absolute";el.style.bottom="0";
+   el.style.left=(mirror?plan.depth-z-depth:z)+"px";
+   el.dataset.section=band.name;el.onclick=null;
+   build.appendChild(el);
+  }
+ }
+}
+
 function render(){
  showReplacement();
  const build=$("build"); build.innerHTML="";
  const isSide=currentView==="left"||currentView==="right";
  build.classList.toggle("side-mode",isSide);
 
- // FRONT/BACK are face cameras. They only show the section that actually faces
- // that camera. FRONT never borrows back facings; BACK never borrows front facings.
- if(currentView==="front"){
+ // Keep the established single-face rendering for displays without center rows.
+ if(!isSide&&(currentView==="center"||hasCenter())){
+   projectFaces(build,sectionPlan(),currentView);
+ }
+ else if(currentView==="front"){
    stacks.forEach((s,idx)=>{
      if(s.frontEnabled===false)return;
      const dh=s.depthHeights||[s.height];
@@ -1182,90 +1317,8 @@ function render(){
    build.style.width=""; build.style.height="";
  }
  else {
-   /*
-     TRUE X/Y/Z SIDE CAMERA
-     X = facings across the display.
-     Z = depth from FRONT to BACK.
-     Y = case height.
-
-     A side camera looks through X. Therefore FACINGS DO NOT become extra Z/depth.
-     For each Z position, only the nearest X lane is visible, except a taller lane
-     farther across X may show above the nearer one.
-
-     Front and back sections are placed once on the same physical Z axis:
-       FRONT -> front depth cells -> back depth cells -> BACK.
-   */
-
-   // One side elevation is built from visible Z columns. We use the selected
-   // physical row's outside X lane for each camera. If several logical rows
-   // overlap at a Z/Y cell, nearest X wins.
-   const frontParts=[], backParts=[];
-   let frontSpan=0, backSpan=0, maxH=0;
-
-   stacks.forEach((s,idx)=>{
-     if(s.frontEnabled!==false){
-       const ori=s.orientation==="long"?"short":"long";
-       const m=caseMetrics(s,ori);
-       const hs=(s.depthHeights||[s.height]).slice(); // FRONT -> inward
-       frontParts.push({idx,s,ori,m,hs,prods:hs.map((_,i)=>productAtDepth(s,i)),facings:Math.max(1,+s.facings||1)});
-       frontSpan=Math.max(frontSpan,m.caseW*hs.length);
-       maxH=Math.max(maxH,m.displayH*Math.max(...hs));
-     }
-     if(s.backEnabled){
-       const b=backAsStack(s);
-       const ori=b.orientation==="long"?"short":"long";
-       const m=caseMetrics(b,ori);
-       const hs=(b.depthHeights||[b.height]).slice(); // BACK -> inward
-       backParts.push({idx,s:b,ori,m,hs,prods:hs.map((_,i)=>productAtDepth(b,i)),facings:Math.max(1,+b.facings||1)});
-       backSpan=Math.max(backSpan,m.caseW*hs.length);
-       maxH=Math.max(maxH,m.displayH*Math.max(...hs));
-     }
-   });
-   const totalSpan=Math.max(1,frontSpan+backSpan);
-
-   function drawProfile(part, side){
-     let hs=part.hs.slice();
-     let prods=part.prods ? part.prods.slice() : hs.map(()=>part.s.product);
-     let physicalLeft=0;
-
-     // Build one canonical physical axis first:
-     // Canonical physical axis: FRONT -> BACK. RIGHT uses it directly; LEFT mirrors it.
-     if(side==="front"){
-       physicalLeft=0;                 // hs already FRONT -> inward
-     }else{
-       hs.reverse();prods.reverse();  // inward -> BACK
-       physicalLeft=totalSpan-part.m.caseW*hs.length;
-     }
-
-     // LEFT SIDE is the mirror of that SAME physical axis.
-     // Mirror both the section position and its internal depth order.
-     const sectionSpan=part.m.caseW*hs.length;
-     let left=physicalLeft;
-     if(currentView==="left"){
-       left=totalSpan-physicalLeft-sectionSpan;
-       hs.reverse();prods.reverse(); // left screen reads BACK -> FRONT
-     } // right screen reads FRONT -> BACK in canonical order
-
-     const el=makeStackElement(part.s,part.idx,part.ori,hs,prods);
-     el.classList.remove("selected");
-     el.style.outline="none";
-     el.style.position="absolute";
-     el.style.bottom="0";
-     el.style.left=left+"px";
-     el.onclick=null;
-     build.appendChild(el);
-   }
-
-   // Draw farther logical rows first, nearer rows last. This preserves X-camera
-   // occlusion without converting X/facings into Z/depth.
-   // X-axis camera occlusion: the outside stack nearest the camera must be
-   // painted LAST. Stack order is left -> right in the FRONT view, so:
-   // LEFT camera sees the first/leftmost stack; RIGHT sees the last/rightmost.
-   const fp=currentView==="left"?[...frontParts].reverse():frontParts;
-   const bp=currentView==="left"?[...backParts].reverse():backParts;
-   fp.forEach(p=>drawProfile(p,"front"));
-   bp.forEach(p=>drawProfile(p,"back"));
-
+   const plan=sectionPlan(),totalSpan=Math.max(1,plan.depth),maxH=plan.height;
+   projectEnds(build,plan,currentView);
    const frontMark=document.createElement("div"),backMark=document.createElement("div");
    [frontMark,backMark].forEach(x=>{
      x.style.position="absolute";x.style.bottom="-22px";x.style.fontSize="10px";
@@ -1286,8 +1339,14 @@ function render(){
 }
 
  // Four-view PNG export: render the existing geometry, not an AI approximation.
- const EXPORT_VIEWS=[{id:"overhead",title:"Overhead (24-packs)"},{id:"front",title:"Front side",btn:"frontBtn"},{id:"right",title:"Right side",btn:"rightBtn"},{id:"back",title:"Backside",btn:"backBtn"},{id:"left",title:"Left side",btn:"leftBtn"}];
- function hasViewContent(id){return id==="overhead"?stacks.some(s=>s.frontEnabled!==false&&s.packageType==="24"||s.backEnabled&&s.backPackageType==="24"):id==="back"?stacks.some(s=>s.backEnabled):id==="front"?stacks.some(s=>s.frontEnabled!==false):stacks.some(s=>s.frontEnabled!==false||s.backEnabled)}
+ const EXPORT_VIEWS=[{id:"overhead",title:"Overhead (24-packs)"},{id:"front",title:"Front side",btn:"frontBtn"},{id:"right",title:"Right side",btn:"rightBtn"},{id:"back",title:"Backside",btn:"backBtn"},{id:"left",title:"Left side",btn:"leftBtn"},{id:"center",title:"Center only",btn:"centerBtn"}];
+ function hasViewContent(id){
+  if(id==="overhead")return stacks.some(s=>((isCenter(s)||s.frontEnabled!==false)&&s.packageType==="24")||(s.backEnabled&&s.backPackageType==="24"));
+  if(id==="center")return hasCenter();
+  if(hasCenter())return true;
+  if(id==="front"||id==="back")return stacks.some(s=>hasSection(s,id));
+  return stacks.some(s=>s.frontEnabled!==false||s.backEnabled);
+ }
    let previewBlob=null, previewUrl=null, previewSequence=0, previewBusy=false;
   function clearPreviewUrl(){if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}}
   function closePreview(){previewSequence++;$("exportOverlay").hidden=true;$("exportOverlay").style.display="none";clearPreviewUrl();previewBlob=null;$("exportPreviewImage").hidden=true;$("exportPreviewImage").removeAttribute("src");$("exportDownload").disabled=true;$("exportCopy").disabled=true;$("exportShare").disabled=true;}
@@ -1296,7 +1355,7 @@ function render(){
     const choices=$("exportChoices");choices.replaceChildren();
     EXPORT_VIEWS.filter(v=>hasViewContent(v.id)).forEach(v=>{
       const row=document.createElement("label");row.className="export-choice";
-      const cb=document.createElement("input");cb.type="checkbox";cb.value=v.id;cb.checked=true;
+      const cb=document.createElement("input");cb.type="checkbox";cb.value=v.id;cb.checked=v.id!=="center"||currentView==="center";
       cb.addEventListener("change",requestPreview);
       row.append(cb,document.createTextNode(v.title));choices.appendChild(row);
     });
@@ -1366,6 +1425,17 @@ function loadTop24(id){
 }
 async function exportCaptureOverhead(){
   const units=[];
+  const plan=hasCenter()?sectionPlan():null;
+  if(plan){
+   for(const band of plan.sections)for(const lane of band.lanes){
+    if(lane.s.packageType!=="24")continue;
+    const {s,face,step,caseW,hs,products}=lane;
+    for(let f=0;f<(s.facings||1);f++)for(let d=0;d<hs.length;d++){
+     units.push({x:lane.x+caseW*f,y:lane.z+step*(band.name==="back"?hs.length-1-d:d),
+       w:caseW,h:step,id:products[d],orientation:face,section:band.name});
+    }
+   }
+  }else{
   let x=0,frontDepth=0,backDepth=0;
   const baseHeight=stacks.find(s=>s.frontEnabled!==false)?.caseHeight||stacks.find(s=>s.backEnabled)?.backCaseHeight||38;
   // Match the front, back and side cameras.
@@ -1407,9 +1477,10 @@ async function exportCaptureOverhead(){
     }
     rowX+=(b.facings||1)*face;
   }
+  }
   if(!units.length)throw new Error("Add at least one 24-pack to use the overhead preview.");
-  const maxX=Math.max(...units.map(u=>u.x+u.w));
-  const maxY=Math.max(...units.map(u=>u.y+u.h));
+  const maxX=plan?plan.width:Math.max(...units.map(u=>u.x+u.w));
+  const maxY=plan?plan.depth:Math.max(...units.map(u=>u.y+u.h));
   const scale=EXPORT_DETAIL;
   const canvas=document.createElement("canvas");
   canvas.width=Math.max(1,Math.ceil(maxX*scale));
@@ -1564,8 +1635,9 @@ const STORE_BACKGROUNDS={
 };
 let storeBackground=null,storeLayer=null,storeBusy=false,storeActiveFace="front";
 const storeBackgroundCache=new Map();
-const storePositionByFace={front:12,back:88,left:50,right:50};
+const storePositionByFace={front:12,back:88,left:50,right:50,center:12};
 function loadStoreBackground(view){
+ if(view==="center")view="front";
  if(storeBackgroundCache.has(view))return storeBackgroundCache.get(view);
  const source=STORE_BACKGROUNDS[view]||STORE_BACKGROUNDS.front;
  const promise=new Promise((resolve,reject)=>{
@@ -1577,6 +1649,7 @@ function loadStoreBackground(view){
  return promise;
 }
 function storePlacement(sceneW,sceneH,layerW,layerH,scale,xPos,yPos,view="right"){
+ if(view==="center")view="front";
  const floorFraction=Math.max(.70,Math.min(.94,yPos/100)),floor=sceneH*floorFraction;
  // Lengthwise camera views have a receding corridor between the cooler wall
  // and aisle ends. Keep the stack's footprint on the open floor at that depth.
@@ -1676,7 +1749,7 @@ function caseTotals(rows){
     totals.set(sku,entry);
    });
  }
- for(const row of rows){if(row.frontEnabled!==false)count(row);if(row.backEnabled)count(backAsStack(row))}
+ for(const row of rows){if(isCenter(row)||row.frontEnabled!==false)count(row);if(row.backEnabled)count(backAsStack(row))}
  let total=0;
  for(const item of totals.values()){item.cases=Math.ceil(item.units/PACKS[item.key].unitsPerCase);total+=item.cases}
  return {totals,total};
@@ -1732,6 +1805,29 @@ function deleteSelected(){
  resetTray();
  render();
 }
+// Keep Reverse flow as the existing horizontal mirror. Swap travels through
+// the exterior rows only. Preserve each face's order as viewed from its aisle.
+$("swapFacesBtn").onclick=()=>{
+ const outside=stacks.filter(s=>!isCenter(s));
+ if(!outside.length)return;
+ const swap=s=>{
+  const front=hasSection(s,"front"),back=hasSection(s,"back");
+  const next={frontEnabled:false,backEnabled:false,caseHeight:s.caseHeight||s.backCaseHeight||38};
+  if(back)writeSection(next,backAsStack(s),"front");
+  if(front)writeSection(next,{...s,packageType:s.packageType||"12",orientation:s.orientation||"long",
+    depthHeights:s.depthHeights||Array(s.depth||1).fill(s.height||1)},"back");
+  return next;
+ };
+ stacks=stacks.map(s=>isCenter(s)?s:swap(outside.pop()));
+ if(editorSide!=="center")selectedIndex=-1;
+ priorTarget=null;
+ if(selectedIndex<0)resetTray();
+ if(currentView!=="center"&&!hasViewContent(currentView)){
+  if(currentView==="front")return $("backBtn").click();
+  if(currentView==="back")return $("frontBtn").click();
+ }
+ render();
+};
 // Reverse the physical left-to-right order of entire rows. Attached backside
 // configurations travel with their front row, preserving all stack settings.
 $("reverseFlowBtn").onclick=()=>{
@@ -1745,14 +1841,15 @@ $("reverseFlowBtn").onclick=()=>{
 $("addBtn").onclick=addForCurrentView;$("clearBtn").onclick=()=>{stacks=[];selectedIndex=-1;resetTray();render()};
 $("deleteTopBtn").onclick=deleteSelected;
 function setView(view,title,btnId){
- // Only front/back tabs change the editor target. Side cameras are inspections
+ // Only section tabs change the editor target. Side cameras are inspections
  // of the same display. A new target does not inherit selection from the other face.
- if((view==="front"||view==="back")&&view!==editorSide){editorSide=view;selectedIndex=-1;resetTray();}
+ if((view==="front"||view==="back"||view==="center")&&view!==editorSide){editorSide=view;selectedIndex=-1;resetTray();}
  currentView=view;$("viewTitle").textContent=title;
- ["frontBtn","leftBtn","rightBtn","backBtn"].forEach(id=>$(id).classList.toggle("active",id===btnId));
+ ["frontBtn","centerBtn","leftBtn","rightBtn","backBtn"].forEach(id=>$(id).classList.toggle("active",id===btnId));
  updateEditorLabels();selectedProduct=ps.value;syncButtons();render();
 }
 $("frontBtn").onclick=()=>setView("front","Front side","frontBtn");
+$("centerBtn").onclick=()=>setView("center","Center only","centerBtn");
 $("leftBtn").onclick=()=>setView("left","Left side","leftBtn");
 $("rightBtn").onclick=()=>setView("right","Right side","rightBtn");
 $("backBtn").onclick=()=>setView("back","Backside","backBtn");
@@ -1760,7 +1857,7 @@ $("backBtn").onclick=()=>setView("back","Backside","backBtn");
 (function installStackReordering(){
  const stage=$("displayStage"),build=$("build");
  let drag=null, suppressClick=false;
- const faceView=()=>currentView==="front"||currentView==="back";
+ const faceView=()=>["front","center","back"].includes(currentView);
  const directRows=()=>[...build.children].filter(el=>el.dataset.stackIndex!==undefined);
  function cleanup(){
    directRows().forEach(el=>el.classList.remove("drag-target","drag-source"));
@@ -1872,7 +1969,7 @@ function libraryStatus(msg){$("libraryStatus").textContent=msg;}
 $("libraryBtn").onclick=()=>{$("libraryOverlay").hidden=false;refreshLibrary();};
 $("libraryClose").onclick=()=>{$("libraryOverlay").hidden=true;};
 $("libraryOverlay").addEventListener("click",e=>{if(e.target===$("libraryOverlay"))$("libraryOverlay").hidden=true;});
-$("libraryLoad").onclick=()=>{const t=allTemplates().find(x=>x.name.toLowerCase()===$("librarySelect").value);if(!t)return;if(stacks.length&&!confirm("Replace the current display with '"+t.name+"'? Unsaved edits will be lost."))return;setBase(t.base,t.palletFace,t.store);stacks=JSON.parse(JSON.stringify(t.stacks));editorSide=stacks.some(s=>s.frontEnabled!==false)?"front":stacks.some(s=>s.backEnabled)?"back":"front";selectedIndex=stacks.findIndex(s=>hasSection(s));setView(editorSide,editorSide==="back"?"Backside":"Front side",editorSide==="back"?"backBtn":"frontBtn");if(selectedIndex>=0)loadControls(stacks[selectedIndex]);render();$("libraryOverlay").hidden=true;};
+$("libraryLoad").onclick=()=>{const t=allTemplates().find(x=>x.name.toLowerCase()===$("librarySelect").value);if(!t)return;if(stacks.length&&!confirm("Replace the current display with '"+t.name+"'? Unsaved edits will be lost."))return;setBase(t.base,t.palletFace,t.store);stacks=JSON.parse(JSON.stringify(t.stacks));editorSide=stacks.some(s=>s.frontEnabled!==false)?"front":hasCenter()?"center":stacks.some(s=>s.backEnabled)?"back":"front";priorTarget=null;selectedIndex=stacks.findIndex(s=>hasSection(s));setView(editorSide,editorSide==="back"?"Backside":editorSide==="center"?"Center only":"Front side",editorSide+"Btn");if(selectedIndex>=0)loadControls(stacks[selectedIndex]);render();$("libraryOverlay").hidden=true;};
 $("librarySave").onclick=()=>{const name=$("libraryName").value.trim();if(!name){libraryStatus("Enter a template name first.");return;}if(!stacks.length){libraryStatus("Build a display before saving.");return;}const existing=allTemplates().find(t=>t.name.toLowerCase()===name.toLowerCase());if(existing&&!confirm("Replace your local copy of '"+existing.name+"'? Published templates on GitHub will not change."))return;const t={name,base:$("baseType").value,palletFace:$("palletFace").value,stacks:JSON.parse(JSON.stringify(stacks))};localTemplates=localTemplates.filter(x=>x.name.toLowerCase()!==name.toLowerCase());localTemplates.push(t);try{localStorage.setItem(LIBRARY_KEY,JSON.stringify(localTemplates));}catch(e){libraryStatus("Browser storage failed: "+e.message);return;}refreshLibrary();$("librarySelect").value=name.toLowerCase();libraryStatus("Saved locally. Download the library and publish display-library.json to share with everyone.");};
 $("libraryExport").onclick=()=>{const data=JSON.stringify({version:1,templates:allTemplates()},null,2);const url=URL.createObjectURL(new Blob([data],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="display-library.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);libraryStatus("Downloaded display-library.json. Upload it alongside index.html on GitHub to publish templates.");};
 $("libraryImport").onclick=()=>$("libraryFile").click();
