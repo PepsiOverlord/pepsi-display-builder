@@ -176,9 +176,15 @@ button.primary,#exportBtn,#addBtn,.export-actions .primary,.library-actions .pri
 }
 @media(max-width:379px){.workbar>div:first-child .views{flex-basis:100%}#addBtn{margin-left:auto}}
 
+/* The same segments in two balanced rows fit the narrow Products panel. */
+.catalog-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.catalog-tabs .catalog-tab{grid-column:span 2;width:100%;white-space:nowrap}
+.catalog-tabs .catalog-tab:nth-child(n+4){grid-column:span 3}
+.tray-layer.poppi-tray{height:48%}
+.tray-layer.poppi-tray.boxes{height:23%}
 </style></head>
 <body><header class="top"><div class="brand"><span class="globe"></span><b>Display Builder</b></div><div class="tools"><button id="libraryBtn" title="Display Library" aria-label="Display Library"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6V4h7l2 3h9v13H3Z"/></svg>Display Library</button><button id="storePreviewBtn" title="Store Preview" aria-label="Store Preview"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 17l6-6 5 5 3-3 4 4 M15 8h1"/></svg>Store Preview</button><button id="exportBtn" title="Preview Display" aria-label="Preview Display"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 14v7h16v-7"/></svg>Preview Display</button></div></header><div class="app">
-<aside class="left"><h2>Products</h2><div class="catalog-tabs"><button type="button" id="sodaTab" class="catalog-tab active" aria-pressed="true">CSD</button><button type="button" id="gatoradeTab" class="catalog-tab" aria-pressed="false">Isotonic</button><button type="button" class="catalog-tab" id="teaTab" aria-pressed="false">Tea</button><button class="catalog-tab" id="energyTab" type="button" aria-pressed="false">Energy</button></div><div class="segments" id="isotonicBrands" role="group" aria-label="Isotonic brand" hidden></div><div class="segments" id="sizes" role="group" aria-label="Package size"></div><input type="hidden" id="packageType" value="12"><label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6"/></svg><input type="search" id="search" placeholder="Search products" aria-label="Search products"></label><div id="noResults" hidden>No matching products</div><div id="products" class="soda-list"></div></aside>
+<aside class="left"><h2>Products</h2><div class="catalog-tabs"><button type="button" id="sodaTab" class="catalog-tab active" aria-pressed="true">CSD</button><button type="button" id="gatoradeTab" class="catalog-tab" aria-pressed="false">Isotonic</button><button type="button" class="catalog-tab" id="teaTab" aria-pressed="false">Tea</button><button class="catalog-tab" id="energyTab" type="button" aria-pressed="false">Energy</button><button class="catalog-tab" id="modernTab" type="button" aria-pressed="false">Modern Soda</button></div><div class="segments" id="isotonicBrands" role="group" aria-label="Isotonic brand" hidden></div><div class="segments" id="sizes" role="group" aria-label="Package size"></div><input type="hidden" id="packageType" value="12"><label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6"/></svg><input type="search" id="search" placeholder="Search products" aria-label="Search products"></label><div id="noResults" hidden>No matching products</div><div id="products" class="soda-list"></div></aside>
 <main class="main"><div class="workbar"><div><nav class="views" aria-label="Display angle"><button id="frontBtn" class="active">Front</button><button id="centerBtn" title="Edit only the products between Front and Backside">Center</button><button id="backBtn">Backside</button><button id="leftBtn">Left</button><button id="rightBtn">Right</button></nav><button class="action" id="addBtn">+ Add stack</button></div>
 <div class="shop"><label>Display base<select id="baseType"><option value="floor">None</option><option value="riser">Grocery Pallet/Plastic</option><option value="wood">Grocery Pallet</option><option value="plastic">Pepsi Pallet</option></select></label>
 <label id="palletOptions" hidden>Pallet orientation<select id="palletFace"><option value="long">Long side out</option><option value="short">Short side out</option></select></label></div>
@@ -314,7 +320,37 @@ const alaniColors={
  "lime-slush": "#5fb529",
  "purple-cotton-candy": "#7b4bc9"
 };
+const poppiColors={
+ "cream-soda": "#1466af",
+ "lemon-lime": "#058649",
+ "root-beer": "#662132",
+ "shirley-temple": "#e84150",
+ "cherry-cola": "#a02245",
+ "orange-cream": "#fa9755",
+ "strawberry-lemon": "#df0a89",
+ "wild-berry": "#39b3db",
+ "alpine-blast": "#6dbb28",
+ "doc-pop": "#cb56a6",
+ "orange": "#ef7021",
+ "ginger-lime": "#d5bb23",
+ "raspberry-rose": "#df79ac",
+ "grape": "#8335b0",
+ "cherry-limeade": "#ce292c",
+ "watermelon": "#83b733",
+ "classic-cola": "#d14337",
+ "sherbet-swirl": "#df358d"
+};
 const PACKS={
+ poppi12:{
+  label:"12oz Single",suffix:"single",height:11,grid:[4,3],inches:[10.6,7.95,4.9],
+  ids:Object.keys(poppiColors).map(f=>"poppi-"+f),unitsPerLayer:12,unitsPerCase:12,
+  note:"12 cans per case · 4 across by 3 deep."
+ },
+ poppi4:{
+  label:"12oz 4pk",suffix:"4pk",height:11,grid:[3,2],inches:[15.75,10.5,5],
+  ids:["poppi-raspberry-rose", "poppi-orange", "poppi-strawberry-lemon", "poppi-doc-pop", "poppi-cherry-limeade", "poppi-lemon-lime", "poppi-root-beer", "poppi-shirley-temple", "poppi-sherbet-swirl"],unitsPerLayer:6,unitsPerCase:6,
+  note:"6 four-pack boxes per case · 3 across by 2 deep."
+ },
  "2l":{
   inches:[18.8,9.4,12.6],grid:[4,2],unitsPerLayer:8,unitsPerCase:8,
   label:"2 Liter",suffix:"2l",height:5,
@@ -614,6 +650,7 @@ const PACKS={
  }
 };
 const groupsByCategory={
+ "Modern Soda":[{name:"Poppi",keys:["poppi12","poppi4"]}],
  Energy:[{name:"Alani Nu",keys:["alani12"]}],
  CSD:PRODUCT_GROUPS,
  Isotonic:[{name:"Gatorade",keys:["8","g12"]},{name:"Propel",keys:["propel12","propel8"]}],
@@ -622,14 +659,15 @@ const groupsByCategory={
 const brandOf=new Map(),items=new Map(),buttonById=new Map(),groupByBrand=new Map();
 const rememberedChoice=new Map(),lastSize=new Map();
 const sizeGroups={
+ "Modern Soda":[["12oz Single","poppi12"],["12oz 4pk","poppi4"]],
  Energy:[["12oz Can","alani12"]],
  CSD:[["12pk","12"],["0.5L 6pk","6pk"],["24pk","24"],["2 Liter","2l"]],
  Isotonic:[["20oz 8pk","8"],["12oz 12pk","g12"],["12oz 8pk","propel8"],["0.5L 12pk","propel12"]],
  Tea:[["0.5L 6pk","leaf6"],["0.5L 12pk","lipton12","leaf12"]]
 };
-const trayBrand=key=>key==="alani12"?"alani":key==="8"||key==="g12"?"gatorade":null;
+const trayBrand=key=>key==="poppi12"||key==="poppi4"?key:key==="alani12"?"alani":key==="8"||key==="g12"?"gatorade":null;
 const hasTray=key=>!!trayBrand(key);
-const trayPreferences={gatorade:false,alani:false};
+const trayPreferences={gatorade:false,alani:false,poppi12:false,poppi4:false};
 const preferredTray=key=>trayPreferences[trayBrand(key)]===true;
 let priorTarget=null, isotonicBrand="Gatorade";
 function sizesFor(category){
@@ -696,7 +734,7 @@ function fullName(id){
 function allowed(id,key){return !!PACKS[key]?.ids.includes(id)}
 function asset(id,o,key="12"){
  const pkg=PACKS[key];
- return 'assets/'+id+'-'+pkg.suffix+'-'+o+'.png'+(key==='2l'?'?v=31':(pkg.grid||key==='8')?'?v=30':'');
+ return 'assets/'+id+'-'+pkg.suffix+'-'+o+'.png'+(key==='poppi4'||key==='poppi12'?'?v=33':key==='2l'?'?v=31':(pkg.grid||key==='8')?'?v=30':'');
 }
 function gatoradeAsset(id,o){return asset(id,o,"8")}
 function options(select,values,value){
@@ -741,7 +779,8 @@ for(const [category,groups] of Object.entries(groupsByCategory)){
    group.members=GATORADE_PRODUCTS;
   }else{
    group.members=[...new Set(group.keys.flatMap(k=>PACKS[k].ids))].map(id=>{
-    const flavor=id.replace(/^(propel|lipton|pure-leaf|alani)-/,"");
+    const flavor=id.replace(/^(propel|lipton|pure-leaf|alani|poppi)-/,"");
+    if(group.name==="Poppi")return {id,name:titleCase(flavor),color:poppiColors[flavor]};
     if(group.name==="Alani Nu")return {id,name:titleCase(flavor),color:alaniColors[flavor]};
     return {id,name:titleCase(flavor),color:colors[flavor.replace("zero-sugar-","").split("-")[0]]||"#678"};
    });
@@ -793,7 +832,7 @@ function updateCatalog(){
    const key=visibleSize(group);let first;
    for(const p of group.members){
     const b=buttonById.get(p.id);
-    b.hidden=!allowed(p.id,key)||!words.every(t=>(p.name+" "+brand+" "+p.id).toLowerCase().includes(t));
+    b.hidden=!allowed(p.id,key)||!words.every(t=>(p.name+" "+brand+" "+p.id+(p.id==="poppi-sherbet-swirl"?" Rainbow Sherbet":"")).toLowerCase().includes(t));
     if(b.hidden)continue;
     first??=p;thumbnail(b.firstChild,p.id,key,"long");
    }
@@ -957,10 +996,18 @@ function energyTray(box,product,orientation){
  mask.dataset.energy=product;caption.textContent=p.name.toUpperCase();
  layer.append(mask,caption);box.appendChild(layer);
 }
-function trayLayer(box,product,orientation){
+function trayLayer(box,product,orientation,pkg){
  box.style.position="relative";
  if(product.startsWith("alani-"))return energyTray(box,product,orientation);
  const layer=new Image();layer.alt="";layer.className="tray-layer";layer.draggable=false;
+ if(pkg==="poppi12"||pkg==="poppi4"){
+  const boxes=pkg==="poppi4";
+  layer.classList.add("poppi-tray",boxes?"boxes":"singles");
+  layer.dataset.poppi=product;
+  layer.style.backgroundColor=items.get(product).color;
+  layer.src="assets/poppi-tray-"+(boxes?"4pk":"single")+"-"+orientation+".png?v=33";
+  box.appendChild(layer);return;
+ }
  layer.src="assets/tray-"+(product.startsWith("zero-")?"zero":"regular")+"-"+orientation+".png?v=30";
  box.appendChild(layer);
 }
@@ -1022,10 +1069,10 @@ function makeStackElement(s,idx,viewOrientation,visibleColumns,productColumns){
        im.src=asset(caseProduct,viewOrientation,pkg);
        im.style.width=caseW+"px";im.style.height=displayH+"px";
        im.onerror=()=>{im.style.outline="2px solid red";im.alt="missing"};
-       if((pkg==="g12"||pkg==="alani12")&&s.tray===true){
+       if(hasTray(pkg)&&s.tray===true){
          const wrap=document.createElement("div");
          wrap.style.cssText="flex:none;width:"+caseW+"px;height:"+displayH+"px";
-         wrap.appendChild(im);trayLayer(wrap,caseProduct,viewOrientation);col.appendChild(wrap);
+         wrap.appendChild(im);trayLayer(wrap,caseProduct,viewOrientation,pkg);col.appendChild(wrap);
        }else col.appendChild(im);
      }
    }
@@ -1530,6 +1577,9 @@ async function exportCaptureView(view){
   [...build.querySelectorAll("img")].filter(im=>im.complete&&im.naturalWidth>0).forEach(im=>{
     const r=im.getBoundingClientRect();
     const x=(pw-w)/2+(r.left-base.left)/factor,y=(r.top-base.top)/factor,iw=r.width/factor,ih=r.height/factor;
+    if(im.dataset.poppi){
+      ctx.save();ctx.fillStyle=im.style.backgroundColor;ctx.fillRect(x,y,iw,ih);ctx.restore();
+    }
     if(!im.dataset.energy){ctx.drawImage(im,x,y,iw,ih);return}
     const p=items.get(im.dataset.energy),short=im.parentElement.classList.contains("short");
     ctx.save();ctx.fillStyle=im.parentElement.style.backgroundColor;ctx.fillRect(x,y,iw,ih);ctx.drawImage(printMask(im),x,y,iw,ih);
@@ -1760,7 +1810,7 @@ function renderCounts(){
  for(const p of items.values())for(const key of brandOf.get(p.id).keys){
    const row=totals.get(key+"|"+p.id);if(!row)continue;
    const pkg=PACKS[key];
-   html+='<div class="countrow" data-sku="'+key+'|'+p.id+'"><span><i style="background:'+p.color+'"></i><span class="itemText">'+fullName(p.id)+'<small>'+pkg.label+' · '+row.units+(key==='2l'?' bottles':key==='alani12'?' cans':' retail unit'+(row.units===1?'':'s'))+'</small></span></span><b>'+row.cases+'</b></div>';
+   html+='<div class="countrow" data-sku="'+key+'|'+p.id+'"><span><i style="background:'+p.color+'"></i><span class="itemText">'+fullName(p.id)+'<small>'+pkg.label+' · '+row.units+(key==='2l'?' bottles':key==='alani12'||key==='poppi12'?' cans':key==='poppi4'?' four-pack boxes':' retail unit'+(row.units===1?'':'s'))+'</small></span></span><b>'+row.cases+'</b></div>';
  }
  $("counts").innerHTML=html+'<div class="countrow"><b>Total cases</b><b id="grandCases">'+total+'</b></div>';
 }
