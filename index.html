@@ -155,6 +155,8 @@ button.primary,#exportBtn,#addBtn,.export-actions .primary,.library-actions .pri
 #isotonicBrands{margin-top:8px}#sizes{margin-top:8px;width:100%;box-sizing:border-box}
 #sizes button{font-size:12px;line-height:17px;padding:7px 0;min-width:0;flex:1 1 0;white-space:normal}
 #sizes button span{display:block}
+#sizes:has([data-size="2 Liter"]) button{white-space:nowrap}
+@media(min-width:901px) and (max-width:1100px){#sizes:has([data-size="2 Liter"]) button{font-size:11px}}
 #replacePrevious{width:100%;border:1px solid #abc6f9;border-radius:7px;background:#edf4ff;color:#1149b4;font-size:12px;font-weight:600;padding:8px;margin:0 0 12px;cursor:pointer}
 .tray-layer{display:block;position:absolute;bottom:0;left:0;width:100%;height:35%;pointer-events:none;max-width:none}
 </style></head>
@@ -296,6 +298,12 @@ const alaniColors={
  "purple-cotton-candy": "#7b4bc9"
 };
 const PACKS={
+ "2l":{
+  inches:[18.8,9.4,12.6],grid:[4,2],unitsPerLayer:8,unitsPerCase:8,
+  label:"2 Liter",suffix:"2l",height:5,
+  note:"8 bottles per shell · 1 shell per case.",
+  ids:["pepsi", "diet-pepsi", "caffeine-free-diet-pepsi", "pepsi-zero", "pepsi-wild-cherry", "mtn-dew", "diet-mtn-dew", "mtn-dew-code-red", "mtn-dew-baja-blast", "dr-pepper", "diet-dr-pepper", "dr-pepper-zero", "mug", "crush-orange", "crush-grape", "starry"]
+ },
  "alani12":{
   inches:[9.25,7,6.25],grid:[4,3],unitsPerLayer:12,unitsPerCase:12,
   label:"12oz Can",suffix:"12oz",ids:Object.keys(alaniColors).map(slug=>"alani-"+slug),
@@ -598,7 +606,7 @@ const brandOf=new Map(),items=new Map(),buttonById=new Map(),groupByBrand=new Ma
 const rememberedChoice=new Map(),lastSize=new Map();
 const sizeGroups={
  Energy:[["12oz Can","alani12"]],
- CSD:[["12pk","12"],["0.5L 6pk","6pk"],["24pk","24"]],
+ CSD:[["12pk","12"],["0.5L 6pk","6pk"],["24pk","24"],["2 Liter","2l"]],
  Isotonic:[["20oz 8pk","8"],["12oz 12pk","g12"],["12oz 8pk","propel8"],["0.5L 12pk","propel12"]],
  Tea:[["0.5L 6pk","leaf6"],["0.5L 12pk","lipton12","leaf12"]]
 };
@@ -671,7 +679,7 @@ function fullName(id){
 function allowed(id,key){return !!PACKS[key]?.ids.includes(id)}
 function asset(id,o,key="12"){
  const pkg=PACKS[key];
- return 'assets/'+id+'-'+pkg.suffix+'-'+o+'.png'+((pkg.grid||key==='8')?'?v=30':'');
+ return 'assets/'+id+'-'+pkg.suffix+'-'+o+'.png'+(key==='2l'?'?v=31':(pkg.grid||key==='8')?'?v=30':'');
 }
 function gatoradeAsset(id,o){return asset(id,o,"8")}
 function options(select,values,value){
@@ -708,7 +716,7 @@ for(const [category,groups] of Object.entries(groupsByCategory)){
  for(const group of groups){
   group.category=category;
   if(category==="CSD"){
-   group.keys=["12","24","6pk"];
+   group.keys=["12","24","6pk","2l"];
    const priority=PRIORITY_FLAVORS[group.name]||[];
    const rank=p=>priority.includes(p.id)?priority.indexOf(p.id):999;
    group.members=PRODUCTS.filter(group.matches).sort((a,b)=>rank(a)-rank(b));
@@ -1679,7 +1687,7 @@ function renderCounts(){
  for(const p of items.values())for(const key of brandOf.get(p.id).keys){
    const row=totals.get(key+"|"+p.id);if(!row)continue;
    const pkg=PACKS[key];
-   html+='<div class="countrow" data-sku="'+key+'|'+p.id+'"><span><i style="background:'+p.color+'"></i><span class="itemText">'+fullName(p.id)+'<small>'+pkg.label+' · '+row.units+(key==='alani12'?' cans':' retail unit'+(row.units===1?'':'s'))+'</small></span></span><b>'+row.cases+'</b></div>';
+   html+='<div class="countrow" data-sku="'+key+'|'+p.id+'"><span><i style="background:'+p.color+'"></i><span class="itemText">'+fullName(p.id)+'<small>'+pkg.label+' · '+row.units+(key==='2l'?' bottles':key==='alani12'?' cans':' retail unit'+(row.units===1?'':'s'))+'</small></span></span><b>'+row.cases+'</b></div>';
  }
  $("counts").innerHTML=html+'<div class="countrow"><b>Total cases</b><b id="grandCases">'+total+'</b></div>';
 }
