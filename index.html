@@ -279,7 +279,8 @@ const GATORADE_PRODUCTS=[
  {id:"zero-lemon-lime",name:"Zero Lemon Lime",color:"#c9e51c"},
  {id:"zero-orange",name:"Zero Orange",color:"#f58a17"}
 ];
-const STANDARD={long:{w:1515,h:471},short:{w:460,h:471}};
+// Preserve the established short-face scale used by pallets and saved displays.
+const CSD_SHORT_PER_HEIGHT=460/471;
 let selectedProduct="pepsi", selectedIndex=-1, stacks=[], currentView="front", editorSide="front";
 const $=id=>document.getElementById(id), products=$("products"), ps=$("productSelect");
 // Organize the sidebar by parent brand without changing product IDs or assets.
@@ -810,6 +811,7 @@ function syncButtons(){
  $("trayRow").hidden=!hasTray(sizeSelect.value);
  if($("trayRow").hidden)$("tray").checked=false;
  showReplacement();
+ $("facings").max=sizeSelect.value==="12"?"9":"8";
  $("placementNote").textContent=pkg.note||"";
  $("orientationHint").hidden=sizeSelect.value!=="propel8";
  document.querySelector('[data-orientation="long"]').textContent=sizeSelect.value==="propel8"?"Front · 4 bottles":"Long side";
@@ -879,7 +881,7 @@ function applyStair(){
 function controlsToObject(){
  applyStair();
  const dh=parseDepthHeights();
- return {tray:hasTray(sizeSelect.value)&&$("tray").checked,packageType:$("packageType").value,product:ps.value||"pepsi",height:$("stairStep").checked?Math.max(...dh):dh[0],facings:integer("facings",8),depth:dh.length,depthHeights:dh,orientation:$("orientation").value,caseHeight:integer("caseHeight",100,15),
+ return {tray:hasTray(sizeSelect.value)&&$("tray").checked,packageType:$("packageType").value,product:ps.value||"pepsi",height:$("stairStep").checked?Math.max(...dh):dh[0],facings:integer("facings",+$("facings").max),depth:dh.length,depthHeights:dh,orientation:$("orientation").value,caseHeight:integer("caseHeight",100,15),
  mixedEnabled:$("mixedEnabled").checked,mixedFrontProduct:$("mixedFrontProduct").value||"pepsi",mixedFrontDepth:integer("mixedFrontDepth",12),stairStep:$("stairStep").checked};
 }
 // Center rows use the existing stack fields. Absent section means a legacy exterior row.
@@ -963,8 +965,10 @@ function caseMetrics(s,viewOrientation){
   return {displayH,caseW:viewOrientation==="long"?shortAssetW*3:longAssetW};
 
  }
- const factor=STANDARD[viewOrientation];
- return {displayH:reference,caseW:Math.round(reference*factor.w/factor.h)*(key==="24"&&viewOrientation==="short"?2:1)};
+ // Round the shared unit once. A 12-pack spans 3 × 1 units and a slab spans 3 × 2.
+ const unit=Math.round(reference*CSD_SHORT_PER_HEIGHT);
+ const span=viewOrientation==="long"?3:key==="24"?2:1;
+ return {displayH:reference,caseW:unit*span};
 }
 // One shared print mask per orientation. Keep flavor ink independent of the can PNG.
 const whiteTrayPrint=new Map();
@@ -1842,8 +1846,8 @@ $("stairStep").onchange=()=>{
  else $("depthHeights").value=Array(integer("depth",8)).fill(integer("height",15)).join(",");
  updateSelected();
 };
-for(const [id,max,min] of [["depth",8,1],["facings",8,1],["height",15,1],["caseHeight",100,15],["mixedFrontDepth",12,1]]){
- $(id).onblur=()=>{$(id).value=integer(id,max,min)};
+for(const [id,max,min] of [["depth",8,1],["facings",null,1],["height",15,1],["caseHeight",100,15],["mixedFrontDepth",12,1]]){
+ $(id).onblur=()=>{$(id).value=integer(id,max??+$(id).max,min)};
 }
 function resetTray(){priorTarget=null;$("tray").checked=preferredTray(sizeSelect.value);showReplacement()}
 function deleteSelected(){

@@ -1,5 +1,5 @@
 // Online visitors receive the latest HTML; cached pages remain available offline.
-const CACHE = 'display-builder-v33';
+const CACHE = 'display-builder-v34';
 const SHELL = ['./', './index.html', './manifest.webmanifest','./display-library.json'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
