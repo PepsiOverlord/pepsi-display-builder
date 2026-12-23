@@ -277,7 +277,19 @@ const GATORADE_PRODUCTS=[
  {id:"zero-glacier-freeze",name:"Zero Glacier Freeze",color:"#51c8e7"},
  {id:"zero-grape",name:"Zero Grape",color:"#b57dce"},
  {id:"zero-lemon-lime",name:"Zero Lemon Lime",color:"#c9e51c"},
- {id:"zero-orange",name:"Zero Orange",color:"#f58a17"}
+ {id:"zero-orange",name:"Zero Orange",color:"#f58a17"},
+ {id:"lightning-blast",name:"Lightning Blast",color:"#d1d4e3"},
+ {id:"midnight-ice",name:"Midnight Ice",color:"#252336"},
+ {id:"mashups-lemon-lime-orange",name:"Mashups Lemon Lime Orange",color:"#f9b320"},
+ {id:"mashups-cool-blue-fruit-punch",name:"Mashups Cool Blue Fruit Punch",color:"#eb3c57"},
+ {id:"green-apple",name:"Green Apple",color:"#49af12"},
+ {id:"strawberry",name:"Strawberry",color:"#f61374"},
+ {id:"grape",name:"Grape",color:"#504593"},
+ {id:"zero-berry",name:"Zero Berry",color:"#e44c87"},
+ {id:"lower-sugar-glacier-cherry",name:"Lower Sugar Glacier Cherry",color:"#d7dee1"},
+ {id:"lower-sugar-fruit-punch",name:"Lower Sugar Fruit Punch",color:"#cd1025"},
+ {id:"lower-sugar-rain-berry",name:"Lower Sugar Rain Berry",color:"#f73b89"},
+ {id:"lower-sugar-lemonade",name:"Lower Sugar Lemonade",color:"#f5d51c"}
 ];
 // Preserve the established short-face scale used by pallets and saved displays.
 const CSD_SHORT_PER_HEIGHT=460/471;
@@ -342,6 +354,14 @@ const poppiColors={
  "sherbet-swirl": "#df358d"
 };
 const PACKS={
+ g28:{
+  label:"28oz Single",suffix:"28oz",height:6,grid:[5,3],
+  inches:[17,10.2,8.2],unitsPerLayer:15,unitsPerCase:15,
+  // Keep the existing 20oz scale (10.75 displayed per 7.68 actual inches) for these bottles.
+  displayScale:10.75/7.68,
+  ids:["fruit-punch", "lemon-lime", "orange", "glacier-freeze", "glacier-cherry", "cool-blue", "lightning-blast", "midnight-ice", "mashups-lemon-lime-orange", "mashups-cool-blue-fruit-punch", "green-apple", "strawberry", "grape", "zero-fruit-punch", "zero-lemon-lime", "zero-orange", "zero-glacier-freeze", "zero-glacier-cherry", "zero-cool-blue", "zero-grape", "zero-berry", "lower-sugar-glacier-cherry", "lower-sugar-fruit-punch", "lower-sugar-rain-berry", "lower-sugar-lemonade"],
+  note:"15 bottles per case · 5 across by 3 deep."
+ },
  poppi12:{
   label:"12oz Single",suffix:"single",height:11,grid:[4,3],inches:[10.6,7.95,4.9],
   ids:Object.keys(poppiColors).map(f=>"poppi-"+f),unitsPerLayer:12,unitsPerCase:12,
@@ -522,7 +542,11 @@ const PACKS={
    "zero-lemon-lime",
    "zero-orange",
    "zero-grape",
-   "zero-glacier-freeze"
+   "zero-glacier-freeze",
+   "lower-sugar-glacier-cherry",
+   "lower-sugar-fruit-punch",
+   "lower-sugar-rain-berry",
+   "lower-sugar-lemonade"
   ],
   "height": 8,
   "note": "One case holds two 12-packs (24 bottles)."
@@ -654,7 +678,7 @@ const groupsByCategory={
  "Modern Soda":[{name:"Poppi",keys:["poppi12","poppi4"]}],
  Energy:[{name:"Alani Nu",keys:["alani12"]}],
  CSD:PRODUCT_GROUPS,
- Isotonic:[{name:"Gatorade",keys:["8","g12"]},{name:"Propel",keys:["propel12","propel8"]}],
+ Isotonic:[{name:"Gatorade",keys:["8","g12","g28"]},{name:"Propel",keys:["propel12","propel8"]}],
  Tea:[{name:"Lipton",keys:["lipton12"]},{name:"Pure Leaf",keys:["leaf12","leaf6"]}]
 };
 const brandOf=new Map(),items=new Map(),buttonById=new Map(),groupByBrand=new Map();
@@ -663,12 +687,12 @@ const sizeGroups={
  "Modern Soda":[["12oz Single","poppi12"],["12oz 4pk","poppi4"]],
  Energy:[["12oz Can","alani12"]],
  CSD:[["12pk","12"],["0.5L 6pk","6pk"],["24pk","24"],["2 Liter","2l"]],
- Isotonic:[["20oz 8pk","8"],["12oz 12pk","g12"],["12oz 8pk","propel8"],["0.5L 12pk","propel12"]],
+ Isotonic:[["20oz 8pk","8"],["12oz 12pk","g12"],["28oz Single","g28"],["12oz 8pk","propel8"],["0.5L 12pk","propel12"]],
  Tea:[["0.5L 6pk","leaf6"],["0.5L 12pk","lipton12","leaf12"]]
 };
-const trayBrand=key=>key==="poppi12"||key==="poppi4"?key:key==="alani12"?"alani":key==="8"||key==="g12"?"gatorade":null;
+const trayBrand=key=>key==="g28"||key==="poppi12"||key==="poppi4"?key:key==="alani12"?"alani":key==="8"||key==="g12"?"gatorade":null;
 const hasTray=key=>!!trayBrand(key);
-const trayPreferences={gatorade:false,alani:false,poppi12:false,poppi4:false};
+const trayPreferences={g28:false,gatorade:false,alani:false,poppi12:false,poppi4:false};
 const preferredTray=key=>trayPreferences[trayBrand(key)]===true;
 let priorTarget=null, isotonicBrand="Gatorade";
 function sizesFor(category){
@@ -735,7 +759,7 @@ function fullName(id){
 function allowed(id,key){return !!PACKS[key]?.ids.includes(id)}
 function asset(id,o,key="12"){
  const pkg=PACKS[key];
- return 'assets/'+id+'-'+pkg.suffix+'-'+o+'.png'+(key==='poppi4'||key==='poppi12'?'?v=33':key==='2l'?'?v=31':(pkg.grid||key==='8')?'?v=30':'');
+ return 'assets/'+id+'-'+pkg.suffix+'-'+o+'.png'+(key==='g28'||id.startsWith('lower-sugar-')?'?v=35':key==='poppi4'||key==='poppi12'?'?v=33':key==='2l'?'?v=31':(pkg.grid||key==='8')?'?v=30':'');
 }
 function gatoradeAsset(id,o){return asset(id,o,"8")}
 function options(select,values,value){
@@ -953,7 +977,7 @@ function caseMetrics(s,viewOrientation){
  const key=s.packageType||"12",reference=s.caseHeight||38;
  const physical=PACKS[key]?.inches;
  if(physical){
-  const px=reference/5;
+  const px=reference/5*(PACKS[key].displayScale||1);
   return {displayH:physical[2]*px,caseW:physical[viewOrientation==="long"?0:1]*px};
  }
  if(key==="8"){  // Physical case: long face = 3 short-side 8-pack assets; short face = 1 long-side asset.
@@ -1004,6 +1028,11 @@ function trayLayer(box,product,orientation,pkg){
  box.style.position="relative";
  if(product.startsWith("alani-"))return energyTray(box,product,orientation);
  const layer=new Image();layer.alt="";layer.className="tray-layer";layer.draggable=false;
+ if(pkg==="g28"){
+  layer.style.height="28%";
+  layer.src="assets/tray-28oz-"+orientation+".png?v=35";
+  box.appendChild(layer);return;
+ }
  if(pkg==="poppi12"||pkg==="poppi4"){
   const boxes=pkg==="poppi4";
   layer.classList.add("poppi-tray",boxes?"boxes":"singles");
@@ -1814,7 +1843,7 @@ function renderCounts(){
  for(const p of items.values())for(const key of brandOf.get(p.id).keys){
    const row=totals.get(key+"|"+p.id);if(!row)continue;
    const pkg=PACKS[key];
-   html+='<div class="countrow" data-sku="'+key+'|'+p.id+'"><span><i style="background:'+p.color+'"></i><span class="itemText">'+fullName(p.id)+'<small>'+pkg.label+' · '+row.units+(key==='2l'?' bottles':key==='alani12'||key==='poppi12'?' cans':key==='poppi4'?' four-pack boxes':' retail unit'+(row.units===1?'':'s'))+'</small></span></span><b>'+row.cases+'</b></div>';
+   html+='<div class="countrow" data-sku="'+key+'|'+p.id+'"><span><i style="background:'+p.color+'"></i><span class="itemText">'+fullName(p.id)+'<small>'+pkg.label+' · '+row.units+(key==='2l'||key==='g28'?' bottles':key==='alani12'||key==='poppi12'?' cans':key==='poppi4'?' four-pack boxes':' retail unit'+(row.units===1?'':'s'))+'</small></span></span><b>'+row.cases+'</b></div>';
  }
  $("counts").innerHTML=html+'<div class="countrow"><b>Total cases</b><b id="grandCases">'+total+'</b></div>';
 }
