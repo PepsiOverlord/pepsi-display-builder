@@ -182,20 +182,128 @@ button.primary,#exportBtn,#addBtn,.export-actions .primary,.library-actions .pri
 .catalog-tabs .catalog-tab:nth-child(n+4){grid-column:span 3}
 .tray-layer.poppi-tray{height:48%}
 .tray-layer.poppi-tray.boxes{height:23%}
+#fixturePanel[hidden],#shipFormat[hidden],#levelChoice[hidden],#shipWarning[hidden],#shelfFields[hidden],#brandField[hidden],#zoneField[hidden]{display:none!important}
+body.shipping #centerBtn,body.shipping #swapFacesBtn,body.shipping .depthOpts,body.shipping #mixedEnabled,body.shipping #mixedFields,body.shipping .right .sectionhead,body.shipping .checkrow:has(#mixedEnabled),body.shipping #orientationHint{display:none!important}
+#fixturePanel{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}
+#fixturePanel .field{margin-bottom:5px}
+#fixturePanel .metrics{gap:5px}
+#shelfFields .metrics{grid-template-columns:1fr 1fr}
+#fixturePanel .metrics label{font-size:11px}
+#fixturePanel input[type=number]{padding:5px;width:100%;height:30px}
+#fixturePanel .checkrow{margin:10px 0}
+#fixturePanel button,.itemLine select{height:31px;min-width:0;font-size:12px;border:1px solid var(--line);border-radius:6px;background:white;padding:4px 7px}
+.itemLine{display:flex;gap:5px;margin-top:10px}.itemLine select{flex:1}
+#fixturePanel button:disabled{opacity:.4}
+#measurements{background:#eff5ff;border-radius:7px;padding:9px;margin:9px 0}
+#sizeSummary{font-size:12px;font-weight:700;color:#154698;cursor:pointer}
+#fixturePanel p,.fixInfo,#unitNote{font-size:11px;line-height:1.4;color:#53657c;margin:4px 0}
+#shipWarning{font-size:12px;color:#7d3210;background:#fff0d8;border:1px solid #f7cf97;padding:5px 10px;margin-top:5px;max-height:64px;overflow:auto;border-radius:5px}
+#build .hit{width:auto;height:auto;position:absolute;display:block;padding:0;margin:0;border:0;background:none;border-radius:0;cursor:pointer;min-height:0;min-width:0}
+#build .hit:focus-visible,#build .hit:hover{outline:1.5px dashed #1683ff;outline-offset:-2px;background:#177aff10}
+#build .hit.chosen{outline:2px solid #1673ff;outline-offset:-1px}
+#build .hit.zoneOn{outline:1px dashed #5fa2ed;outline-offset:-1px}
+#build canvas.fixture{width:100%;height:100%;display:block}
+#zoneField select{max-width:157px}
+.workbar .shop{gap:6px 10px}
+.shipping #placementNote{margin:0 0 8px}
+.shipping #sizes:has([data-size="20oz Single"]) button{font-size:10.5px}
+.shipping .right h3{margin:0 0 10px}
+.shipping .right .field{margin-bottom:8px}
+.shipping .shop label{gap:4px;flex-wrap:wrap}
+.shipping #shipFormat select{width:61%}
+@media(max-width:650px){
+ .workbar .shop label{display:flex;flex-direction:column;align-items:stretch;gap:3px;font-size:11px}
+ .workbar .shop label select{width:100%;height:28px;max-width:none!important;padding:2px 3px}
+ .workbar .shop label:first-child{flex:1 1 120px}
+ .shipping #addBtn{font-size:11px}
+ .shipping .workbar .shop{gap:4px 7px}
+ .shipping .workbar .edits button{font-size:10.5px;padding:4px 3px}
+ .shipping #shipWarning{font-size:11px}
+}
+.workbar>div:first-child{flex-wrap:wrap}
+.shipActions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.workbar .shipActions{margin-left:auto}
+#addShipBtn{color:var(--blue);border-color:#abc7fa}
+#shipDialog{width:min(360px,92vw);max-height:92dvh;border:1px solid var(--line);padding:22px;border-radius:14px;box-shadow:0 18px 65px #08255438;color:var(--ink)}
+#shipDialog::backdrop{background:#06193266}
+#shipDialog h3{margin:0 0 18px;font-size:19px}
+#shipDialog .field{display:grid;gap:5px;margin-bottom:12px}
+#shipDialog select,#shipManager select{width:100%;min-width:0;font-size:13px;min-height:34px;border-radius:6px;border:1px solid var(--line);background:white;color:var(--ink);padding:4px 7px}
+#shipDialog .shipActions{justify-content:flex-end;margin-top:20px}
+#shipManager{padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:14px}
+#shipManager .field{margin-bottom:9px}
+#shipManager .field.pair select{width:63%}
+#shipManager h3{font-size:17px;margin:14px 0}
+#shipFoot{color:#466080;background:#eff5ff;border-radius:7px;padding:9px;font-size:12px;line-height:1.55}
+#shipManager button{flex:1;justify-content:center;padding-inline:6px;font-size:12px;white-space:nowrap}
+#shipManager .shipActions{margin:7px 0}
+#removeShip{color:#a32c3d}
+#shipEditBar{display:flex;align-items:center;gap:7px;font-size:13px;color:#1249ac;font-weight:700;margin:0 0 9px}
+#shipEditBar span{margin-right:auto}
+.shipping #addShipBtn,.in-ship #libraryBtn,.in-ship .shop label:has(#displayType),.in-ship .shop label:has(#baseType),.in-ship #palletOptions{display:none!important}
+#build canvas[data-surface]{pointer-events:none}
+@media(max-width:700px),(min-width:901px) and (max-width:1150px){
+ .workbar>div:first-child .views{flex:1 0 100%}
+ .workbar .shipActions{flex:1}
+ .workbar .shipActions button{flex:1;justify-content:center;font-size:12px;min-height:32px;padding:5px}
+ .workbar #shipEditBar{font-size:11px}
+ .workbar #shipEditBar button{padding:6px;font-size:11px}
+}
+#shipFoot{white-space:pre-line}
 </style></head>
 <body><header class="top"><div class="brand"><span class="globe"></span><b>Display Builder</b></div><div class="tools"><button id="libraryBtn" title="Display Library" aria-label="Display Library"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6V4h7l2 3h9v13H3Z"/></svg>Display Library</button><button id="storePreviewBtn" title="Store Preview" aria-label="Store Preview"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 17l6-6 5 5 3-3 4 4 M15 8h1"/></svg>Store Preview</button><button id="exportBtn" title="Preview Display" aria-label="Preview Display"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 14v7h16v-7"/></svg>Preview Display</button></div></header><div class="app">
 <aside class="left"><h2>Products</h2><div class="catalog-tabs"><button type="button" id="sodaTab" class="catalog-tab active" aria-pressed="true">CSD</button><button type="button" id="gatoradeTab" class="catalog-tab" aria-pressed="false">Isotonic</button><button type="button" class="catalog-tab" id="teaTab" aria-pressed="false">Tea</button><button class="catalog-tab" id="energyTab" type="button" aria-pressed="false">Energy</button><button class="catalog-tab" id="modernTab" type="button" aria-pressed="false">Modern Soda</button></div><div class="segments" id="isotonicBrands" role="group" aria-label="Isotonic brand" hidden></div><div class="segments" id="sizes" role="group" aria-label="Package size"></div><input type="hidden" id="packageType" value="12"><label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6"/></svg><input type="search" id="search" placeholder="Search products" aria-label="Search products"></label><div id="noResults" hidden>No matching products</div><div id="products" class="soda-list"></div></aside>
-<main class="main"><div class="workbar"><div><nav class="views" aria-label="Display angle"><button id="frontBtn" class="active">Front</button><button id="centerBtn" title="Edit only the products between Front and Backside">Center</button><button id="backBtn">Backside</button><button id="leftBtn">Left</button><button id="rightBtn">Right</button></nav><button class="action" id="addBtn">+ Add stack</button></div>
-<div class="shop"><label>Display base<select id="baseType"><option value="floor">None</option><option value="riser">Grocery Pallet/Plastic</option><option value="wood">Grocery Pallet</option><option value="plastic">Pepsi Pallet</option></select></label>
+<main class="main"><div class="workbar"><div><nav class="views" aria-label="Display angle"><button id="frontBtn" class="active">Front</button><button id="centerBtn" title="Edit only the products between Front and Backside">Center</button><button id="backBtn">Backside</button><button id="leftBtn">Left</button><button id="rightBtn">Right</button></nav><div class="shipActions"><button class="action" id="addBtn">+ Add Product</button><button class="action" id="addShipBtn">+ Add Shipper</button></div></div>
+<div id="shipEditBar" hidden><span id="shipEditTitle"></span><button class="action" id="shipCancel">Cancel</button><button class="action primary" id="shipApply">Apply to display</button></div>
+<div class="shop"><label>Display type<select id="displayType"><option value="standard">Standard Display</option><option value="shelved">Shelved Shipper</option><option value="stacker">Case Stacker</option></select></label>
+<label id="brandField" hidden>Shipper brand<select id="fixBrand"></select></label>
+<label id="zoneField" hidden>Section<select id="fixZone"></select></label><label>Display base<select id="baseType"><option value="floor">None</option><option value="riser">Grocery Pallet/Plastic</option><option value="wood">Grocery Pallet</option><option value="plastic">Pepsi Pallet</option></select></label>
 <label id="palletOptions" hidden>Pallet orientation<select id="palletFace"><option value="long">Long side out</option><option value="short">Short side out</option></select></label></div>
-<div class="edits"><button id="mobileProductsBtn" class="mobile-only">Products</button><button id="mobileSettingsBtn" class="mobile-only">Settings</button><button id="reverseFlowBtn" title="Reverse left-to-right stack order" aria-label="Reverse flow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18l-4-4M21 16H3l4 4"/></svg>Reverse flow</button><button id="swapFacesBtn" title="Exchange the front and backside products, keeping the center in place"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20V4m-4 4 4-4 4 4M17 4v16m-4-4 4 4 4-4"/></svg>Swap front/back</button><button id="deleteTopBtn" title="Delete selected" aria-label="Delete selected"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>Delete selected</button><button id="clearBtn">Clear</button></div></div><div class="stage" id="displayStage"><div class="stage-content" id="stageContent"><div class="stage-title" id="viewTitle">Front view</div><div id="build" class="build"></div><canvas id="support" hidden></canvas><div class="empty" id="empty"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l10 5v10l-10 5-10-5V7z M2 7l10 5 10-5M12 12v10M7 4.5l10 5"/></svg><strong id="emptyTitle">Build your display</strong>Choose a product and select <b>+ Add stack</b>.</div></div></div>
+<div id="shipWarning" role="status" hidden></div><div class="edits"><button id="mobileProductsBtn" class="mobile-only">Products</button><button id="mobileSettingsBtn" class="mobile-only">Settings</button><button id="reverseFlowBtn" title="Reverse left-to-right stack order" aria-label="Reverse flow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18l-4-4M21 16H3l4 4"/></svg>Reverse flow</button><button id="swapFacesBtn" title="Exchange the front and backside products, keeping the center in place"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20V4m-4 4 4-4 4 4M17 4v16m-4-4 4 4 4-4"/></svg>Swap front/back</button><button id="deleteTopBtn" title="Delete selected" aria-label="Delete selected"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>Delete selected</button><button id="clearBtn">Clear</button></div></div><div class="stage" id="displayStage"><div class="stage-content" id="stageContent"><div class="stage-title" id="viewTitle">Front view</div><div id="build" class="build"></div><canvas id="support" hidden></canvas><div class="empty" id="empty"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l10 5v10l-10 5-10-5V7z M2 7l10 5 10-5M12 12v10M7 4.5l10 5"/></svg><strong id="emptyTitle">Build your display</strong>Choose a product and select <b>+ Add stack</b>.</div></div></div>
 <div class="zoom-tools"><button id="zoomOut" aria-label="Zoom out">−</button><input aria-label="Zoom" id="displayZoom" type="range" min="50" max="250" step="10" value="100"><output id="displayZoomValue">100%</output><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomFit" title="Fit display" aria-label="Fit display"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div></main>
-<aside class="right"><div id="sodaSettings"><h3 id="stackSettingsTitle">Front stack settings</h3>
+<aside class="right"><section id="shipManager" hidden>
+ <div class="field"><label for="shipPick">Shippers in this display</label><select id="shipPick"></select></div>
+ <div id="shipSelection" hidden>
+  <h3 id="shipName"></h3>
+  <div class="field pair"><label for="shipSection">Section</label><select id="shipSection"></select></div>
+  <div class="field pair"><label for="shipFacing">Facing</label><select id="shipFacing"></select></div>
+  <div class="field pair"><label for="shipSlot">Position</label><select id="shipSlot"></select></div>
+  <p id="shipFoot"></p>
+  <div class="shipActions"><button class="action primary" id="editShip">Edit shipper</button><button class="action" id="copyShip">Duplicate</button></div>
+  <div class="shipActions"><button class="action" id="shipDone">Deselect</button><button class="action" id="removeShip">Delete</button></div>
+ </div>
+</section>
+
+<section id="fixturePanel" hidden>
+ <h3>Shipper settings</h3>
+ <div class="field pair"><label for="shelves">Shelves</label><select id="shelves"></select></div>
+ <label class="checkrow"><input type="checkbox" id="bottomArea">Bottom stacking area</label>
+ <details id="measurements">
+  <summary id="sizeSummary"></summary>
+  <p>Inside dimensions in inches. Leave a field blank for automatic sizing.</p>
+  <div class="metrics">
+   <div class="field"><label for="fixW">Width</label><input id="fixW" type="number" min="1" max="480" step="0.1" placeholder="Auto"></div>
+   <div class="field"><label for="fixD">Depth</label><input id="fixD" type="number" min="1" max="480" step="0.1" placeholder="Auto"></div>
+   <div class="field"><label for="fixH">Height</label><input id="fixH" type="number" min="1" max="480" step="0.1" placeholder="Auto"></div>
+  </div>
+  <button id="autoSize">Reset to automatic</button>
+ </details>
+ <div id="shelfFields">
+  <div class="metrics">
+   <div class="field"><label for="fixY">Shelf height (in)</label><input id="fixY" type="number" min="0" max="480" step="0.25" placeholder="Auto"></div>
+   <div class="field"><label for="gap">Clearance (in)</label><input id="gap" type="number" min="0" max="48" step="0.25"></div>
+  </div>
+  <div class="fixInfo">Height starts at the inside floor. Leave blank to position automatically.</div>
+ </div>
+ <div class="itemLine"><select aria-label="Placement on this section" id="fixItem"></select><button id="toLeft" title="Move left" aria-label="Move product left">←</button><button id="toRight" title="Move right" aria-label="Move product right">→</button></div>
+</section>
+<div id="sodaSettings"><h3 id="stackSettingsTitle">Front stack settings</h3>
 <div class="field pair"><label for="productSelect">Product</label><select id="productSelect"></select></div>
-<button id="replacePrevious" type="button" hidden></button><p id="placementNote"></p><div class="metrics"><div class="field"><label for="height">Height</label><input id="height" type="number" min="1" max="15" value="11"></div>
+<div id="shipFormat" class="field pair" hidden><label for="fixFormat">Placement</label><select id="fixFormat"></select></div>
+<div id="levelChoice" hidden><div class="field pair"><label for="fixLevel">Edit level</label><select id="fixLevel"></select></div><div class="field"><select id="levelFlavor" aria-label="Level flavor" hidden></select></div></div><button id="replacePrevious" type="button" hidden></button><p id="placementNote"></p><div class="metrics"><div class="field"><label for="height">Height</label><input id="height" type="number" min="1" max="15" value="11"></div>
 <div class="field"><label for="facings">Facings</label><input id="facings" type="number" min="1" max="8" value="1"></div>
 <div class="field"><label for="depth">Depth</label><input id="depth" type="number" min="1" max="8" value="1"></div></div>
-<div class="field"><label id="depthHeightsLabel">DEPTH HEIGHTS (FRONT → BACK)</label><input id="depthHeights" type="text" value="11" placeholder="8,9,10,11"><label class="checkrow" style="margin-top:7px;margin-bottom:0"><input id="stairStep" type="checkbox"> Auto stair step</label></div>
+<div class="field depthOpts"><label id="depthHeightsLabel">DEPTH HEIGHTS (FRONT → BACK)</label><input id="depthHeights" type="text" value="11" placeholder="8,9,10,11"><label class="checkrow" style="margin-top:7px;margin-bottom:0"><input id="stairStep" type="checkbox"> Auto stair step</label></div>
 <div class="sectionhead">MIXED DEPTH ROW</div>
 <label class="checkrow"><input id="mixedEnabled" type="checkbox"> Mixed depth row</label>
 <div id="mixedFields" class="backfields disabled">
@@ -207,7 +315,7 @@ button.primary,#exportBtn,#addBtn,.export-actions .primary,.library-actions .pri
 <label class="checkrow" id="trayRow" hidden><input type="checkbox" id="tray"> Include cardboard tray</label><p id="orientationHint" hidden>The case is deeper than it is wide.</p><div class="field pair"><label for="caseHeight">Scale (px / 5 in)</label><input id="caseHeight" type="number" min="15" max="100" value="38"></div>
 </div><div id="counts" class="counts"></div>
 </aside><div id="mobileScrim" class="mobile-scrim"></div></div>
-<div id="exportOverlay" class="export-overlay" hidden style="display:none" role="dialog" aria-modal="true" aria-label="Preview display image"><div class="export-dialog"><h3>Preview display</h3><p style="font-size:13px;color:#555">Select the views to include. The preview updates automatically. Overhead uses 24-pack top artwork from the assets folder.</p><div id="exportChoices"></div><div id="exportStatus" class="export-status" aria-live="polite"></div><div id="exportPreviewWrap" class="export-preview-wrap"><img id="exportPreviewImage" alt="Preview of the combined display views" hidden></div><div class="export-actions"><button id="exportZoom" type="button">Zoom in</button><button id="exportCopy" type="button" disabled>Copy image</button><button id="exportShare" type="button" hidden disabled>Share / Save</button><button id="exportCancel" type="button">Close Preview</button><button id="exportDownload" class="primary" type="button" disabled>Save PNG</button></div></div></div>
+<div id="exportOverlay" class="export-overlay" hidden style="display:none" role="dialog" aria-modal="true" aria-label="Preview display image"><div class="export-dialog"><h3>Preview display</h3><p style="font-size:13px;color:#555">Select the views to include. The preview updates automatically. Overhead shows 24-packs and branded shipper footprints. Arrows point toward the open fronts.</p><div id="exportChoices"></div><div id="exportStatus" class="export-status" aria-live="polite"></div><div id="exportPreviewWrap" class="export-preview-wrap"><img id="exportPreviewImage" alt="Preview of the combined display views" hidden></div><div class="export-actions"><button id="exportZoom" type="button">Zoom in</button><button id="exportCopy" type="button" disabled>Copy image</button><button id="exportShare" type="button" hidden disabled>Share / Save</button><button id="exportCancel" type="button">Close Preview</button><button id="exportDownload" class="primary" type="button" disabled>Save PNG</button></div></div></div>
 <div id="storeOverlay" class="export-overlay store-overlay" hidden role="dialog" aria-modal="true" aria-label="Store preview"><div class="export-dialog">
 <h3>Store preview</h3>
 <div class="store-controls">
@@ -220,7 +328,18 @@ button.primary,#exportBtn,#addBtn,.export-actions .primary,.library-actions .pri
 <div id="storeStatus" class="store-status" aria-live="polite"></div>
 <div class="export-actions store-actions"><button id="storeCopy" type="button" disabled>Copy Image</button><button id="storeClose" type="button">Close</button><button id="storeSave" class="primary" type="button" disabled>Save PNG</button></div>
 </div></div>
-<div id="libraryOverlay" class="library-overlay" hidden role="dialog" aria-modal="true" aria-label="Display Library"><div class="library-dialog"><h3>Display Library</h3><p>Open a prebuilt display to edit your own copy. Changes never overwrite the original template.</p><label for="librarySelect">Available templates</label><select id="librarySelect"></select><div class="library-actions"><button id="libraryLoad" class="primary" type="button">Open selected display</button><button id="libraryClose" type="button">Close</button></div><div class="library-divider"></div><h3>Template management</h3><p>Save your current build as a template in this browser. To publish it for everyone, download the library file and upload it to the root of your GitHub Pages project as <strong>display-library.json</strong>. Existing published templates are included in the download.</p><label for="libraryName">Template name</label><input id="libraryName" type="text" maxlength="100" placeholder="e.g. Kroger Holiday 12-Pack"><div class="library-actions"><button id="librarySave" type="button">Save current build</button><button id="libraryExport" type="button">Download library for GitHub</button><button id="libraryImport" type="button">Import library file</button><input id="libraryFile" type="file" accept=".json,application/json" hidden></div><div id="libraryStatus" class="library-note" aria-live="polite"></div></div></div>
+<dialog id="shipDialog" aria-labelledby="shipAddTitle">
+ <h3 id="shipAddTitle">Add shipper</h3>
+ <div class="field"><label for="shipSource">Start with</label><select id="shipSource"></select></div>
+ <div class="field" id="newBrandField"><label for="newBrand">Shipper brand</label><select id="newBrand"></select></div>
+ <div class="field"><label for="newSection">Section</label><select id="newSection"></select></div>
+ <div class="field"><label for="newFacing">Facing</label><select id="newFacing"></select></div>
+ <div class="field"><label for="newSlot">Position in section</label><select id="newSlot"></select></div>
+ <div class="shipActions"><button id="shipAbort" class="action">Cancel</button><button id="shipStart" class="action primary">Configure shipper</button></div>
+</dialog>
+
+<div id="libraryOverlay" class="library-overlay" hidden role="dialog" aria-modal="true" aria-label="Display Library"><div class="library-dialog"><h3>Display Library</h3><p>Open a prebuilt display to edit your own copy. Changes never overwrite the original template.</p><label for="librarySelect">Available templates</label><select id="librarySelect"></select><div class="library-actions"><button id="libraryLoad" class="primary" type="button">Open selected display</button><button id="libraryInsert" type="button" hidden>Insert shipper copy</button>
+<button id="libraryClose" type="button">Close</button></div><div class="library-divider"></div><h3>Template management</h3><p>Save your current build as a template in this browser. To publish it for everyone, download the library file and upload it to the root of your GitHub Pages project as <strong>display-library.json</strong>. Existing published templates are included in the download.</p><label for="libraryName">Template name</label><input id="libraryName" type="text" maxlength="100" placeholder="e.g. Kroger Holiday 12-Pack"><div class="library-actions"><button id="librarySave" type="button">Save current build</button><button id="libraryExport" type="button">Download library for GitHub</button><button id="libraryImport" type="button">Import library file</button><input id="libraryFile" type="file" accept=".json,application/json" hidden></div><div id="libraryStatus" class="library-note" aria-live="polite"></div></div></div>
 <script>
 const PRODUCTS=[
 {id:"pepsi",name:"Pepsi",color:"#1261c9"},{id:"diet-pepsi",name:"Diet Pepsi",color:"#bbb"},
@@ -235,6 +354,7 @@ const PRODUCTS=[
 {id:"mtn-dew",name:"Mtn Dew",color:"#35ad47"},{id:"diet-mtn-dew",name:"Diet Mtn Dew",color:"#aaa"},
 {id:"mtn-dew-zero",name:"Mtn Dew Zero Sugar",color:"#111"},
 {id:"mtn-dew-baja-blast",name:"Mtn Dew Baja Blast",color:"#16b9b4"},
+{id:"mtn-dew-cabo",name:"Mountain Dew Baja Cabo Citrus",color:"#ed8725"},
 {id:"mtn-dew-code-red",name:"Mtn Dew Code Red",color:"#e3132b"},
 {id:"dr-pepper",name:"Dr Pepper",color:"#a31327"},{id:"diet-dr-pepper",name:"Diet Dr Pepper",color:"#ddd"},
 {id:"dr-pepper-zero",name:"Dr Pepper Zero Sugar",color:"#111"},
@@ -695,6 +815,517 @@ const hasTray=key=>!!trayBrand(key);
 const trayPreferences={g28:false,gatorade:false,alani:false,poppi12:false,poppi4:false};
 const preferredTray=key=>trayPreferences[trayBrand(key)]===true;
 let priorTarget=null, isotonicBrand="Gatorade";
+// Shared shipper state. Standard, shelf and stacker drafts keep independent working rows.
+let fixture=null, drafts={},shipReady=Promise.resolve();
+const marks={pepsi:'Pepsi',dew:'Mountain Dew',pepper:'Dr Pepper',gatorade:'Gatorade',alani:'Alani Nu',poppi:'Poppi',celsius:'Celsius'};
+const shelf=()=>({gap:1.25,y:null});
+const preset=type=>({type,brand:'pepsi',bottom:type==='stacker',zone:type==='stacker'?0:1,
+ shelves:Array.from({length:type==='stacker'?0:5},shelf),W:null,D:null,H:null});
+// Shipper-only packages. An 8-pack SKU never grants single-bottle eligibility.
+const single20={height:1,label:'20oz Single',suffix:'20oz',unitsPerLayer:1,unitsPerCase:24};
+const singles={
+ s20:{...single20,inches:[2.8,2.8,9.35],ids:[
+  'pepsi','diet-pepsi','pepsi-zero','pepsi-wild-cherry','pepsi-zero-wild-cherry',
+  'mtn-dew','diet-mtn-dew','mtn-dew-zero','mtn-dew-code-red','mtn-dew-baja-blast','mtn-dew-zero-baja-blast','mtn-dew-cabo',
+  'dr-pepper','diet-dr-pepper','dr-pepper-zero','dr-pepper-cherry','dr-pepper-cream-soda','dr-pepper-strawberries-&-cream','dr-pepper-blackberry',
+  'mug','pepsi-lto','mtn-dew-lto','dr-pepper-lto']},
+ g20:{...single20,ids:['cool-blue','glacier-freeze','fruit-punch','lemon-lime','orange','zero-glacier-freeze']}
+};
+const is20=k=>Object.hasOwn(singles,k);
+function switchCatalog(active){
+ if(active===!!PACKS.s20)return;
+ for(const [key,p] of Object.entries(singles)){
+  const groups=new Set(p.ids.map(id=>brandOf.get(id)));
+  const cat=brandOf.get(p.ids[0]).category;
+  if(active){
+   PACKS[key]=p;
+   for(const group of groups)group.keys.push(key);
+   sizeGroups[cat].push([p.label,key]);
+  }else{
+   delete PACKS[key];
+   for(const group of groups)group.keys=group.keys.filter(k=>k!==key);
+   sizeGroups[cat]=sizeGroups[cat].filter(r=>r[1]!==key);
+   for(const map of [rememberedChoice,lastSize])for(const [name,[,k]] of map)if(k===key)map.delete(name);
+  }
+ }
+}
+const optList=(el,rows,value)=>{el.replaceChildren(...rows.map(([key,title])=>new Option(title,key)));el.value=value};
+const zoneTitle=n=>n?'Shelf '+n:'Bottom stack';
+const activeZone=()=>stacks.map((s,i)=>[i,s]).filter(([,s])=>s.zone===fixture.zone);
+const fmt=n=>Number(n.toFixed(2));
+
+function formats(k){
+ const pack=PACKS[k],arr=[];
+ if(['alani12','poppi12','g28','2l','g20','s20'].includes(k))arr.push(['single',k==='alani12'||k==='poppi12'?'Individual can':'Individual bottle']);
+ if(!arr.length)arr.push(['pack',k==='24'?'24-pack slab':'Retail multipack']);
+ if(!is20(k)&&(pack.unitsPerLayer>1||pack.unitsPerCase>1))arr.push(['case','Complete case']);
+ return arr;
+}
+const defaultFormat=(k,z)=>!z&&!is20(k)&&(PACKS[k].unitsPerLayer>1||(!fixture.shelves.length&&PACKS[k].unitsPerCase>1))?'case':formats(k)[0][0];
+function formatPanel(reload=false){
+ if(!fixture)return;
+ const k=sizeSelect.value,opts=formats(k),row=stacks[selectedIndex],el=$('fixFormat');
+ const value=reload||el.dataset.key!==k?(row?.packageType===k?row.format:defaultFormat(k,fixture.zone)):el.value;
+ el.dataset.key=k;optList(el,opts,value);$('shipFormat').hidden=opts.length<2;
+ $('trayRow').hidden=!hasTray(k)||el.value!=='case';
+ const unit=el.value==='case'?PACKS[k].unitsPerCase:1;
+ $('placementNote').textContent=el.value==='case'?unit+' '+(unit===1?'retail unit':'retail units')+' per case.':el.value==='single'?PACKS[k].unitsPerCase+' per case. Facings and depth count singles.':'Facings and depth count retail packs.';
+ $('facings').max=24;
+ const h=integer('height',15);
+ $('levelChoice').hidden=h<2||!row;
+ if(row&&h>1){
+  const level=Math.min(h,Math.max(0,+$('fixLevel').value||0));
+  optList($('fixLevel'),[[0,'All levels'],...Array.from({length:h},(_,i)=>[i+1,'Level '+(i+1)+(i?'':' · bottom')])],level);
+  if(level)$('levelFlavor').value=row.levels?.[level-1]||row.product;
+  $('levelFlavor').hidden=!level;
+ }
+}
+function resetItem(){
+ selectedIndex=-1;priorTarget=null;$('fixLevel').value='0';$('tray').checked=preferredTray(sizeSelect.value);
+ $('height').value=1;$('depth').value=1;$('depthHeights').value='1';$('facings').value=1;$('orientation').value='long';
+ formatPanel(true);syncButtons()
+}
+function zoneControls(){
+ const f=fixture,n=f.shelves.length;
+ $('shelves').value=n;$('bottomArea').checked=f.bottom;$('bottomArea').disabled=!n;
+ optList($('fixZone'),[...Array.from({length:n},(_,i)=>[n-i,zoneTitle(n-i)]),...(f.bottom?[[0,zoneTitle(0)]]:[])],f.zone);
+ $('shelfFields').hidden=!f.zone;
+ if(f.zone){const sh=f.shelves[f.zone-1];$('gap').value=sh.gap;$('fixY').value=sh.y??''}
+}
+function syncMode(){
+ document.body.classList.toggle('shipping',!!fixture);
+ for(let id of ['brandField','zoneField','fixturePanel'])$(id).hidden=!fixture;
+ $('displayType').value=fixture?.type||'standard';switchCatalog(!!fixture);
+ if(fixture){
+  $('fixBrand').value=fixture.brand;zoneControls();
+  for(let d of 'WDH')$('fix'+d).value=fixture[d]??'';
+  $('mixedEnabled').checked=$('stairStep').checked=false;
+ }else{
+  for(let id of ['shipFormat','levelChoice','shipWarning'])$(id).hidden=true;
+ }
+}
+function switchDisplay(type){
+ const prev=fixture?.type||'standard';
+ if(type===prev)return;
+ drafts[prev]=displaySnapshot();
+ restoreDisplay(type,drafts[type])
+}
+function displaySnapshot(){
+ return {fixture,stacks,selectedIndex,currentView,editorSide,manualHeight,base:$('baseType').value,pallet:$('palletFace').value,
+  product:ps.value,key:sizeSelect.value,fields:['height','facings','depth','depthHeights','caseHeight','orientation','mixedFrontProduct','mixedFrontDepth','fixFormat'].map(id=>[id,$(id).value]),stair:$('stairStep').checked,mix:$('mixedEnabled').checked,tray:$('tray').checked};
+}
+function restoreDisplay(type,d){
+ fixture=d?.fixture||(type==='standard'?null:preset(type));stacks=d?.stacks||[];priorTarget=null;
+ selectedIndex=d?.selectedIndex??-1;editorSide=d?.editorSide||'front';manualHeight=d?.manualHeight||false;
+ setBase(d?.base||'floor',d?.pallet||'long');syncMode();
+ choose(d?.product||'pepsi',d?.key||'12');
+ if(d){
+  for(let [id,val] of d.fields)$(id).value=val;
+  $('stairStep').checked=d.stair;$('mixedEnabled').checked=d.mix;$('tray').checked=d.tray;toggleMixedFields();
+ }else if(fixture)resetItem();
+ else{$('height').value=11;$('depthHeights').value='11';$('depth').value=$('facings').value=1;$('orientation').value='long';$('caseHeight').value=38}
+ const v=d?.currentView||'front';setView(v,v,v+'Btn')
+}
+function pickZone(n){
+ fixture.zone=n;zoneControls();resetItem();if(currentView!=='front')$('frontBtn').click();else render()
+}
+function pickRow(i){
+ const r=stacks[i];if(!r)return;
+ fixture.zone=r.zone;selectedIndex=i;zoneControls();loadControls(r);$('fixLevel').value='0';formatPanel(true);render()
+}
+function changeStructure(n,b){
+ if(!n)b=true;
+ const keep=s=>s.zone?s.zone<=n:b;
+ if(stacks.some(s=>!keep(s))&&!confirm('Remove the products in the sections being removed?')){zoneControls();return}
+ stacks=stacks.filter(keep);
+ fixture.shelves.length=Math.min(n,fixture.shelves.length);
+ while(fixture.shelves.length<n)fixture.shelves.push(shelf());
+ const added=b&&!fixture.bottom;fixture.bottom=b;pickZone(added?0:fixture.zone>n?n:!fixture.zone&&!b?1:fixture.zone)
+}
+function shipRow(old){
+ const k=sizeSelect.value,product=ps.value,format=$('fixFormat').value||defaultFormat(k,fixture.zone);
+ const height=integer('height',15),depth=integer('depth',8);
+ const same=old?.packageType===k&&old?.product===product;
+ return {product,packageType:k,zone:fixture.zone,format,height,depth,depthHeights:Array(depth).fill(height),facings:integer('facings',24),
+ orientation:$('orientation').value,caseHeight:integer('caseHeight',100,15),tray:format==='case'&&hasTray(k)&&$('tray').checked,
+ levels:Array.from({length:height},(_,i)=>same&&allowed(old.levels?.[i],k)?old.levels[i]:product)}
+}
+function shipAdd(){
+ if(stacks.length>=250){alert('This fixture has reached the library limit of 250 placements.');return}
+ const row=shipRow();stacks.push(row);pickRow(stacks.length-1);
+ if(currentView!=='front')$('frontBtn').click()
+}
+function moveItem(d){
+ const rows=activeZone(),n=rows.findIndex(([i])=>i===selectedIndex),to=rows[n+d]?.[0];if(n<0||to==null)return;
+ [stacks[to],stacks[selectedIndex]]=[stacks[selectedIndex],stacks[to]];pickRow(to)
+}
+function shipControls(plan){
+ const f=fixture,rows=activeZone(),at=rows.findIndex(([i])=>i===selectedIndex);
+ $('stackSettingsTitle').textContent=zoneTitle(f.zone);$('addBtn').textContent='+ Add product';
+ optList($('fixItem'),[[-1,'New placement'],...rows.map(([i,s],j)=>[i,(j+1)+'. '+items.get(s.product).name+' × '+s.facings])],selectedIndex);
+ $('toLeft').disabled=at<1;$('toRight').disabled=at<0||at===rows.length-1;
+ $('sizeSummary').textContent=[plan.w,plan.d,plan.h].map(fmt).join(' × ')+' in · '+([...('WDH')].every(d=>f[d]==null)?'Auto':'Custom');
+ for(let [i,d] of [...'WDH'].entries())$('fix'+d).placeholder=fmt(plan.needs[i]);
+ if(f.zone)$('fixY').placeholder=fmt(plan.bays.find(s=>s.id===f.zone).y);
+ $('shipWarning').hidden=!plan.warnings.length;$('shipWarning').textContent=plan.warnings.join(' ');
+ if(priorTarget&&!$('replacePrevious').hidden)$('replacePrevious').textContent='Replace '+items.get(priorTarget.product).name+' on '+zoneTitle(priorTarget.zone).toLowerCase();
+ formatPanel()
+}
+// Width, depth and height are inside dimensions. Compute in unscaled builder inches.
+function itemShape(row){
+ const k=row.packageType,f=row.format,p=PACKS[k],ref=row.caseHeight||38;
+ const reference=k==='g20'?{...row,packageType:'8'}:row;
+ const width=o=>caseMetrics(reference,o).caseW*5/ref;
+ let w=width('long'),d=width('short'),h=caseMetrics(reference,'long').displayH*5/ref;
+ if(f==='single'){
+  if(k==='g20'){w=d/4;d=w} // Match the 4-across 20oz retail face at the current builder scale.
+  else if(k==='2l')[w,d,h]=[4.33,4.33,12.4];
+  else if(k!=='s20'){w/=p.grid[0];d/=p.grid[1]}
+ }else if(f==='pack'){
+  if(k==='6pk')[w,d,h]=[7.7,5.6,9];
+  if(k==='g12')d/=2;
+  if(k==='8')[w,d]=[d,w/3];
+  if(k==='propel8')d/=3;
+  if(k==='poppi4'){w/=3;d/=2}
+ }else if(p.unitsPerLayer===1&&p.unitsPerCase===2)d*=2;
+ if(row.orientation==='short')[w,d]=[d,w];
+ return {w,d,h}
+}
+function fixturePlan(f=fixture,contents=stacks){
+ const bays=[],warnings=[];
+ let y=0,width=0,depth=0;
+ for(let id=0;id<=f.shelves.length;id++){
+  const rows=[];let x=0,high=0;
+  contents.forEach((s,i)=>{
+   if(s.zone!==id)return;
+   const m=itemShape(s),w=m.w*s.facings;
+   rows.push({s,i,m,x,w});x+=w;high=Math.max(high,m.h*s.height);depth=Math.max(depth,m.d*s.depth);
+  });
+  if(!id&&(!f.bottom||!rows.length)&&f.shelves.length)continue;
+  const shelf=f.shelves[id-1];
+  if(id){
+   if(bays.length)y+=.38;
+   if(shelf.y!=null&&shelf.y+.001<y)warnings.push('Shelf '+id+' would overlap. Raised to '+fmt(y)+' in.');
+   y=Math.max(y,shelf.y||0)
+  }
+  const span=high||(!id?38:6.25);
+  bays.push({id,y,rows,w:x,span});width=Math.max(width,x);
+  y+=span+(shelf?shelf.gap:f.shelves.length?.55:0)
+ }
+ const needs=[width||16,depth||10,y],size=[f.W,f.D,f.H].map((v,i)=>{
+  if(v!=null&&v+.001<needs[i]&&(i===2||width))warnings.push(['Width','Depth','Height'][i]+' overflow by '+fmt(needs[i]-v)+' in.');
+  return v??needs[i]
+ });
+ const [w,d,h]=size,outer=Math.max(w,width),maxD=Math.max(d,depth),rise=Math.max(h,y);
+ const wall=.43,base=2.35,sign=Math.min(11,Math.max(5,w*.52));
+ return {bays,needs,w,d,h,outer,maxD,rise,wall,base,sign,warnings,px:(contents[0]?.caseHeight||integer('caseHeight',100,15))/5}
+}
+function shipTotals(rows){
+ const totals=new Map();let total=0;
+ for(const s of rows){
+  const key=s.packageType,p=PACKS[key]||singles[key],bottles=key==='8',per=p.unitsPerCase*(bottles?8:1);
+  const factor=s.format==='case'?per:s.format==='single'?1:bottles?8:1;
+  for(let i=0;i<s.height;i++){
+   const id=s.levels?.[i]||s.product,sku=key+'|'+id;
+   const e=totals.get(sku)||{id,key,units:0,per};
+   e.units+=s.facings*s.depth*factor;totals.set(sku,e)
+  }
+ }
+ for(const e of totals.values()){e.cases=Math.ceil(e.units/e.per);total+=e.cases}
+ return {totals,total}
+}
+const media=new Map();
+function shipImage(src){
+ if(!media.has(src)){
+  const img=new Image();
+  const ready=new Promise(resolve=>{img.onload=img.onerror=()=>resolve(img)});img.src=src;
+  media.set(src,{img,ready})
+ }
+ return media.get(src);
+}
+const artPath=name=>'assets/fixture/'+name+'.png';
+function pieces(s,id,face){
+ const k=s.packageType,p=PACKS[k],wide=face==='long',f=s.format;
+ let src=asset(id,face,k),copies=1,slice=1;
+ if(f==='single'){
+  if(k==='2l')src=artPath('bottle-'+id);
+  else if(!is20(k)){src=asset(id,'long',k);slice=p.grid[0]}
+ }else if(f==='pack'){
+  if(k==='6pk')src=artPath('ring-'+id+'-'+face);
+  if(k==='poppi4')slice=p.grid[wide?0:1];
+  if(!wide&&k==='g12')slice=2;
+  if(!wide&&k==='propel8')slice=3
+ }else{
+  if(k==='8'){src=asset(id,wide?'short':'long',k);copies=wide?3:1}
+  if(!wide&&p.unitsPerLayer===1&&p.unitsPerCase===2)copies=2
+ }
+ let tray=null;
+ if(s.tray&&f==='case'&&hasTray(k)){
+  const host=document.createElement('div');trayLayer(host,id,face,k);
+  const layer=host.firstChild,im=layer.tagName==='IMG'?layer:layer.querySelector('img');
+  tray={src:im.getAttribute('src'),fraction:({alani12:.36,poppi12:.48,poppi4:.23,g28:.28})[k]||.35,color:layer.style.backgroundColor}
+ }
+ return {src,copies,slice,tray,id,k,face}
+}
+function paintItem(c,art,x,y,w,h){
+ const {src,slice,copies,tray,k,id,face}=art,im=shipImage(src).img;
+ if(!im.naturalWidth)return;
+ for(let j=0;j<copies;j++)c.drawImage(im,0,0,im.naturalWidth/slice,im.naturalHeight,x+j*w/copies,y,w/copies,h);
+ if(tray){
+  const mask=shipImage(tray.src).img,ht=h*tray.fraction,ty=y+h-ht;
+  if(tray.color){c.fillStyle=tray.color;c.fillRect(x,ty,w,ht)}
+  if(mask.naturalWidth){
+   let ink=mask;
+   if(k==='alani12'&&whiteTray(id)){
+    const host=document.createElement('div');host.className=face;host.append(mask);mask.dataset.energy=id;ink=printMask(mask)
+   }
+   c.drawImage(ink,x,ty,w,ht)
+  }
+  if(k==='alani12'){
+   c.save();c.font='bold 24px Arial';c.fillStyle='#fff';c.textAlign='center';
+   c.translate(x+w*(face==='short'?.315:.5),ty+.85*ht);c.scale(w/480,w/480);
+   c.fillText(items.get(id).name.toUpperCase(),0,0,face==='short'?202:272);c.restore()
+  }
+ }
+}
+// Ink and dimensions are independent. All marks are local transparent assets.
+const inks={
+ pepsi:['#003dd8','#001867','#2690ff','#ffffff'],
+ dew:['#008540','#003821','#98dc24','#fff348'],
+ pepper:['#9d092f','#51041b','#e54456','#ffedc7'],
+ gatorade:['#ff6517','#1c2024','#ffb81b','#fff'],
+ alani:['#452275','#26134d','#bd73db','#6be4d1'],
+ poppi:['#e60c70','#a90c55','#ff74a2','#fff1b9'],
+ celsius:['#eef0ee','#afb7bd','#ff7c29','#171b1d']
+};
+function paintFixture(c,p,view,brand,jobs){
+ const side=view==='left'||view==='right',back=view==='back',flip=view==='left';
+ const {wall,base,sign,h}=p,[main,deep,pop,light]=inks[brand];
+ const W=(side?p.d:p.w)+wall*2,A=(side?p.maxD:p.outer)+wall*2,H=p.rise+sign+base,top=H-base-h;
+ const foot=H-base,dx=(A-W)/2;
+ const logo=shipImage(artPath('mark-'+brand)).img;
+ const rect=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
+ function shade(x,y,w,h,stops,hor=false){
+  const g=c.createLinearGradient(x,y,x+(hor?w:0),y+(hor?0:h));stops.forEach(([v,col])=>g.addColorStop(v,col));rect(x,y,w,h,g)
+ }
+ function disc(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+ function stripe(x,y,w,h,t,col){c.save();c.translate(x,y);c.rotate(t);rect(-w/2,-h/2,w,h,col);c.restore()}
+ function mark(x,y,w,h,turn=0,lit=false){
+  if(!logo.naturalWidth||w<=0||h<=0)return;
+  const zoom=Math.min(w/logo.naturalWidth,h/logo.naturalHeight),a=zoom*logo.naturalWidth,b=zoom*logo.naturalHeight;
+  c.save();c.translate(x,y);c.rotate(turn);
+  if(lit){
+   const m=document.createElement('canvas');m.width=logo.naturalWidth;m.height=logo.naturalHeight;
+   const g=m.getContext('2d');g.drawImage(logo,0,0);g.globalCompositeOperation='source-in';g.fillStyle='white';g.fillRect(0,0,m.width,m.height);c.drawImage(m,-a/2,-b/2,a,b)
+  }else c.drawImage(logo,-a/2,-b/2,a,b);
+  c.restore()
+ }
+ function print(x,y,w,h,kind){
+  c.save();c.translate(x,y);c.beginPath();c.rect(0,0,w,h);c.clip();
+  const tall=kind==='wall',band=kind==='rail',size=Math.min(w,h),big=Math.max(w,h);
+  shade(0,0,w,h,[[0,main],[1,deep]],!tall);
+  if(brand==='pepsi'||brand==='pepper'){
+   for(let i=0;i<6;i++){
+    c.strokeStyle=i===0?pop:'#ffffff28';c.lineWidth=size*(i?.025:.12);c.beginPath();c.arc(w*.07,h*.17,size*(.65+i*.14),0,7);c.stroke()
+   }
+   if(brand==='pepper')for(let i=0;i<23;i++)disc(w*(.76+.21*Math.sin(i*4)),h*((i*31%67)/67),size*.026,'#ffdda85e');
+   if(brand==='pepsi')stripe(.91*w,.83*h,w*.51,h*.115,-.46,'#ee163b')
+  }else if(brand==='poppi'||brand==='alani'){
+   for(let i=0;i<11;i++){
+    let xx=w*(i%2?.95:.02),yy=h*(i*.117-.04);
+    disc(xx,yy,size*(.15+.08*Math.sin(i*8)),i%3===0?light+'73':pop+'90')
+   }
+   if(brand==='alani')for(let i=0;i<7;i++)stripe(w*.13,h*.78,size*.21,size*.025,i*.45,light)
+  }else{
+   for(let i=0;i<5;i++)stripe(w*(i*.31-.07),h*(.24+.12*i),big*1.9,size*(i===2?.15:.075),brand==='dew'?-1.02:-1.19,i%2?pop+'a0':deep+'70');
+   if(brand==='gatorade'){
+    rect(0,h*.84,w,h*.16,deep);stripe(w*.19,h*.56,h*1.8,size*.24,-1.17,'#fff4dd55')
+   }
+  }
+  if(brand==='gatorade'&&!band)rect(0,0,w,h,'#ff7a13a6');
+  if(!band){
+   const wideMark=['pepper','poppi','celsius','alani'].includes(brand);
+   if(tall){
+    const rotated=wideMark&&h>1.6*w;
+    mark(w*.5,h*.54,rotated?h*.6:w*.83,rotated?w*.79:h*.48,rotated?(flip?Math.PI/2:-Math.PI/2):0,['pepper','poppi'].includes(brand));
+    if(h>2.6*w)mark(w*.5,h*.87,w*.56,h*.15,0,['pepper','poppi'].includes(brand))
+   }else mark(w/2,h*.5,w*.84,h*.84,0,['pepper','poppi'].includes(brand))
+  }else{
+   const name=marks[brand],dark=brand==='celsius';
+   c.save();c.translate(w/2,h*.57);c.scale(h/100,h/100);c.fillStyle=dark?'#13161e':'white';c.font='900 57px Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';
+   c.fillText(name.toUpperCase(),0,0,Math.min(520,w/h*78));c.restore();
+   if(w>7*h){mark(w*.105,h*.47,h*1.45,h*.79,0,['pepper','poppi'].includes(brand));mark(w*.895,h*.47,h*1.45,h*.79,0,['pepper','poppi'].includes(brand))}
+  }
+  shade(0,0,w,h,[[0,'#ffffff28'],[.026,'#ffffff00'],[.95,'#00000000'],[1,'#00000025']],true);
+  rect(0,0,w,.054,'#f1ce9a');rect(0,.054,w,.055,'#ffffff6c');rect(0,h-.075,w,.075,'#130e134f');
+  c.restore()
+ }
+ const put=(job)=>paintItem(c,job.art,job.x-dx,job.y,job.w,job.h);
+ c.save();c.translate(dx,0);
+ if(side){
+  const rear=flip?0:W-.22;
+  rect(rear,top-sign,.22,sign,deep);rect(rear,top-sign,.06,sign,'#d4b382');
+  rect(0,top,W,h,'#423528');jobs.forEach(put);
+  c.save();if(flip){c.translate(W,0);c.scale(-1,1)}
+  // A shoulder cutout exposes the top row from each end.
+  const cut=Math.min(h*.16,W*.48,p.bays.at(-1).span*.64);
+  c.beginPath();c.moveTo(0,top+cut);c.bezierCurveTo(.5*W,top+cut,.52*W,top,.81*W,top);c.lineTo(W,top);c.lineTo(W,foot);c.lineTo(0,foot);c.closePath();c.clip();
+  if(flip){c.translate(W,0);c.scale(-1,1)}
+  print(0,top,W,h,'wall');
+  for(const b of p.bays){
+   const y=foot-b.y-.48;
+   for(const x of [W*.18,W*.76]){rect(x,y,W*.06,.15,'#291c1fc0');rect(x,y+.15,W*.06,.048,'#efc89b')}
+  }
+  c.restore()
+ }else{
+  c.save();c.beginPath();c.moveTo(.06,top+.1);c.lineTo(.06,top-sign*.84);c.quadraticCurveTo(.1,top-sign,W*.15,top-sign);c.lineTo(W*.85,top-sign);c.quadraticCurveTo(W-.06,top-sign,W-.06,top-sign*.84);c.lineTo(W-.06,top+.1);c.closePath();c.clip();
+  print(0,top-sign,W,sign+.1,'header');c.restore();
+  if(back){
+   print(.02,top,W-.04,h,'wall');
+   for(let x of [.29,W-.46]){rect(x,top,.09,h,'#0e133659');rect(x+.09,top,.055,h,'#ffffff5e')}
+   for(const b of p.bays)for(let x of [W*.14,W*.76])rect(x,foot-b.y-.31,W*.10,.19,'#24190da8');
+  }else{
+   rect(0,top,W,h,deep);shade(wall,top,W-2*wall,h,[[0,'#171318aa'],[.09,'#ffffff16'],[.9,'#ffffff14'],[1,'#0606129a']],true);
+   for(let i=0;i<p.bays.length;i++){
+    const b=p.bays[i],y=foot-b.y;
+    shade(wall,y-.68,W-wall*2,.68,[[0,'#00000044'],[1,'#000000bb']]);
+    if(i)shade(wall,y,W-wall*2,1.5,[[0,'#08051bbd'],[1,'#00000000']])
+   }
+   jobs.forEach(put);
+   for(let x of [0,W-wall]){
+    rect(x,top,wall,h,main);shade(x,top,wall,h,[[0,'#00000050'],[.35,'#ffffff25'],[.85,'#ffffff00'],[1,'#00000063']],true);
+    rect(x+.08,top,.049,h,'#f2c99c')
+   }
+   for(const b of p.bays)if(b.id){
+    const lip=Math.min(1.17,b.span*.21);
+    print(.13,foot-b.y-lip,W-.26,lip+.23,'rail')
+   }
+  }
+ }
+ print(0,foot,W,base,'rail');
+ for(const x of [.16,W-.24])rect(x,foot,.08,base,'#150d1266');
+ c.restore()
+}
+function renderShipper(){
+ const p=fixturePlan();
+ shipReady=drawFixtureCanvas($('build'),p,currentView,fixture.brand,true);
+ shipControls(p);fitBuild();renderCounts()
+}
+function drawFixtureCanvas(build,p,v,brand,editing=false){
+ const side=v==='left'||v==='right';
+ const W=(side?p.maxD:p.outer)+p.wall*2,H=p.sign+p.rise+p.base,scale=p.px;
+ const cvs=document.createElement('canvas'),res=Math.min(4*scale,7500/W,7500/H,Math.sqrt(12000000/W/H));
+ cvs.width=Math.ceil(W*res);cvs.height=Math.ceil(H*res);cvs.className='fixture';
+ if(editing){
+  build.classList.remove('side-mode');build.style.width=W*scale+'px';build.style.height=H*scale+'px';
+ }else cvs.dataset.surface=v;
+ build.replaceChildren(cvs);
+ const jobs=[],files=new Set([artPath('mark-'+brand)]),art=new Map();
+ function hit(x,y,w,h,label,css,fn){
+  const el=document.createElement('button');el.className='hit '+css;el.title=label;el.setAttribute('aria-label',label);
+  el.style.cssText='left:'+x/W*100+'%;top:'+y/H*100+'%;width:'+w/W*100+'%;height:'+h/H*100+'%';
+  el.onclick=e=>{e.stopPropagation();fn()};build.append(el)
+ }
+ for(let j=0;j<p.bays.length;j++){
+  const b=p.bays[j],floor=H-p.base-b.y,cap=p.bays[j+1]?H-p.base-p.bays[j+1].y:H-p.base-p.rise;
+  if(editing&&v==='front')hit(p.wall,cap,p.outer,floor-cap,zoneTitle(b.id),fixture.zone===b.id?'zoneOn':'',()=>pickZone(b.id));
+  if(v==='back')continue;
+  const ordered=v==='left'?[...b.rows].reverse():b.rows;
+  for(let {s,m,w,i,x} of ordered){
+   const start=p.wall+(p.outer-b.w)/2+x,ori=side?(s.orientation==='long'?'short':'long'):s.orientation;
+   if(editing&&!side)hit(start,floor-m.h*s.height,w,m.h*s.height,items.get(s.product).name+' · '+zoneTitle(b.id),i===selectedIndex?'chosen':'',()=>pickRow(i));
+   for(let l=0;l<s.height;l++){
+    const id=s.levels[l],key=[id,s.packageType,ori,s.format,s.tray].join('/');
+    if(!art.has(key))art.set(key,pieces(s,id,ori));
+    const a=art.get(key);files.add(a.src);if(a.tray)files.add(a.tray.src);
+    for(let t=0;t<(side?s.depth:s.facings);t++){
+     const left=side?p.wall+(v==='left'?p.maxD-(t+1)*m.d:t*m.d):start+t*m.w;
+     jobs.push({art:a,x:left,y:floor-(l+1)*m.h,w:side?m.d:m.w,h:m.h})
+    }
+   }
+  }
+ }
+ return Promise.all([...files].map(src=>shipImage(src).ready)).then(imgs=>{
+  if(!cvs.isConnected)return;
+  if(imgs.some(im=>!im.naturalWidth)){$('shipWarning').hidden=false;$('shipWarning').textContent='Some fixture artwork failed to load.'}
+  const c=cvs.getContext('2d');c.scale(cvs.width/W,cvs.height/H);c.imageSmoothingQuality='high';
+  paintFixture(c,p,v,brand,jobs)
+ });
+}
+// Read v36 templates without silently swapping a discontinued single or losing the library.
+function fixtureCopy(t){
+ const rows=JSON.parse(JSON.stringify(t.stacks));
+ if(!t.fixture){
+  for(const row of rows)if(isShip(row)){
+   const contents=fixtureCopy(row);if(!contents)return null;
+   row.stacks=contents
+  }
+  return rows
+ }
+ const replacements=new Map();
+ for(const s of rows){
+  if(s.format!=='single')continue;
+  if(s.packageType==='8')s.packageType='g20';
+  const key=s.packageType;
+  if(!is20(key))continue;
+  const ids=singles[key].ids;
+  for(const id of new Set([s.product,...s.levels])){
+   if(ids.includes(id)||replacements.has(id))continue;
+   const choices=ids.map((v,i)=>(i+1)+'. '+productName(items.get(v),key)).join('\n');
+   let next;
+   while(!next){
+    const n=prompt(fullName(id)+' is unavailable as a 20oz single. Enter a replacement number for this copy or cancel to keep your current display.\n'+choices);
+    if(n===null)return null;
+    if(Number.isInteger(+n))next=ids[+n-1];
+   }
+   replacements.set(id,next);
+  }
+  s.product=replacements.get(s.product)||s.product;
+  s.levels=s.levels.map(id=>replacements.get(id)||id);
+ }
+ return rows;
+}
+function validFixture(f,rows,legacy=false){
+ if(f==null)return true;
+ const range=(n,a,b)=>Number.isFinite(n)&&n>=a&&n<=b;
+ const whole=(n,max)=>Number.isInteger(n)&&range(n,1,max);
+ if(!['shelved','stacker'].includes(f.type)||!Object.hasOwn(marks,f.brand)||typeof f.bottom!=='boolean'||!Array.isArray(f.shelves)||f.shelves.length>12||(!f.bottom&&!f.shelves.length))return false;
+ const zone=n=>n===0?f.bottom:whole(n,f.shelves.length);
+ return zone(f.zone)&&['W','D','H'].every(k=>f[k]===null||range(f[k],1,480))&&f.shelves.every(s=>s&&range(s.gap,0,48)&&(s.y===null||range(s.y,0,480)))&&rows.every(s=>{
+  const k=s.packageType,p=is20(k)?singles[k]:PACKS[k];
+  const eligible=id=>p?.ids?.includes(id)||(legacy&&k==='s20'&&id==='caffeine-free-diet-pepsi');
+  const oldSingle=legacy&&k==='8'&&s.format==='single';
+  return eligible(s.product)&&zone(s.zone)&&whole(s.facings,24)&&whole(s.height,15)&&whole(s.depth,8)&&range(s.caseHeight,15,100)&&
+   ['long','short'].includes(s.orientation)&&(is20(k)?s.format==='single':oldSingle||formats(k).some(([k])=>k===s.format))&&
+   Array.isArray(s.levels)&&s.levels.length===s.height&&s.levels.every(eligible)
+ })
+}
+function installShippers(){
+ optList($('fixBrand'),Object.entries(marks),'pepsi');
+ optList($('shelves'),Array.from({length:13},(_,i)=>[i,i]),5);
+ $('displayType').onchange=e=>switchDisplay(e.target.value);
+ $('fixBrand').onchange=e=>{fixture.brand=e.target.value;render()};
+ $('fixZone').onchange=e=>pickZone(+e.target.value);
+ $('shelves').onchange=e=>changeStructure(+e.target.value,fixture.bottom);
+ $('bottomArea').onchange=e=>changeStructure(fixture.shelves.length,e.target.checked);
+ $('fixItem').onchange=e=>+e.target.value<0?pickZone(fixture.zone):pickRow(+e.target.value);
+ $('toLeft').onclick=()=>moveItem(-1);$('toRight').onclick=()=>moveItem(1);
+ for(const d of 'WDH'){
+  const el=$('fix'+d);
+  el.oninput=()=>{fixture[d]=el.value===''?null:Math.min(480,Math.max(1,+el.value));render()};
+  el.onchange=()=>el.value=fixture[d]??''
+ }
+ $('autoSize').onclick=()=>{for(const d of 'WDH'){fixture[d]=null;$('fix'+d).value=''}render()};
+ for(let [id,key] of [['gap','gap'],['fixY','y']]){
+  $(id).oninput=e=>{const v=e.target.value;fixture.shelves[fixture.zone-1][key]=key==='y'&&v===''?null:Math.max(0,Math.min(+v,key==='y'?480:48));render()};
+  $(id).onchange=zoneControls
+ }
+ $('fixFormat').onchange=()=>{formatPanel();updateSelected()};
+ $('fixLevel').onchange=formatLevel;
+ function formatLevel(){formatPanel();$('levelFlavor').hidden=!+$('fixLevel').value}
+ $('levelFlavor').onchange=e=>{const s=stacks[selectedIndex];if(s&&+$('fixLevel').value){s.levels[+$('fixLevel').value-1]=e.target.value;render()}};
+}
+
 function sizesFor(category){
  const keys=new Set(groupsByCategory[category].filter(g=>category!=="Isotonic"||g.name===isotonicBrand).flatMap(g=>g.keys).filter(k=>PACKS[k]?.ids.length));
  return sizeGroups[category].map(([title,...members])=>[title,...members.filter(k=>keys.has(k))]).filter(row=>row.length>1);
@@ -726,7 +1357,7 @@ function browse(category,row){
  const prior=lastSize.get(category+name);
  const key=keys.find(k=>allowed(selectedProduct,k))||keys.find(k=>brandOf.get(selectedProduct)?.keys.includes(k))||prior?.[1]||keys[0];
  const id=allowed(selectedProduct,key)?selectedProduct:prior?.[1]===key?prior[0]:PACKS[key].ids[0];
- if(hasSection(stacks[selectedIndex]))priorTarget=stacks[selectedIndex];
+ if(hasSection(stacks[selectedIndex])&&!currentShip())priorTarget=stacks[selectedIndex];
  selectedIndex=-1;$("search").value="";
  choose(id,key);render();
 }
@@ -743,6 +1374,7 @@ function showReplacement(){
 $("replacePrevious").onclick=()=>{
  const row=priorTarget,section=sectionForEditor(row);
  if(!section||!stacks.includes(row))return;
+ if(fixture){const i=stacks.indexOf(row);stacks[i]={...shipRow(),zone:row.zone,facings:row.facings,height:row.height,depth:row.depth,orientation:row.orientation,levels:Array(row.height).fill(ps.value)};pickRow(i);return}
  const key=sizeSelect.value;
  const changed={...section,product:ps.value,packageType:key,tray:hasTray(key)&&$("tray").checked};
  if(!allowed(section.mixedFrontProduct,key)){changed.mixedFrontProduct=ps.value;changed.mixedEnabled=false}
@@ -752,12 +1384,21 @@ let activeCatalog="CSD",activeBrand="Pepsi",manualHeight=false;
 const sizeSelect=$("packageType"),mixedSelect=$("mixedFrontProduct");
 const titleCase=s=>s.split("-").map(x=>x[0].toUpperCase()+x.slice(1)).join(" ");
 const colors={kiwi:"#7abe24",lemon:"#e1bf26",grape:"#893ba6",berry:"#db298d",black:"#9a1644",watermelon:"#ec4d4f",tropical:"#fa7834",green:"#70ac27",peach:"#f59135",sweet:"#174baa",unsweetened:"#a22b22",raspberry:"#bd0051",extra:"#773caf",blackberry:"#683389"};
-function fullName(id){
+function productName(p,key){
+ if(key!=='s20')return p.name;
+ if(p.id==='pepsi-zero-wild-cherry')return 'Pepsi Zero Sugar Wild Cherry';
+ if(p.id==='mtn-dew-zero-baja-blast')return 'Mountain Dew Baja Blast Zero Sugar';
+ if(p.id==='dr-pepper-cherry')return 'Cherry Dr Pepper';
+ return p.name.replace('Mtn Dew','Mountain Dew');
+}
+function fullName(id,key){
  const p=items.get(id),group=brandOf.get(id);
- return group.category==="CSD"?p.name:group.name+" "+p.name;
+ return group.category==="CSD"?productName(p,key):group.name+" "+p.name;
 }
 function allowed(id,key){return !!PACKS[key]?.ids.includes(id)}
 function asset(id,o,key="12"){
+ if(key==="g20")return artPath("single-"+id);
+ if(key==="s20")return artPath("soda-"+id);
  const pkg=PACKS[key];
  return 'assets/'+id+'-'+pkg.suffix+'-'+o+'.png'+(key==='g28'||id.startsWith('lower-sugar-')?'?v=35':key==='poppi4'||key==='poppi12'?'?v=33':key==='2l'?'?v=31':(pkg.grid||key==='8')?'?v=30':'');
 }
@@ -779,11 +1420,12 @@ function choose(id,key,editing=false){
  lastSize.set(activeCatalog+groupSize(key)[0],[id,key]);
  showSizes();
  const sorted=groupsByCategory[activeCatalog].flatMap(b=>b.members.filter(p=>allowed(p.id,key)));
- const menu=sorted.map(p=>[p.id,p.name]);
+ const menu=sorted.map(p=>[p.id,productName(p,key)]);
  const oldMix=mixedSelect.value;
  options(ps,menu,id);
+ if(fixture)options($("levelFlavor"),menu,id);
  options(mixedSelect,menu,allowed(oldMix,key)?oldMix:id);
- if(!editing&&previous!==key&&!manualHeight){
+ if(!fixture&&!editing&&previous!==key&&!manualHeight){
    const h=PACKS[key].height;
    $("height").value=h;
    $("depthHeights").value=Array(integer("depth",8)).fill(h).join(",");
@@ -821,7 +1463,9 @@ for(const [category,groups] of Object.entries(groupsByCategory)){
    b.dataset.id=p.id;list.append(b);buttonById.set(p.id,b);
    b.onclick=()=>{
     const key=visibleSize(group);
-    choose(p.id,key);updateSelected();
+    if(currentShip()){selectedIndex=-1;priorTarget=null;choose(p.id,key);render();return}
+    if(fixture&&selectedIndex>=0){priorTarget=stacks[selectedIndex];selectedIndex=-1;$("tray").checked=preferredTray(key)}
+    choose(p.id,key);if(fixture)render();else updateSelected();
    };
   }
  }
@@ -840,7 +1484,7 @@ function syncButtons(){
  $("orientationHint").hidden=sizeSelect.value!=="propel8";
  document.querySelector('[data-orientation="long"]').textContent=sizeSelect.value==="propel8"?"Front · 4 bottles":"Long side";
  document.querySelector('[data-orientation="short"]').textContent=sizeSelect.value==="propel8"?"Side · 6 bottles":"Short side";
- updateCatalog();
+ updateCatalog();if(fixture)formatPanel();
 }
 function updateCatalog(){
  const query=$("search").value.trim().toLowerCase(),words=query.split(/\s+/);
@@ -858,8 +1502,10 @@ function updateCatalog(){
    const key=visibleSize(group);let first;
    for(const p of group.members){
     const b=buttonById.get(p.id);
-    b.hidden=!allowed(p.id,key)||!words.every(t=>(p.name+" "+brand+" "+p.id+(p.id==="poppi-sherbet-swirl"?" Rainbow Sherbet":"")).toLowerCase().includes(t));
+    const label=productName(p,key);
+    b.hidden=!allowed(p.id,key)||!words.every(t=>(label+" "+p.name+" "+brand+" "+p.id+(p.id==="poppi-sherbet-swirl"?" Rainbow Sherbet":"")).toLowerCase().includes(t));
     if(b.hidden)continue;
+    if(b.lastChild.nodeValue!==label)b.lastChild.nodeValue=label;
     first??=p;thumbnail(b.firstChild,p.id,key,"long");
    }
    section.hidden=!first;
@@ -913,10 +1559,11 @@ const isCenter=row=>row?.section==="center";
 const hasCenter=()=>stacks.some(isCenter);
 function hasSection(s,side=editorSide){
  if(!s)return false;
+ if(isShip(s))return s.section===side;
  if(isCenter(s)||side==="center")return isCenter(s)&&side==="center";
  return side==="back"?!!s.backEnabled:s.frontEnabled!==false;
 }
-function sectionForEditor(s){return hasSection(s)?(editorSide==="back"?backAsStack(s):s):null;}
+function sectionForEditor(s){return !isShip(s)&&hasSection(s)?(editorSide==="back"?backAsStack(s):s):null;}
 function writeSection(row,section,side=editorSide){
  if(side==="center"){
   return Object.assign(row,section,{section:"center",frontEnabled:false,backEnabled:false,depthHeights:[...section.depthHeights]});
@@ -938,10 +1585,11 @@ function updateEditorLabels(){
  $("depthHeightsLabel").textContent=back?"Depth heights (back → front)":"Depth heights (front → back)";
  $("mixedProductLabel").textContent=(editorSide==="center"?"Front":face)+" product";
  $("mixedDepthLabel").textContent=(editorSide==="center"?"Front":face)+" product depth";
- $("addBtn").textContent=back?"+ Add back stack":"+ Add stack";
+ $("addBtn").textContent="+ Add Product";
 }
 function loadControls(row){
  priorTarget=null;
+ if(isShip(row))return;
  $("search").value="";
  const s=sectionForEditor(row);if(!s)return;
  choose(s.product,s.packageType||"12",true);
@@ -958,6 +1606,7 @@ function loadControls(row){
 function toggleMixedFields(){$("mixedFields").classList.toggle("disabled",!$("mixedEnabled").checked)}
 function readEditor(){return controlsToObject()}
 function addForCurrentView(){
+ if(fixture)return shipAdd();
  // The form remains sticky across adds and face switches. A backside stack is
  // a distinct logical section; it never silently modifies an existing front.
  priorTarget=null;
@@ -970,14 +1619,15 @@ function addForCurrentView(){
  render();
 }
 function updateSelected(){
+ if(fixture){if(stacks[selectedIndex])stacks[selectedIndex]=shipRow(stacks[selectedIndex]);render();return}
  const row=stacks[selectedIndex],s=sectionForEditor(row);if(!s)return;
  writeSection(row,readEditor());render();
 }
 function caseMetrics(s,viewOrientation){
  const key=s.packageType||"12",reference=s.caseHeight||38;
- const physical=PACKS[key]?.inches;
+ const physical=(PACKS[key]||singles[key])?.inches;
  if(physical){
-  const px=reference/5*(PACKS[key].displayScale||1);
+  const px=reference/5*((PACKS[key]||singles[key]).displayScale||1);
   return {displayH:physical[2]*px,caseW:physical[viewOrientation==="long"?0:1]*px};
  }
  if(key==="8"){  // Physical case: long face = 3 short-side 8-pack assets; short face = 1 long-side asset.
@@ -1145,11 +1795,10 @@ function palletLayout(width,view){
  const longOut=$("palletFace").value!=="short";
  const across=kind==="plastic"?7:(side?!longOut:longOut)?9:8;
  // Use the same rounded short-face width that actually renders in the builder.
- const first=stacks.find(s=>s.frontEnabled!==false);
- const reference=first?.caseHeight||stacks.find(s=>s.backEnabled)?.backCaseHeight||stacks[0]?.caseHeight||38;
+ const reference=sceneScale(stacks);
  const unit=caseMetrics({packageType:"12",caseHeight:reference},"short").caseW;
  let span=width;
- if(!side){
+ if(!side&&!fixture&&!stacks.some(isShip)){
   let front=0,back=0,center=0;
   for(const s of stacks){
    if(isCenter(s)){center+=caseMetrics(s,s.orientation||"long").caseW*(s.facings||1);continue}
@@ -1229,9 +1878,164 @@ window.addEventListener("resize",()=>{if($("build").children.length)fitBuild()})
 // One floor plan in the existing drawing units. X runs left to right as
 // seen from Front, Z runs from the front edge to the back edge.
 // A section with no lanes has zero width and depth.
+const isShip=s=>s?.kind==='shipper';
+const directions=['front','right','back','left'];
+const sectionsList=['front','center','back'];
+const shipView=(facing,view)=>directions[(directions.indexOf(view==='center'?'front':view)-directions.indexOf(facing)+4)%4];
+function sceneScale(rows){
+ const product=rows.find(r=>!isShip(r)&&r.frontEnabled!==false);
+ return product?.caseHeight||rows.find(r=>!isShip(r)&&r.backEnabled)?.backCaseHeight||rows[0]?.caseHeight||38
+}
+// Embedded fixtures live in the same physical sequence as product rows.
+// Edit a detached copy, leaving each standalone draft and the parent display intact.
+let editingShip=null;
+const copyData=x=>JSON.parse(JSON.stringify(x));
+const sideLabel={front:'Front',center:'Center',back:'Backside',left:'Left',right:'Right'};
+const sectionMenu=sectionsList.map(k=>[k,sideLabel[k]]);
+const facingMenu=directions.map(k=>[k,sideLabel[k]]);
+const currentShip=()=>!fixture&&isShip(stacks[selectedIndex])?stacks[selectedIndex]:null;
+function aisleRows(section,skip){
+ const rows=stacks.filter(s=>s!==skip&&hasSection(s,section));
+ return section==='back'?rows.reverse():rows
+}
+function slotMenu(el,section,row=null){
+ const list=aisleRows(section),n=list.length-(row?1:0);
+ const at=list.indexOf(row||stacks[selectedIndex]);
+ const slot=at<0?n:at+(row?0:1);
+ const labels=Array.from({length:n+1},(_,i)=>[i,!n?'Only position':i===0?'Left end':i===n?'Right end':'Between '+i+' and '+(i+1)]);
+ optList(el,labels,slot)
+}
+function selectShip(i,follow=true){
+ const s=stacks[i];if(!isShip(s))return;
+ const target=follow?s.section:currentView;
+ editorSide=s.section;selectedIndex=i;priorTarget=null;
+ setView(target,sideLabel[target],target+'Btn');
+ if(matchMedia('(max-width:900px)').matches&&follow)$('mobileSettingsBtn').click()
+}
+function positionShip(row,section,slot){
+ const old=stacks.indexOf(row);
+ if(old!==-1)stacks.splice(old,1);
+ const list=aisleRows(section),right=list[slot],left=list[slot-1];
+ const idx=right?stacks.indexOf(right)+(section==='back'?1:0):left?stacks.indexOf(left)+(section==='back'?0:1):stacks.length;
+ row.section=section;
+ stacks.splice(idx,0,row);selectShip(idx)
+}
+function syncEmbedded(plan){
+ const s=currentShip();
+ $('shipManager').hidden=!plan;
+ $('shipSelection').hidden=!s;$('sodaSettings').hidden=!!s;
+ if(fixture)return;
+ $('shipWarning').hidden=true;
+ if(!plan)return;
+ const ships=stacks.flatMap((r,i)=>isShip(r)?[[i,sideLabel[r.section]+' · '+marks[r.fixture.brand]+' · '+(aisleRows(r.section).indexOf(r)+1)]]:[]);
+ optList($('shipPick'),[[-1,'Select a shipper ('+ships.length+')'],...ships],s?selectedIndex:-1);
+ const alerts=[];
+ for(const b of plan.sections)for(const lane of b.lanes)if(lane.plan){
+  const r=lane.s;
+  if(lane.plan.warnings.length)alerts.push(sideLabel[b.name]+' · '+marks[r.fixture.brand]+' — '+lane.plan.warnings.join(' '));
+  if(s!==r)continue;
+  $('shipName').textContent=marks[r.fixture.brand]+' shipper';
+  optList($('shipSection'),sectionMenu,r.section);optList($('shipFacing'),facingMenu,r.facing);
+  slotMenu($('shipSlot'),r.section,r);
+  $('shipFoot').textContent='Width × depth × height • inches\n'+[lane.width,lane.depth,lane.height].map(n=>fmt(n/plan.px)).join(' × ');
+ }
+ if($('baseType').value!=='floor'){
+  const over=[];
+  for(const [dim,view] of [['width','front'],['depth','right']]){
+   const max=palletLayout(1,view).width;
+   if(plan[dim]>max+.001)over.push(dim+' by '+fmt((plan[dim]-max)/plan.px)+' in')
+  }
+  if(over.length)alerts.push('Exceeds one pallet in '+over.join(' and ')+'.')
+ }
+ $('shipWarning').textContent=alerts.join(' ');$('shipWarning').hidden=!alerts.length
+}
+function startEmbedded(row,slot=null){
+ editingShip={parent:displaySnapshot(),row,slot,zoom:displayZoom,query:$('search').value};
+ document.body.classList.add('in-ship');$('shipEditBar').hidden=false;
+ $('shipEditTitle').textContent=sideLabel[row.section]+' · '+(slot===null?'Edit shipper':'New shipper');
+ closeMobilePanels();$('search').value='';changeZoom(0);
+ fixture=copyData(row.fixture);stacks=copyData(row.stacks);editorSide='front';selectedIndex=-1;priorTarget=null;manualHeight=false;
+ setBase('floor','long');syncMode();choose('pepsi','12');resetItem();
+ const i=stacks.findIndex(r=>r.zone===fixture.zone);
+ if(i>=0){selectedIndex=i;loadControls(stacks[i]);formatPanel(true)}
+ setView('front','Front side','frontBtn')
+}
+function finishEmbedded(apply){
+ const {row,slot,parent,zoom,query}=editingShip;
+ if(apply){row.fixture=fixture;row.stacks=stacks}
+ editingShip=null;document.body.classList.remove('in-ship');$('shipEditBar').hidden=true;
+ closeMobilePanels();displayZoom=zoom;$('displayZoom').value=Math.round(zoom*100);$('displayZoomValue').textContent=$('displayZoom').value+'%';$('search').value=query;
+ restoreDisplay('standard',parent);
+ if(apply&&slot!==null)positionShip(row,row.section,slot);
+ else if(apply)selectShip(stacks.indexOf(row),false)
+}
+function addEmbedded(f,rows,section,facing,slot,configure){
+ if(stacks.length>=250){alert('This display has reached the library limit of 250 placements.');return}
+ const row={kind:'shipper',section,facing,fixture:copyData(f),stacks:copyData(rows),caseHeight:stacks.length?sceneScale(stacks):integer('caseHeight',100,15)};
+ if(configure)startEmbedded(row,slot);else positionShip(row,section,slot)
+}
+function sourceChanged(){
+ const saved=$('shipSource').value.startsWith('saved-');
+ $('newBrandField').hidden=saved;$('shipStart').textContent=saved?'Insert copy':'Configure shipper'
+}
+let sources=[];
+$('addShipBtn').onclick=()=>{
+ sources=allTemplates().filter(t=>t.fixture);
+ optList($('shipSource'),[['shelved','Shelved Shipper'],['stacker','Case Stacker'],...sources.map((t,i)=>['saved-'+i,'Library · '+t.name])],'shelved');
+ optList($('newBrand'),Object.entries(marks),currentShip()?.fixture.brand||'pepsi');
+ optList($('newSection'),sectionMenu,editorSide);optList($('newFacing'),facingMenu,editorSide==='back'?'back':'front');
+ slotMenu($('newSlot'),editorSide);sourceChanged();$('shipDialog').showModal()
+};
+$('shipSource').onchange=sourceChanged;
+$('newSection').onchange=e=>{slotMenu($('newSlot'),e.target.value);$('newFacing').value=e.target.value==='back'?'back':'front'};
+$('shipAbort').onclick=()=>$('shipDialog').close();
+$('shipStart').onclick=()=>{
+ const source=$('shipSource').value;
+ const saved=source.startsWith('saved-'),t=saved?sources[Number(source.slice(6))]:null;
+ const rows=saved?fixtureCopy(t):[];if(!rows)return;
+ $('shipDialog').close();
+ addEmbedded(saved?t.fixture:{...preset(source),brand:$('newBrand').value},rows,$('newSection').value,$('newFacing').value,+$('newSlot').value,!saved)
+};
+$('shipApply').onclick=()=>finishEmbedded(true);
+$('shipCancel').onclick=()=>finishEmbedded(false);
+$('shipPick').onchange=e=>+e.target.value>=0?selectShip(+e.target.value):$('shipDone').click();
+$('shipFacing').onchange=e=>{currentShip().facing=e.target.value;render()};
+$('shipSection').onchange=e=>positionShip(currentShip(),e.target.value,aisleRows(e.target.value).length);
+$('shipSlot').onchange=e=>positionShip(currentShip(),editorSide,+e.target.value);
+$('editShip').onclick=()=>startEmbedded(currentShip());
+$('copyShip').onclick=()=>{
+ const s=currentShip();addEmbedded(s.fixture,s.stacks,s.section,s.facing,aisleRows(s.section).indexOf(s)+1,false)
+};
+$('shipDone').onclick=()=>{selectedIndex=-1;priorTarget=null;syncButtons();render()};
+$('removeShip').onclick=deleteSelected;
+$('libraryInsert').onclick=()=>{
+ const t=allTemplates().find(t=>t.name.toLowerCase()===$('librarySelect').value);
+ if(fixture||!t?.fixture)return;
+ const rows=fixtureCopy(t);if(!rows)return;
+ $('libraryOverlay').hidden=true;
+ const list=aisleRows(editorSide),at=list.indexOf(stacks[selectedIndex]);
+ addEmbedded(t.fixture,rows,editorSide,editorSide==='back'?'back':'front',at<0?list.length:at+1,false)
+};
+function libraryAction(){
+ $('libraryInsert').hidden=!!fixture||!allTemplates().some(t=>t.fixture&&t.name.toLowerCase()===$('librarySelect').value)
+}
+$('librarySelect').onchange=libraryAction;
+
 function sectionPlan(rows=stacks){
+ const px=sceneScale(rows)/5;
  const sections=["front","center","back"].map(name=>({name,lanes:[],width:0,depth:0,height:0}));
  const add=(band,s,idx)=>{
+  if(isShip(s)){
+   const plan=fixturePlan(s.fixture,s.stacks);
+   plan.px=px;
+   const turned=s.facing==='left'||s.facing==='right';
+   const width=((turned?plan.maxD:plan.outer)+2*plan.wall)*px;
+   const depth=((turned?plan.outer:plan.maxD)+2*plan.wall)*px;
+   const height=(plan.base+plan.rise+plan.sign)*px;
+   band.lanes.push({idx,s,plan,width,depth,height,x:band.width});
+   band.width+=width;band.depth=Math.max(band.depth,depth);band.height=Math.max(band.height,height);
+   return
+  }
   const face=s.orientation||"long",side=face==="long"?"short":"long";
   const {caseW,displayH}=caseMetrics(s,face),step=caseMetrics(s,side).caseW;
   const hs=s.depthHeights?.length?s.depthHeights:Array(s.depth||1).fill(s.height||1);
@@ -1242,6 +2046,7 @@ function sectionPlan(rows=stacks){
   band.depth=Math.max(band.depth,depth);band.height=Math.max(band.height,height);
  };
  rows.forEach((s,i)=>{
+  if(isShip(s))return add(sections[sectionsList.indexOf(s.section)],s,i);
   if(isCenter(s))return add(sections[1],s,i);
   if(s.frontEnabled!==false)add(sections[0],s,i);
   if(s.backEnabled)add(sections[2],backAsStack(s),i);
@@ -1256,7 +2061,7 @@ function sectionPlan(rows=stacks){
   }
   depth+=band.depth;
  }
- return {sections,width,depth,height};
+ return {sections,width,depth,height,px,jobs:[]};
 }
 
 // Front/back use the same footprint from opposite directions. The Center
@@ -1273,7 +2078,7 @@ function projectFaces(build,plan,view){
   let edge=lane.x;
   for(const other of b.lanes){
    if(other.x>edge+1e-6)break;
-   if(other.height>=lane.height&&["12","24"].includes(other.s.packageType||"12"))
+   if(!other.plan&&other.height>=lane.height&&["12","24"].includes(other.s.packageType||"12"))
     edge=Math.max(edge,other.x+other.width);
    if(edge>=lane.x+lane.width-1e-6)return true;
   }
@@ -1294,6 +2099,11 @@ function projectFaces(build,plan,view){
     box.classList.toggle("selected",selectedIndex===idx);
     box.onclick=e=>{e.stopPropagation();selectedIndex=idx;loadControls(stacks[idx]);render()};
    }else box.style.pointerEvents="none";
+   if(lane.plan){
+    build.appendChild(box);
+    plan.jobs.push(drawFixtureCanvas(box,lane.plan,shipView(s.facing,view),s.fixture.brand));
+    continue
+   }
    // Draw only depth rows that can rise above the nearer ones. DOM and
    // export canvas consume the same far-to-near image sequence.
    const order=hs.map((_,d)=>d);
@@ -1321,11 +2131,17 @@ function projectEnds(build,plan,view){
    const {idx,s,side,z,depth}=lane;
    const reverse=(band.name==="back")!==mirror;
    const order=a=>reverse?a.slice().reverse():a;
-   const el=makeStackElement(s,idx,side,order(lane.hs),order(lane.products));
+   const el=lane.plan?document.createElement('div'):makeStackElement(s,idx,side,order(lane.hs),order(lane.products));
+   if(lane.plan){
+    el.style.width=depth+'px';el.style.height=lane.height+'px';
+    el.dataset.stackIndex=idx;
+    el.style.cursor='pointer';el.onclick=()=>selectShip(idx,false);
+    plan.jobs.push(drawFixtureCanvas(el,lane.plan,shipView(s.facing,view),s.fixture.brand))
+   }
    el.classList.remove("selected");el.style.outline="none";
    el.style.position="absolute";el.style.bottom="0";
    el.style.left=(mirror?plan.depth-z-depth:z)+"px";
-   el.dataset.section=band.name;el.onclick=null;
+   el.dataset.section=band.name;if(!lane.plan)el.onclick=null;
    build.appendChild(el);
   }
  }
@@ -1333,13 +2149,17 @@ function projectEnds(build,plan,view){
 
 function render(){
  showReplacement();
+ const mixed=!fixture&&stacks.some(isShip);
+ const scene=mixed?sectionPlan():null;
+ syncEmbedded(scene);
+ if(fixture)return renderShipper();
  const build=$("build"); build.innerHTML="";
  const isSide=currentView==="left"||currentView==="right";
  build.classList.toggle("side-mode",isSide);
 
  // Keep the established single-face rendering for displays without center rows.
- if(!isSide&&(currentView==="center"||hasCenter())){
-   projectFaces(build,sectionPlan(),currentView);
+ if(!isSide&&(scene||currentView==="center"||hasCenter())){
+   projectFaces(build,scene||sectionPlan(),currentView);
  }
  else if(currentView==="front"){
    stacks.forEach((s,idx)=>{
@@ -1397,7 +2217,7 @@ function render(){
    build.style.width=""; build.style.height="";
  }
  else {
-   const plan=sectionPlan(),totalSpan=Math.max(1,plan.depth),maxH=plan.height;
+   const plan=scene||sectionPlan(),totalSpan=Math.max(1,plan.depth),maxH=plan.height;
    projectEnds(build,plan,currentView);
    const frontMark=document.createElement("div"),backMark=document.createElement("div");
    [frontMark,backMark].forEach(x=>{
@@ -1414,6 +2234,7 @@ function render(){
    build.style.width=totalSpan+"px";
    build.style.height=Math.max(1,maxH)+"px";
  }
+ if(scene)shipReady=Promise.all(scene.jobs);
  fitBuild();
  renderCounts();
 }
@@ -1421,9 +2242,10 @@ function render(){
  // Four-view PNG export: render the existing geometry, not an AI approximation.
  const EXPORT_VIEWS=[{id:"overhead",title:"Overhead (24-packs)"},{id:"front",title:"Front side",btn:"frontBtn"},{id:"right",title:"Right side",btn:"rightBtn"},{id:"back",title:"Backside",btn:"backBtn"},{id:"left",title:"Left side",btn:"leftBtn"},{id:"center",title:"Center only",btn:"centerBtn"}];
  function hasViewContent(id){
+  if(fixture)return ["front","back","left","right"].includes(id);
   if(id==="overhead")return stacks.some(s=>((isCenter(s)||s.frontEnabled!==false)&&s.packageType==="24")||(s.backEnabled&&s.backPackageType==="24"));
   if(id==="center")return hasCenter();
-  if(hasCenter())return true;
+  if(hasCenter()||stacks.some(isShip))return true;
   if(id==="front"||id==="back")return stacks.some(s=>hasSection(s,id));
   return stacks.some(s=>s.frontEnabled!==false||s.backEnabled);
  }
@@ -1431,7 +2253,7 @@ function render(){
   function clearPreviewUrl(){if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}}
   function closePreview(){previewSequence++;$("exportOverlay").hidden=true;$("exportOverlay").style.display="none";clearPreviewUrl();previewBlob=null;$("exportPreviewImage").hidden=true;$("exportPreviewImage").removeAttribute("src");$("exportDownload").disabled=true;$("exportCopy").disabled=true;$("exportShare").disabled=true;}
   $("exportBtn").onclick=()=>{
-    if(!stacks.length){alert("Add a display stack before previewing.");return;}
+    if(!fixture&&!stacks.length){alert("Add a display stack before previewing.");return;}
     const choices=$("exportChoices");choices.replaceChildren();
     EXPORT_VIEWS.filter(v=>hasViewContent(v.id)).forEach(v=>{
       const row=document.createElement("label");row.className="export-choice";
@@ -1505,7 +2327,7 @@ function loadTop24(id){
 }
 async function exportCaptureOverhead(){
   const units=[];
-  const plan=hasCenter()?sectionPlan():null;
+  const plan=hasCenter()||stacks.some(isShip)?sectionPlan():null;
   if(plan){
    for(const band of plan.sections)for(const lane of band.lanes){
     if(lane.s.packageType!=="24")continue;
@@ -1567,6 +2389,25 @@ async function exportCaptureOverhead(){
   canvas.height=Math.max(1,Math.ceil(maxY*scale));
   const ctx=canvas.getContext("2d");
   ctx.scale(scale,scale);ctx.imageSmoothingQuality="high";
+  // The existing 24-pack plan shows shipper footprints with their open edge marked.
+  if(plan)for(const band of plan.sections)for(const lane of band.lanes)if(lane.plan){
+   const {x,z,width:w,depth:d,s}=lane;
+   const [main,deep,accent,light]=inks[s.fixture.brand];
+   const logo=await shipImage(artPath('mark-'+s.fixture.brand)).ready;
+   const turn=directions.indexOf(s.facing),W=turn%2?d:w,D=turn%2?w:d;
+   ctx.save();ctx.translate(x+w/2,z+d/2);ctx.rotate(turn*Math.PI/2);
+   ctx.fillStyle=deep;ctx.fillRect(-W/2,-D/2,W,D);
+   const wall=Math.min(W,D)*.055;
+   ctx.fillStyle=["pepper","poppi"].includes(s.fixture.brand)?"#fff8ee":main;ctx.fillRect(-W/2+wall,-D/2+wall,W-2*wall,D-2*wall);
+   if(logo.naturalWidth){
+    const k=Math.min(.78*W/logo.naturalWidth,.59*D/logo.naturalHeight);
+    const lw=logo.naturalWidth*k,lh=logo.naturalHeight*k;
+    ctx.drawImage(logo,-lw/2,-lh/2-.05*D,lw,lh)
+   }
+   ctx.fillStyle=accent;ctx.fillRect(-W/2,D/2-wall,W,wall);
+   ctx.fillStyle=["pepper","poppi"].includes(s.fixture.brand)?deep:light;ctx.beginPath();ctx.moveTo(-W*.11,D*.3);ctx.lineTo(W*.11,D*.3);
+   ctx.lineTo(0,D*.46);ctx.fill();ctx.restore()
+  }
   const imgs=new Map(await Promise.all([...new Set(units.map(u=>u.id))].map(async id=>[id,await loadTop24(id)])));
   for(const u of units){
     const art=imgs.get(u.id);
@@ -1595,6 +2436,7 @@ async function exportCaptureView(view){
   if(view==="overhead")return exportCaptureOverhead();
   currentView=view;render();
   const build=$("build");
+  if(fixture||stacks.some(isShip))await shipReady;
   await exportWaitForImages([...build.querySelectorAll("img")]);
   const base=build.getBoundingClientRect();
   const w=parseFloat(getComputedStyle(build).width),h=parseFloat(getComputedStyle(build).height);
@@ -1607,7 +2449,8 @@ async function exportCaptureView(view){
   ctx.scale(EXPORT_DETAIL,EXPORT_DETAIL);
   ctx.imageSmoothingEnabled=true;
   ctx.imageSmoothingQuality="high";
-  [...build.querySelectorAll("img")].filter(im=>im.complete&&im.naturalWidth>0).forEach(im=>{
+  if(fixture)ctx.drawImage(build.querySelector("canvas.fixture"),(pw-w)/2,0,w,h);
+  [...build.querySelectorAll("img,canvas[data-surface]")].filter(im=>im.dataset.surface||im.complete&&im.naturalWidth>0).forEach(im=>{
     const r=im.getBoundingClientRect();
     const x=(pw-w)/2+(r.left-base.left)/factor,y=(r.top-base.top)/factor,iw=r.width/factor,ih=r.height/factor;
     if(im.dataset.poppi){
@@ -1789,7 +2632,7 @@ async function captureStoreFace(){
  }
 }
 $("storePreviewBtn").onclick=()=>{
- if(!stacks.length){alert("Add a display stack before opening Store Preview.");return;}
+ if(!fixture&&!stacks.length){alert("Add a display stack before opening Store Preview.");return;}
  if(previewBusy||storeBusy){alert("Please wait for the current preview to finish.");return;}
  const faces=EXPORT_VIEWS.filter(v=>v.id!=="overhead"&&hasViewContent(v.id));
  if(!faces.length){alert("Add a visible display stack before previewing.");return;}
@@ -1822,6 +2665,7 @@ $("storeSave").onclick=()=>{
 new ResizeObserver(fitBuild).observe($("build").parentElement);
 // Round once for a SKU across all front, back and mixed-depth placements.
 function caseTotals(rows){
+ if(fixture)return shipTotals(rows);
  const totals=new Map();
  function count(s){
    const key=s.packageType||"12",pack=PACKS[key];
@@ -1832,18 +2676,30 @@ function caseTotals(rows){
     totals.set(sku,entry);
    });
  }
- for(const row of rows){if(isCenter(row)||row.frontEnabled!==false)count(row);if(row.backEnabled)count(backAsStack(row))}
+ const embedded=[];
+ for(const row of rows){
+  if(isShip(row)){embedded.push(...row.stacks);continue}
+  if(isCenter(row)||row.frontEnabled!==false)count(row);
+  if(row.backEnabled)count(backAsStack(row))
+ }
+ // Standard Gatorade 8pk rows count packs. Fixture placements count bottles.
+ // Combine in a single unit before rounding the combined quantity per SKU.
+ if(embedded.length)for(const [sku,entry] of shipTotals(embedded).totals){
+  const prior=totals.get(sku);
+  if(prior)entry.units+=prior.units*(entry.key==='8'?8:1);
+  totals.set(sku,entry)
+ }
  let total=0;
- for(const item of totals.values()){item.cases=Math.ceil(item.units/PACKS[item.key].unitsPerCase);total+=item.cases}
+ for(const item of totals.values()){item.cases=Math.ceil(item.units/(item.per||PACKS[item.key].unitsPerCase));total+=item.cases}
  return {totals,total};
 }
 function renderCounts(){
  const {totals,total}=caseTotals(stacks);
  let html="<b>Case count</b>";
- for(const p of items.values())for(const key of brandOf.get(p.id).keys){
+ for(const p of items.values())for(const key of new Set([...brandOf.get(p.id).keys,'s20','g20'])){
    const row=totals.get(key+"|"+p.id);if(!row)continue;
-   const pkg=PACKS[key];
-   html+='<div class="countrow" data-sku="'+key+'|'+p.id+'"><span><i style="background:'+p.color+'"></i><span class="itemText">'+fullName(p.id)+'<small>'+pkg.label+' · '+row.units+(key==='2l'||key==='g28'?' bottles':key==='alani12'||key==='poppi12'?' cans':key==='poppi4'?' four-pack boxes':' retail unit'+(row.units===1?'':'s'))+'</small></span></span><b>'+row.cases+'</b></div>';
+   const pkg=PACKS[key]||singles[key];
+   html+='<div class="countrow" data-sku="'+key+'|'+p.id+'"><span><i style="background:'+p.color+'"></i><span class="itemText">'+fullName(p.id,key)+'<small>'+pkg.label+' · '+row.units+(key==='2l'||key==='g28'||is20(key)||(row.per&&key==='8')?' bottles':key==='alani12'||key==='poppi12'?' cans':key==='poppi4'?' four-pack boxes':' retail unit'+(row.units===1?'':'s'))+'</small></span></span><b>'+row.cases+'</b></div>';
  }
  $("counts").innerHTML=html+'<div class="countrow"><b>Total cases</b><b id="grandCases">'+total+'</b></div>';
 }
@@ -1880,7 +2736,9 @@ for(const [id,max,min] of [["depth",8,1],["facings",null,1],["height",15,1],["ca
 }
 function resetTray(){priorTarget=null;$("tray").checked=preferredTray(sizeSelect.value);showReplacement()}
 function deleteSelected(){
+ if(fixture){if(selectedIndex>=0)stacks.splice(selectedIndex,1);resetItem();render();return}
  const row=stacks[selectedIndex];if(!hasSection(row))return;
+ if(isShip(row)){stacks.splice(selectedIndex,1);selectedIndex=-1;resetTray();render();return}
  // Templates may contain both faces of one row. Delete the selected face only.
  if(editorSide==="back"&&row.frontEnabled!==false){row.backEnabled=false;selectedIndex=-1;}
  else if(editorSide==="front"&&row.backEnabled){row.frontEnabled=false;selectedIndex=-1;}
@@ -1894,6 +2752,7 @@ $("swapFacesBtn").onclick=()=>{
  const outside=stacks.filter(s=>!isCenter(s));
  if(!outside.length)return;
  const swap=s=>{
+  if(isShip(s))return {...s,section:s.section==='front'?'back':'front',facing:shipView('back',s.facing)};
   const front=hasSection(s,"front"),back=hasSection(s,"back");
   const next={frontEnabled:false,backEnabled:false,caseHeight:s.caseHeight||s.backCaseHeight||38};
   if(back)writeSection(next,backAsStack(s),"front");
@@ -1914,6 +2773,7 @@ $("swapFacesBtn").onclick=()=>{
 // Reverse the physical left-to-right order of entire rows. Attached backside
 // configurations travel with their front row, preserving all stack settings.
 $("reverseFlowBtn").onclick=()=>{
+ if(fixture){const r=activeZone(),s=stacks[selectedIndex];r.map(([,v])=>v).reverse().forEach((a,i)=>stacks[r[i][0]]=a);selectedIndex=stacks.indexOf(s);render();return}
  if(stacks.length<2)return;
  const oldIndex=selectedIndex;
  stacks.reverse();
@@ -1921,12 +2781,12 @@ $("reverseFlowBtn").onclick=()=>{
  if(selectedIndex>=0)loadControls(stacks[selectedIndex]);
  render();
 };
-$("addBtn").onclick=addForCurrentView;$("clearBtn").onclick=()=>{stacks=[];selectedIndex=-1;resetTray();render()};
+$("addBtn").onclick=addForCurrentView;$("clearBtn").onclick=()=>{stacks=[];selectedIndex=-1;resetTray();if(fixture)resetItem();render()};
 $("deleteTopBtn").onclick=deleteSelected;
 function setView(view,title,btnId){
  // Only section tabs change the editor target. Side cameras are inspections
  // of the same display. A new target does not inherit selection from the other face.
- if((view==="front"||view==="back"||view==="center")&&view!==editorSide){editorSide=view;selectedIndex=-1;resetTray();}
+ if(!fixture&&(view==="front"||view==="back"||view==="center")&&view!==editorSide){editorSide=view;selectedIndex=-1;resetTray();}
  currentView=view;$("viewTitle").textContent=title;
  ["frontBtn","centerBtn","leftBtn","rightBtn","backBtn"].forEach(id=>$(id).classList.toggle("active",id===btnId));
  updateEditorLabels();selectedProduct=ps.value;syncButtons();render();
@@ -2043,21 +2903,29 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")){
 // authoring copies stay in browser storage until explicitly published to GitHub.
 const LIBRARY_KEY="display-builder-template-library-v1";
 let publishedTemplates=[],localTemplates=[];
-function validTemplate(t){return t&&typeof t.name==="string"&&t.name.trim()&&Array.isArray(t.stacks)&&t.stacks.length<=250&&t.stacks.every(s=>s&&typeof s==="object"&&!Array.isArray(s));}
-function normalizeTemplates(data){const a=Array.isArray(data)?data:data?.templates;if(!Array.isArray(a))throw Error("Expected a templates array.");if(a.length>250||!a.every(validTemplate))throw Error("Invalid display library format.");return a.map(t=>({name:t.name.trim().slice(0,100),store:t.store,base:t.base,palletFace:t.palletFace,stacks:JSON.parse(JSON.stringify(t.stacks))}));}
+function validEmbedded(s){
+ return sectionsList.includes(s.section)&&directions.includes(s.facing)&&s.fixture&&
+  Array.isArray(s.stacks)&&s.stacks.length<=250&&s.stacks.every(r=>r&&typeof r==='object'&&!isShip(r))&&
+  Number.isFinite(s.caseHeight)&&s.caseHeight>=15&&s.caseHeight<=100&&validFixture(s.fixture,s.stacks,true)
+}
+function validTemplate(t){return t&&typeof t.name==="string"&&t.name.trim()&&Array.isArray(t.stacks)&&t.stacks.length<=250&&t.stacks.every(s=>s&&typeof s==="object"&&!Array.isArray(s)&&(!isShip(s)||(!t.fixture&&validEmbedded(s))))&&validFixture(t.fixture,t.stacks,true);}
+function normalizeTemplates(data){const a=Array.isArray(data)?data:data?.templates;if(!Array.isArray(a))throw Error("Expected a templates array.");if(a.length>250||!a.every(validTemplate))throw Error("Invalid display library format.");return a.map(t=>({name:t.name.trim().slice(0,100),store:t.store,base:t.base,fixture:t.fixture,palletFace:t.palletFace,stacks:JSON.parse(JSON.stringify(t.stacks))}));}
 try{localTemplates=normalizeTemplates(JSON.parse(localStorage.getItem(LIBRARY_KEY)||"[]"));}catch(e){console.warn("Local library unavailable",e);}
 function allTemplates(){const m=new Map();publishedTemplates.forEach(t=>m.set(t.name.toLowerCase(),t));localTemplates.forEach(t=>m.set(t.name.toLowerCase(),t));return [...m.values()].sort((a,b)=>a.name.localeCompare(b.name));}
-function refreshLibrary(){const sel=$("librarySelect"),old=sel.value;sel.replaceChildren();const ts=allTemplates();if(!ts.length){const o=new Option("No templates yet — save a display below","");sel.add(o);}else ts.forEach(t=>sel.add(new Option(t.name,t.name.toLowerCase())));if(ts.some(t=>t.name.toLowerCase()===old))sel.value=old;$("libraryLoad").disabled=!ts.length;}
+function refreshLibrary(){const sel=$("librarySelect"),old=sel.value;sel.replaceChildren();const ts=allTemplates();if(!ts.length){const o=new Option("No templates yet — save a display below","");sel.add(o);}else ts.forEach(t=>sel.add(new Option(t.name,t.name.toLowerCase())));if(ts.some(t=>t.name.toLowerCase()===old))sel.value=old;$("libraryLoad").disabled=!ts.length;libraryAction();}
 function libraryStatus(msg){$("libraryStatus").textContent=msg;}
 $("libraryBtn").onclick=()=>{$("libraryOverlay").hidden=false;refreshLibrary();};
 $("libraryClose").onclick=()=>{$("libraryOverlay").hidden=true;};
 $("libraryOverlay").addEventListener("click",e=>{if(e.target===$("libraryOverlay"))$("libraryOverlay").hidden=true;});
-$("libraryLoad").onclick=()=>{const t=allTemplates().find(x=>x.name.toLowerCase()===$("librarySelect").value);if(!t)return;if(stacks.length&&!confirm("Replace the current display with '"+t.name+"'? Unsaved edits will be lost."))return;setBase(t.base,t.palletFace,t.store);stacks=JSON.parse(JSON.stringify(t.stacks));editorSide=stacks.some(s=>s.frontEnabled!==false)?"front":hasCenter()?"center":stacks.some(s=>s.backEnabled)?"back":"front";priorTarget=null;selectedIndex=stacks.findIndex(s=>hasSection(s));setView(editorSide,editorSide==="back"?"Backside":editorSide==="center"?"Center only":"Front side",editorSide+"Btn");if(selectedIndex>=0)loadControls(stacks[selectedIndex]);render();$("libraryOverlay").hidden=true;};
-$("librarySave").onclick=()=>{const name=$("libraryName").value.trim();if(!name){libraryStatus("Enter a template name first.");return;}if(!stacks.length){libraryStatus("Build a display before saving.");return;}const existing=allTemplates().find(t=>t.name.toLowerCase()===name.toLowerCase());if(existing&&!confirm("Replace your local copy of '"+existing.name+"'? Published templates on GitHub will not change."))return;const t={name,base:$("baseType").value,palletFace:$("palletFace").value,stacks:JSON.parse(JSON.stringify(stacks))};localTemplates=localTemplates.filter(x=>x.name.toLowerCase()!==name.toLowerCase());localTemplates.push(t);try{localStorage.setItem(LIBRARY_KEY,JSON.stringify(localTemplates));}catch(e){libraryStatus("Browser storage failed: "+e.message);return;}refreshLibrary();$("librarySelect").value=name.toLowerCase();libraryStatus("Saved locally. Download the library and publish display-library.json to share with everyone.");};
+$("libraryLoad").onclick=()=>{const t=allTemplates().find(x=>x.name.toLowerCase()===$("librarySelect").value);if(!t)return;if((stacks.length||fixture)&&!confirm("Replace the current display with '"+t.name+"'? Unsaved edits will be lost."))return;const rows=fixtureCopy(t);if(!rows)return;setBase(t.base,t.palletFace,t.store);stacks=rows;fixture=t.fixture?JSON.parse(JSON.stringify(t.fixture)):null;selectedIndex=-1;priorTarget=null;syncMode();
+if(fixture){editorSide="front";manualHeight=false;choose("pepsi","12");resetItem();const i=stacks.findIndex(s=>s.zone===fixture.zone);if(i>=0)pickRow(i);$("frontBtn").click();$("libraryOverlay").hidden=true;return}
+if(is20(sizeSelect.value))choose("pepsi","12");editorSide=stacks.some(s=>hasSection(s,"front"))?"front":hasCenter()?"center":stacks.some(s=>hasSection(s,"back"))?"back":"front";priorTarget=null;selectedIndex=stacks.findIndex(s=>hasSection(s));setView(editorSide,editorSide==="back"?"Backside":editorSide==="center"?"Center only":"Front side",editorSide+"Btn");if(selectedIndex>=0)loadControls(stacks[selectedIndex]);render();$("libraryOverlay").hidden=true;};
+$("librarySave").onclick=()=>{const name=$("libraryName").value.trim();if(!name){libraryStatus("Enter a template name first.");return;}if(!fixture&&!stacks.length){libraryStatus("Build a display before saving.");return;}const existing=allTemplates().find(t=>t.name.toLowerCase()===name.toLowerCase());if(existing&&!confirm("Replace your local copy of '"+existing.name+"'? Published templates on GitHub will not change."))return;const t={name,fixture:fixture?JSON.parse(JSON.stringify(fixture)):undefined,base:$("baseType").value,palletFace:$("palletFace").value,stacks:JSON.parse(JSON.stringify(stacks))};localTemplates=localTemplates.filter(x=>x.name.toLowerCase()!==name.toLowerCase());localTemplates.push(t);try{localStorage.setItem(LIBRARY_KEY,JSON.stringify(localTemplates));}catch(e){libraryStatus("Browser storage failed: "+e.message);return;}refreshLibrary();$("librarySelect").value=name.toLowerCase();libraryStatus("Saved locally. Download the library and publish display-library.json to share with everyone.");};
 $("libraryExport").onclick=()=>{const data=JSON.stringify({version:1,templates:allTemplates()},null,2);const url=URL.createObjectURL(new Blob([data],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="display-library.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);libraryStatus("Downloaded display-library.json. Upload it alongside index.html on GitHub to publish templates.");};
 $("libraryImport").onclick=()=>$("libraryFile").click();
 $("libraryFile").onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{const incoming=normalizeTemplates(JSON.parse(await file.text()));const map=new Map(localTemplates.map(t=>[t.name.toLowerCase(),t]));incoming.forEach(t=>map.set(t.name.toLowerCase(),t));localTemplates=[...map.values()];localStorage.setItem(LIBRARY_KEY,JSON.stringify(localTemplates));refreshLibrary();libraryStatus("Imported "+incoming.length+" template(s) into this browser. Download and publish to share.");}catch(err){libraryStatus("Import failed: "+err.message);}e.target.value="";};
 if(location.protocol.startsWith("http")){fetch("./display-library.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("No published library yet");return r.json();}).then(data=>{publishedTemplates=normalizeTemplates(data);refreshLibrary();}).catch(()=>{});}
+installShippers();
 refreshLibrary();
 choose("pepsi","12");updateEditorLabels();render();
 </script></body></html>
