@@ -315,12 +315,26 @@ body.shipping #centerBtn,body.shipping #swapFacesBtn,body.shipping .depthOpts,bo
  .nameTools button,#discardPhoto{min-height:36px}
 }
 
-</style></head>
+.customMode #gestureNote,#dimField[hidden]{display:none!important}
+#storeCanvas{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.workbar .views{display:grid;grid-template-columns:repeat(60,minmax(0,1fr));width:min(100%,420px);gap:1px 0}
+.workbar .views button{grid-column:span 12;padding-inline:2px;min-width:0}
+body.shipping .workbar .views button{grid-column:span 15}
+.workbar .views button.angle,body.shipping .workbar .views button.angle{grid-column:span 20}
+@media(max-width:1200px){.workbar>div:first-child{flex-wrap:wrap}.workbar>div:first-child .views{flex:1 0 100%;width:100%}}
+@media(max-width:375px){.workbar .views button{font-size:11px}}
+#surfaceError{color:#bc3131}
+#angleField[hidden]{display:none!important}
+.workbar .shop #angleField{flex:0 1 232px;flex-direction:row;align-items:center;gap:7px;flex-wrap:nowrap}
+#elevation{width:105px;min-width:60px;accent-color:var(--blue);margin:0;flex:1}
+#degrees{font-variant-numeric:tabular-nums;color:var(--blue);width:29px}
+</style>
+</head>
 <body><header class="top"><div class="brand"><span class="globe"></span><b>Display Builder</b></div><div class="tools"><button id="libraryBtn" title="Display Library" aria-label="Display Library"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6V4h7l2 3h9v13H3Z"/></svg>Display Library</button><button id="storePreviewBtn" title="Store Preview" aria-label="Store Preview"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 17l6-6 5 5 3-3 4 4 M15 8h1"/></svg>Store Preview</button><button id="exportBtn" title="Preview Display" aria-label="Preview Display"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 14v7h16v-7"/></svg>Preview Display</button></div></header><div class="app">
 <aside class="left"><h2>Products</h2><div class="catalog-tabs"><button type="button" id="sodaTab" class="catalog-tab active" aria-pressed="true">CSD</button><button type="button" id="gatoradeTab" class="catalog-tab" aria-pressed="false">Isotonic</button><button type="button" class="catalog-tab" id="teaTab" aria-pressed="false">Tea</button><button class="catalog-tab" id="energyTab" type="button" aria-pressed="false">Energy</button><button class="catalog-tab" id="modernTab" type="button" aria-pressed="false">Modern Soda</button></div><div class="segments" id="isotonicBrands" role="group" aria-label="Isotonic brand" hidden></div><div class="segments" id="sizes" role="group" aria-label="Package size"></div><input type="hidden" id="packageType" value="12"><label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6"/></svg><input type="search" id="search" placeholder="Search products" aria-label="Search products"></label><div id="noResults" hidden>No matching products</div><div id="products" class="soda-list"></div></aside>
-<main class="main"><div class="workbar"><div><nav class="views" aria-label="Display angle"><button id="frontBtn" class="active">Front</button><button id="centerBtn" title="Edit only the products between Front and Backside">Center</button><button id="backBtn">Backside</button><button id="leftBtn">Left</button><button id="rightBtn">Right</button></nav><div class="shipActions"><button class="action" id="addBtn">+ Add Product</button><button class="action" id="addShipBtn">+ Add Shipper</button></div></div>
+<main class="main"><div class="workbar"><div><nav class="views" aria-label="Display angle"><button id="frontBtn" class="active">Front</button><button id="centerBtn" title="Edit only the products between Front and Backside">Center</button><button id="backBtn">Backside</button><button id="leftBtn">Left</button><button id="rightBtn">Right</button><button class="angle" id="overheadBtn">Overhead</button><button class="angle" id="elevatedBtn">Elevated Front</button><button class="angle" id="isoBtn">Isometric</button></nav><div class="shipActions"><button class="action" id="addBtn">+ Add Product</button><button class="action" id="addShipBtn">+ Add Shipper</button></div></div>
 <div id="shipEditBar" hidden><span id="shipEditTitle"></span><button class="action" id="shipCancel">Cancel</button><button class="action primary" id="shipApply">Apply to display</button></div>
-<div class="shop"><label>Display type<select id="displayType"><option value="standard">Standard Display</option><option value="shelved">Shelved Shipper</option><option value="stacker">Case Stacker</option></select></label>
+<div class="shop"><label id="angleField" hidden>Elevation <input type="range" min="10" max="65" step="1" value="30" id="elevation"><output id="degrees" for="elevation">30°</output></label><label id="dimField" hidden><input id="dimensions" type="checkbox"> Width &amp; depth</label><span id="surfaceError" hidden></span><label>Display type<select id="displayType"><option value="standard">Standard Display</option><option value="shelved">Shelved Shipper</option><option value="stacker">Case Stacker</option></select></label>
 <label id="brandField" hidden>Shipper brand<select id="fixBrand"></select></label>
 <label id="zoneField" hidden>Section<select id="fixZone"></select></label><label>Display base<select id="baseType"><option value="floor">None</option><option value="riser">Grocery Pallet/Plastic</option><option value="wood">Grocery Pallet</option><option value="plastic">Pepsi Pallet</option></select></label>
 <label id="palletOptions" hidden>Pallet orientation<select id="palletFace"><option value="long">Long side out</option><option value="short">Short side out</option></select></label></div>
@@ -380,7 +394,7 @@ body.shipping #centerBtn,body.shipping #swapFacesBtn,body.shipping .depthOpts,bo
 <label class="checkrow" id="trayRow" hidden><input type="checkbox" id="tray"> Include cardboard tray</label><p id="orientationHint" hidden>The case is deeper than it is wide.</p><div class="field pair"><label for="caseHeight">Scale (px / 5 in)</label><input id="caseHeight" type="number" min="15" max="100" value="38"></div>
 </div><div id="counts" class="counts"></div>
 </aside><div id="mobileScrim" class="mobile-scrim"></div></div>
-<div id="exportOverlay" class="export-overlay" hidden style="display:none" role="dialog" aria-modal="true" aria-label="Preview display image"><div class="export-dialog"><h3>Preview display</h3><p style="font-size:13px;color:#555">Select the views to include. The preview updates automatically. Overhead shows 24-packs and branded shipper footprints. Arrows point toward the open fronts.</p><div id="exportChoices"></div><div id="exportStatus" class="export-status" aria-live="polite"></div><div id="exportPreviewWrap" class="export-preview-wrap"><img id="exportPreviewImage" alt="Preview of the combined display views" hidden></div><div class="export-actions"><button id="exportZoom" type="button">Zoom in</button><button id="exportCopy" type="button" disabled>Copy image</button><button id="exportShare" type="button" hidden disabled>Share / Save</button><button id="exportCancel" type="button">Close Preview</button><button id="exportDownload" class="primary" type="button" disabled>Save PNG</button></div></div></div>
+<div id="exportOverlay" class="export-overlay" hidden style="display:none" role="dialog" aria-modal="true" aria-label="Preview display image"><div class="export-dialog"><h3>Preview display</h3><p style="font-size:13px;color:#555">Select the views to include. The preview updates automatically. Overhead includes the full footprint. Gray tops indicate packages without CSD artwork.</p><div id="exportChoices"></div><div id="exportStatus" class="export-status" aria-live="polite"></div><div id="exportPreviewWrap" class="export-preview-wrap"><img id="exportPreviewImage" alt="Preview of the combined display views" hidden></div><div class="export-actions"><button id="exportZoom" type="button">Zoom in</button><button id="exportCopy" type="button" disabled>Copy image</button><button id="exportShare" type="button" hidden disabled>Share / Save</button><button id="exportCancel" type="button">Close Preview</button><button id="exportDownload" class="primary" type="button" disabled>Save PNG</button></div></div></div>
 <div id="storeOverlay" class="export-overlay store-overlay" hidden role="dialog" aria-modal="true" aria-label="Store preview"><div class="export-dialog">
 <div class="photoTop">
  <h3>Store Preview</h3>
@@ -399,7 +413,7 @@ body.shipping #centerBtn,body.shipping #swapFacesBtn,body.shipping .depthOpts,bo
 </div>
 <div id="photoNote" hidden><span id="photoLabel"></span><button id="discardPhoto">Remove from preview</button></div>
 <div id="photoMessage" role="status" hidden></div>
-<div id="sceneGrid">
+<p class="store-caption" id="gestureNote">Drag the display to position it or pinch to resize.</p><div id="sceneGrid">
 
 <div class="store-controls">
 <label>Display view<select id="storeFace"></select></label>
@@ -1055,7 +1069,7 @@ function restoreDisplay(type,d){
   $('stairStep').checked=d.stair;$('mixedEnabled').checked=d.mix;$('tray').checked=d.tray;toggleMixedFields();
  }else if(fixture)resetItem();
  else{$('height').value=11;$('depthHeights').value='11';$('depth').value=$('facings').value=1;$('orientation').value='long';$('caseHeight').value=38}
- const v=d?.currentView||'front';setView(v,v,v+'Btn')
+ const v=d?.currentView||'front';setView(v,spatial(v)?sideLabel[v]:v,v+'Btn')
 }
 function pickZone(n){
  fixture.zone=n;zoneControls();resetItem();if(currentView!=='front')$('frontBtn').click();else render()
@@ -1973,7 +1987,7 @@ function drawSupport(ctx,w,h,kind,n){
 function fitBuild(){
  const build=$("build"),stage=$("displayStage"),content=$("stageContent"),base=$("support");
  const w=parseFloat(getComputedStyle(build).width),h=parseFloat(getComputedStyle(build).height),visible=hasViewContent(currentView)&&w>0&&h>0;
- const layout=palletLayout(visible?w:0,currentView),bh=layout.height,pw=layout.width;
+ const layout=spatial(currentView)?{height:0,width:w}:palletLayout(visible?w:0,currentView),bh=layout.height,pw=layout.width;
  $("empty").hidden=visible;
  $("emptyTitle").textContent=currentView==="center"?"Add a center stack":stacks.length?"Add a stack on this side":"Build your display";
  const sw=stage.clientWidth,sh=stage.clientHeight;
@@ -2021,7 +2035,7 @@ function sceneScale(rows){
 // Edit a detached copy, leaving each standalone draft and the parent display intact.
 let editingShip=null;
 const copyData=x=>JSON.parse(JSON.stringify(x));
-const sideLabel={front:'Front',center:'Center',back:'Backside',left:'Left',right:'Right'};
+const sideLabel={overhead:'Overhead',elevated:'Elevated Front',iso:'Isometric',front:'Front',center:'Center',back:'Backside',left:'Left',right:'Right'};
 const sectionMenu=sectionsList.map(k=>[k,sideLabel[k]]);
 const facingMenu=directions.map(k=>[k,sideLabel[k]]);
 const currentShip=()=>!fixture&&isShip(stacks[selectedIndex])?stacks[selectedIndex]:null;
@@ -2278,11 +2292,664 @@ function projectEnds(build,plan,view){
  }
 }
 
+// One orthographic scene, in the same layout units used by sectionPlan.
+// x runs right, z runs toward the backside and y is height above the floor.
+function spatial(v){return ['overhead','elevated','iso'].includes(v)}
+const surfaceProfiles={
+ '12':{}, '24':{legacy:true}, '6pk':{shell:[2,2]}, '2l':{shell:[4,2]}, s20:{}
+};
+// Physical counts for a single retail unit and a complete shipping layer.
+// Radius samples follow the silhouette at 4% height intervals.
+const sportProfile={r:.638,shoulder:.318,rad:[.64,.65,.65,.54,.74,.87,.94,.99,1],cols:4,cap:'#fa6916'};
+const waterProfile={r:.58,shoulder:.236,rad:[.56,.59,.59,.49,.74,.93,.99,1,1],cols:4,wrap:true};
+const hydration={
+ '8':{...sportProfile,pack:[4,2],layer:[6,4],groups:[2,4],band:true},
+ g12:{...sportProfile,cols:6,pack:[6,2],band:true},
+ g20:{...sportProfile,cols:1,pack:[1,1]},
+ g28:{r:.45,shoulder:.31,rad:[.44,.46,.40,.39,.61,.78,.90,.953,.974],cols:5,waist:true,pack:[1,1],cap:'#fa762a'},
+ propel8:{...waterProfile,pack:[4,2]},
+ propel12:{...waterProfile,pack:[4,3]}
+};
+// Shoulder colors sampled offline from the original SKU prints.
+const drinkColors={
+ "8": {
+  "cool-blue": "#0194e9",
+  "fruit-punch": "#c0060f",
+  "glacier-cherry": "#d5d8de",
+  "glacier-freeze": "#76cfe6",
+  "lemon-lime": "#cfd902",
+  "orange": "#f98801",
+  "riptide-rush": "#7110ab",
+  "zero-cool-blue": "#0194e9",
+  "zero-fruit-punch": "#c0060f",
+  "zero-glacier-cherry": "#d5d8de",
+  "zero-glacier-freeze": "#76cfe6",
+  "zero-grape": "#571b83",
+  "zero-lemon-lime": "#cfd902",
+  "zero-orange": "#f98801"
+ },
+ "g12": {
+  "fruit-punch": "#c2060d",
+  "lemon-lime": "#d1da03",
+  "cool-blue": "#0095e8",
+  "glacier-freeze": "#77d0e8",
+  "orange": "#fb8800",
+  "glacier-cherry": "#d6d9df",
+  "zero-cool-blue": "#007ccd",
+  "zero-fruit-punch": "#c30909",
+  "zero-lemon-lime": "#d8e402",
+  "zero-orange": "#fb8400",
+  "zero-grape": "#5a3876",
+  "zero-glacier-freeze": "#55c8e5",
+  "lower-sugar-glacier-cherry": "#fefefe",
+  "lower-sugar-fruit-punch": "#e33943",
+  "lower-sugar-rain-berry": "#fe5991",
+  "lower-sugar-lemonade": "#fefefe"
+ },
+ "g28": {
+  "fruit-punch": "#db3d35",
+  "lemon-lime": "#c3d62b",
+  "orange": "#f08302",
+  "glacier-freeze": "#4ee5f4",
+  "glacier-cherry": "#e7e7e7",
+  "cool-blue": "#0084c4",
+  "lightning-blast": "#ffffff",
+  "midnight-ice": "#474747",
+  "mashups-lemon-lime-orange": "#ee9614",
+  "mashups-cool-blue-fruit-punch": "#d73336",
+  "green-apple": "#4aab37",
+  "strawberry": "#f23d81",
+  "grape": "#4c5fa3",
+  "zero-fruit-punch": "#ea564a",
+  "zero-lemon-lime": "#e6e359",
+  "zero-orange": "#fe9d52",
+  "zero-glacier-freeze": "#4ee5f3",
+  "zero-glacier-cherry": "#e1e4f2",
+  "zero-cool-blue": "#0182c2",
+  "zero-grape": "#4f4489",
+  "zero-berry": "#fe6a9b",
+  "lower-sugar-glacier-cherry": "#fbf9fa",
+  "lower-sugar-fruit-punch": "#d32f3e",
+  "lower-sugar-rain-berry": "#ee618d",
+  "lower-sugar-lemonade": "#dcdf44"
+ },
+ "g20": {
+  "cool-blue": "#0193e7",
+  "glacier-freeze": "#75cee5",
+  "fruit-punch": "#bf060e",
+  "lemon-lime": "#cfd801",
+  "orange": "#f88701",
+  "zero-glacier-freeze": "#75cee5"
+ }
+};
+
+function planSpace(){
+ if(!fixture)return sectionPlan();
+ const plan=fixturePlan(),px=plan.px,width=(plan.outer+2*plan.wall)*px,depth=(plan.maxD+2*plan.wall)*px;
+ const lane={x:0,z:0,width,depth,plan,s:{fixture,facing:'front'}};
+ return {px,width,depth,sections:[{lanes:[lane]}]}
+}
+function surfaceCanvas(w,h){
+ const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c
+}
+function projectSpace(view,detail){
+ const scene=planSpace(),{px,width:W,depth:D}=scene;
+ const overhead=view==='overhead',iso=view==='iso',sn=iso?Math.SQRT1_2:0,cs=iso?sn:1;
+ const lift=overhead?1:iso?1/Math.sqrt(3):Math.sin(Number($('elevation').value)*Math.PI/180),vert=Math.sqrt(1-lift*lift);
+ const dim=overhead&&$('dimensions').checked;
+ const queue=[],loads=new Map();
+ let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+ function point([x,z,y]){
+  const u=x*cs+z*sn,v=(x*sn-z*cs)*lift-y*vert;
+  minX=Math.min(minX,u);maxX=Math.max(maxX,u);minY=Math.min(minY,v);maxY=Math.max(maxY,v);return [u,v]
+ }
+ // Back touching carton faces with one opaque silhouette. Antialiased
+ // joints then sample neutral stock, not an occluded label or the floor.
+ let stock=null;
+ function tile(a,b,d,paint,sealed=false){
+  const [x,y]=point(a),[i,j]=point(b),[k,l]=point(d);
+  const [p,q]=point(b.map((v,t)=>v+d[t]-a[t]));
+  if(iso&&sealed){
+   if(!stock){
+    const path=stock=new Path2D();
+    queue.push(c=>{c.save();c.fillStyle='#243044';c.fill(path);c.restore()})
+   }
+   stock.moveTo(x,y);stock.lineTo(i,j);stock.lineTo(p,q);stock.lineTo(k,l);stock.closePath()
+  }else stock=null;
+  queue.push(c=>{
+   c.save();
+   if(sealed&&!iso){
+    // Round shared boundary coordinates, never each individual width.
+    const m=c.getTransform(),X=Math.round(x*m.a+m.e),Y=Math.round(y*m.d+m.f);
+    c.setTransform(Math.round(i*m.a+m.e)-X,0,0,Math.round(l*m.d+m.f)-Y,X,Y)
+   }else{
+    c.transform(i-x,j-y,k-x,l-y,x,y);
+    if(sealed){
+     // The transformed unit square is the exact projected face. Keep
+     // print, shading and filtering inside it without expanding its UVs.
+     c.beginPath();c.rect(0,0,1,1);c.clip()
+    }
+   }
+   paint(c);c.restore()
+  })
+ }
+ function cached(key,make){
+  if(!loads.has(key)){const entry={};loads.set(key,entry);entry.ready=make().then(img=>entry.img=img)}
+  return loads.get(key)
+ }
+ function flat(color){return c=>{c.fillStyle=color;c.fillRect(0,0,1,1)}}
+ function plane(x,z,y,w,d,paint,seal){tile([x,z+d,y],[x+w,z+d,y],[x,z,y],paint,seal)}
+ function front(x,z,y,w,h,paint,seal){if(!overhead)tile([x,z,y+h],[x+w,z,y+h],[x,z,y],paint,seal)}
+ function side(x,z,y,d,h,paint,seal){if(iso)tile([x,z,y+h],[x,z+d,y+h],[x,z,y],paint,seal)}
+ // Pre-filter large prints before projecting them onto oblique planes.
+ // One reduced copy per distinct surface and scale, shared by all its cells.
+ function mip(img,w,h,sx=0,sy=0,sw=img.width,sh=img.height){
+  const tw=Math.ceil(w*detail*1.35),th=Math.ceil(h*detail*1.35);
+  if(sw<tw*1.4&&sh<th*1.4&&sw===img.width&&sh===img.height)return img;
+  const c=surfaceCanvas(Math.min(sw,tw),Math.min(sh,th)),g=c.getContext('2d');
+  g.imageSmoothingQuality='high';g.drawImage(img,sx,sy,sw,sh,0,0,c.width,c.height);return c
+ }
+ // Resample only the print area and seal transparent pinholes on solid cardboard.
+ function printTile(im,w,h,rect){
+  const [sx,sy,sw,sh]=rect||[0,0,im.naturalWidth,im.naturalHeight];
+  const tw=Math.min(sw,Math.ceil(w*detail*1.5)),th=Math.min(sh,Math.ceil(h*detail*1.5));
+  const cv=surfaceCanvas(tw,th),g=cv.getContext('2d',{alpha:false});
+  g.imageSmoothingQuality='high';
+  g.drawImage(im,sx+sw*.5,sy+sh*.5,1,1,0,0,tw,th);
+  g.drawImage(im,sx+1,sy+1,sw-2,sh-2,0,0,tw,th);return cv
+ }
+ function face(s,id,dir,standard,w,h,shade){
+  const ratio=w/h;
+  const key=[s.packageType,id,dir,s.format,standard,s.tray,w,h].join('|');
+  const tex=cached(key,async()=>{
+   const art=pieces(standard?{...s,format:'case'}:s,id,dir);
+   if(standard&&s.packageType!=='8')art.copies=1;
+   const im=await shipImage(art.src).ready;
+   if(!im.naturalWidth)throw Error('Missing '+art.src);
+   if(['12','24'].includes(s.packageType)){
+    const t=printTile(im,w/art.copies,h,printBounds[id+'-'+s.packageType+'-'+dir]);
+    if(art.copies===1)return t;
+    const pair=surfaceCanvas(t.width*art.copies,t.height),g=pair.getContext('2d');
+    for(let i=0;i<art.copies;i++)g.drawImage(t,i*t.width,0);return pair
+   }
+   if(!art.tray&&art.slice===1&&art.copies===1)return mip(im,w,h);
+   if(art.tray)await shipImage(art.tray.src).ready;
+   const m=surfaceCanvas(Math.min(1400,ratio*440),440);
+   paintItem(m.getContext('2d'),art,0,0,m.width,m.height);return m
+  });
+  return c=>{c.drawImage(tex.img,0,0,1,1);if(shade&&['12','24'].includes(s.packageType))flat('#03143438')(c)}
+ }
+ function top(s,id,rot,standard,w,d0){
+  const k=s.packageType,p=surfaceProfiles[k],boxed=k==='12'||k==='24';
+  let tex;
+  const tw=rot%2?d0:w,td=rot%2?w:d0;
+  if(p)tex=cached(['top',k,id,tw,td].join(':'),async()=>{
+   if(p.legacy){const t=await loadTop24(id);if(!t)throw Error('Missing '+top24Asset(id));return printTile(t.img,tw,td,[t.sx,t.sy,t.sw,t.sh])}
+   const img=await shipImage('assets/tops/'+id+'-'+k+'.png').ready;
+   if(!img.naturalWidth)throw Error('Missing top for '+id+' '+k);
+   return boxed?printTile(img,tw,td):img
+  });
+  return c=>{
+   c.translate(.5,.5);c.rotate(rot*Math.PI/2);c.translate(-.5,-.5);
+   if(!tex){
+    flat('#ced6e2')(c);c.fillStyle='#e6edf4';c.fillRect(.016,.022,.968,.956);
+    if(s.tray){c.lineWidth=.035;c.strokeStyle='#ad8250';c.strokeRect(.018,.018,.964,.964)}
+    return
+   }
+   const img=tex.img;
+   const shell=p.shell&&(standard||s.format==='case');
+   const [nx,nz]=shell?p.shell:[1,k==='12'&&!standard&&s.format==='case'?2:1];
+   const dx=shell?.014:0,dz=shell?.023:0;
+   if(shell){flat(k==='2l'?'#162957':'#094990')(c);c.fillStyle='#699edd';c.fillRect(0,0,1,.012)}
+   const w=(1-2*dx)/nx,d=(1-2*dz)/nz;
+   for(let i=0;i<nx;i++)for(let j=0;j<nz;j++)c.drawImage(img,dx+i*w,dz+j*d,w,d);
+   if(boxed&&!overhead){
+    const sheen=c.createLinearGradient(0,0,0,1);
+    sheen.addColorStop(0,'#06112412');sheen.addColorStop(.65,'#ffffff08');sheen.addColorStop(1,'#ffffff13');flat(sheen)(c)
+   }
+  }
+ }
+ // Cylindrical products use the label silhouette around each physical axis.
+ // Cap planes are perpendicular to the axis; the shell has separate near rails.
+ // Revolve the measured shoulder profile around the bottle axis. Each strip
+ // spans both visible arcs. Texture the body once per SKU at this elevation.
+ function raised(s,id,x,z,y,w,d,h,rot,standard){
+  const ring=s.packageType==='6pk',large=s.packageType==='2l',shell=standard||s.format==='case';
+  let [nx,nz]=ring?(shell?[6,4]:[3,2]):shell?[4,2]:[1,1];
+  if(rot%2)[nx,nz]=[nz,nx];
+  const dx=w/nx,dz=d/nz,D=Math.min(dx,dz)*(large&&shell?.926:.993),R=D/2;
+  const H=h-(shell?h*(large?.084:.023):0),cr=R*(large?.275:ring?.415:.445);
+  const src=artPath(ring?'ring-'+id+'-long':large?'bottle-'+id:'soda-'+id);
+  const capY=cr*lift,total=H*vert+capY+R*lift*.88;
+  const bottle=cached(['round',src,D,H].join('/'),async()=>{
+   const [im,cap]=await Promise.all([shipImage(src).ready,shipImage('assets/tops/'+id+'-'+s.packageType+'.png').ready]);
+   if(!im.naturalWidth||!cap.naturalWidth)throw Error('Missing bottle '+id);
+   const sw=im.naturalWidth/(ring?3:1),sx=ring?sw:0,sh=im.naturalHeight;
+   const N=Math.min(160,Math.max(84,Math.round(D*4))),scale=N/D;
+   const cv=surfaceCanvas(N,total*scale),g=cv.getContext('2d');
+   const rise=H*vert*scale,Y=capY*scale,depth=R*lift*scale;
+   const curve=large?[.27,.27,.27,.235,.28,.44,.57,.68,.78,.85,.90,.94,.97,.97,.97,.97]:
+     ring?[.41,.41,.41,.40,.37,.49,.61,.71,.81,.87,.91,.94,.95,.95,.98,.98]:
+     [.44,.44,.44,.44,.42,.45,.48,.57,.7,.79,.88,.94,.98,1,1,1];
+   const rows=curve.map((rr,i)=>[i/40,rr]);
+   rows.push([.40,ring?.935:.97],[.53,.96],[.64,.96],[.76,.96],[.86,.97],[.935,.97],[.975,.89],[1,.64]);
+   g.imageSmoothingQuality='high';
+   for(let a=0;a<N;a++){
+    const u=(a+.5)*2/N-1;
+    const strip=[],sample=(t,rr)=>{
+     const cross=Math.sqrt(Math.max(0,rr*rr-u*u))*depth;
+     strip.push({t,near:Y+t*rise+cross,far:Y+t*rise-cross})
+    };
+    for(let j=0;j<rows.length;j++){
+     const [t,rr]=rows[j];
+     if(rr<Math.abs(u))continue;
+     if(!strip.length&&j){
+      const [b,r0]=rows[j-1];sample(b+(t-b)*(Math.abs(u)-r0)/(rr-r0),Math.abs(u))
+     }
+     sample(t,rr)
+    }
+    if(strip.length<2)continue;
+    const lo=Math.round(Math.min(...strip.map(m=>m.far))),hi=Math.round(Math.max(...strip.map(m=>m.near)));
+    let last=Math.round(strip[0].near),prev=strip[0].t;
+    const edge=prev<.06?.04:Math.min(.315,prev+.045);
+    if(last>lo)g.drawImage(im,sx+sw*(.5+.415*u),sh*edge,1,sh*.015,a,lo,1,last-lo+1);
+    for(const {t,near} of strip.slice(1)){
+     const next=Math.round(near);
+     if(next>last&&t>prev){
+      const q=t<=.35?.972:1;
+      g.drawImage(im,sx+sw*(.5+u*q*.5)-sw/(2*N),prev*sh,sw/N,(t-prev)*sh,a,last,1,next-last)
+     }
+     prev=t;last=next
+    }
+    if(Math.abs(u)<.93&&hi>lo){
+     g.globalCompositeOperation='destination-over';
+     g.drawImage(im,sx+sw*(.5+.4*u),sh*.267,1,sh*.035,a,lo,1,hi-lo);
+     g.globalCompositeOperation='source-over'
+    }
+   }
+   const r=large?30:47,C=cr*scale;
+   g.translate(N/2,Y);g.scale(1,lift);g.beginPath();g.arc(0,0,C,0,Math.PI*2);g.clip();
+   g.drawImage(cap,110-r,110-r,2*r,2*r,-C,-C,2*C,2*C);return cv
+  });
+  point([x,z+d,y+h]);point([x+w,z,y]);
+  if(shell)plane(x,z,y,w,d,flat(large?'#111f46':'#063478'));
+  for(let j=nz-1;j>=0;j--){
+   const [a,b]=point([x,z+(j+.5)*dz,y+h]),v=b-capY;
+   queue.push(c=>{
+    for(let i=0;i<nx;i++)c.drawImage(bottle.img,a+(i+.5)*dx-D/2,v,D,total);
+    if(ring){
+     const group=rot%2?2:3;
+     for(let q=0;q<nx;q+=group){
+      const cy=v+capY+H*vert*.35+R*lift;
+      c.fillStyle='#bbd9e894';c.fillRect(a+dx*q+.03*dx,cy-.012*H,(group-.06)*dx,.024*H);
+      c.fillStyle='#ffffff91';c.fillRect(a+dx*q+.03*dx,cy-.012*H,(group-.06)*dx,.005*H)
+     }
+    }
+   })
+  }
+  if(shell){
+   const path='assets/tops/rail-'+s.packageType+'-'+(rot%2?'short':'long')+'.png';
+   const rail=cached(path,()=>shipImage(path).ready),ht=h*(large?540/1260:219/734);
+   front(x,z,y,w,ht,c=>{
+    c.drawImage(rail.img,0,0,1,1);
+    const g=c.createLinearGradient(0,.65,0,1);g.addColorStop(0,'#08173800');g.addColorStop(1,'#03133435');
+    c.fillStyle=g;c.fillRect(0,.66,1,.34)
+   })
+  }
+ }
+
+ // One camera-dependent sprite per bottle. The same projection and depth
+ // coordinates as the CSD lane are used for every retail and case placement.
+ function drinkSprite(im,p,tint,D,H){
+  const N=160,R=N/2,r=R*p.r,T=H*N/D*vert,B=R*lift;
+  const cv=surfaceCanvas(N,T+2*B+2),g=cv.getContext('2d');
+  g.translate(R,B+1);
+  const circle=(r,y,color)=>{
+   g.beginPath();g.ellipse(0,y,r,r*lift,0,0,2*Math.PI);g.fillStyle=color;g.fill()
+  };
+  function ring(r,y,color,width=1){
+   g.beginPath();g.ellipse(0,y,r,r*lift,0,0,2*Math.PI);g.lineWidth=width;g.strokeStyle=color;g.stroke()
+  }
+  const shoulder=T*p.shoulder;
+  g.save();g.translate(0,shoulder);g.scale(1,lift);
+  g.beginPath();g.arc(0,0,R,0,Math.PI*2);g.clip();
+  g.fillStyle=tint;g.fillRect(-R,-R,N,N);
+  const sheen=g.createRadialGradient(-10,-10,4,0,0,R);
+  for(const [u,color] of [[0,'#00153369'],[.53,'#09264a45'],[.75,'#ffffff1b'],[.88,'#ffffff42'],[.94,'#15234311'],[1,'#0a1b3d70']])sheen.addColorStop(u,color);
+  g.fillStyle=sheen;g.fillRect(-R,-R,N,N);
+  for(const [a,b,alpha] of [[3.4,4.6,.68],[4.65,5,.37],[.09,.7,.36],[1.9,2.4,.34]]){
+   g.beginPath();g.arc(0,0,R*.835,a,b);g.strokeStyle='rgba(255,255,255,'+alpha+')';g.lineWidth=3;g.stroke()
+  }
+  g.restore();
+  if(!overhead){
+   // Project the near arc of each radial section with the original label.
+   // Keep rounded shoulders in front of the body below at high elevation.
+   const sw=im.naturalWidth/p.cols,sh=im.naturalHeight,sx=p.cols>1&&!p.wrap?sw:0;
+   const rows=p.rad.map((rad,i)=>[i*.04,rad]);
+   rows.push([.37,.934],[.41,.977],[.52,.966],[.63,p.waist?.84:.96],[.74,p.waist?.90:.96],[.87,.976],[.95,.978],[.982,.90],[1,.76]);
+   for(let x=0;x<N;x++){
+    const u=(x+.5)/R-1,X=x-R;
+    let low=Infinity,top=Infinity,prev=0,edge=0,first=0;
+    const proj=(t,rr)=>{
+     const z=B*Math.sqrt(Math.max(0,rr*rr-u*u)),Y=Math.round(t*T+z);
+     low=Math.min(low,t*T-z);
+     if(top===Infinity){top=Y;first=t}
+     else if(Y>edge&&t>prev&&(!p.wrap||t<=.32)){
+      const f=t<.36?.953:.995;
+      g.drawImage(im,sx+sw*(.5+u*f*.5)-sw/(2*N),prev*sh,sw/N,(t-prev)*sh,X,edge,1,Y-edge)
+     }
+     edge=Y;prev=t
+    };
+    for(let j=0;j<rows.length;j++){
+     const [t,rr]=rows[j];if(rr<Math.abs(u))continue;
+     if(j&&top===Infinity){
+      const [a,ar]=rows[j-1];proj(a+(t-a)*(Math.abs(u)-ar)/(rr-ar),Math.abs(u))
+     }
+     proj(t,rr)
+    }
+    low=Math.round(low);
+    if(top>low&&top!==Infinity){
+     g.globalCompositeOperation='destination-over';
+     g.drawImage(im,sx+sw*(.5+.41*u),sh*Math.min(p.shoulder,first+.044),1,2,X,low,1,top-low+1);
+     g.globalCompositeOperation='source-over'
+    }
+   }
+  }
+  // Recessed cap and rim, shaded in the same plane as the shoulders.
+  const white=p.wrap,cap=white?'#eff0f4':p.cap;
+  if(overhead){ring(R*.94,0,'#ffffff61',2);ring(r+4,0,'#06192c5e',4);ring(r+2,0,'#ffffff7a',1)}
+  circle(r,0,cap);
+  const gleam=g.createLinearGradient(-r,-r*lift,r,r*lift);
+  for(const [at,col] of [[0,'#ffffffad'],[.34,'#ffffff22'],[.69,'#ffffff00'],[1,'#26040036']])gleam.addColorStop(at,col);
+  circle(r,0,gleam);ring(r-1,0,white?'#aeb6c7':'#b53c06',1.7);ring(r-3,0,'#ffffff96',1.6);
+  ring(r*.79,0,'#46170022',2);ring(r*.75,0,'#ffffff48',1.5);
+  g.save();g.scale(1,lift);
+  for(let i=0;i<60;i++){g.rotate(Math.PI/30);g.fillStyle='#ffffff5c';g.fillRect(r-4,-.55,3,1)}
+  g.restore();return cv
+ }
+ function isotonic(s,id,x,z,y,w,d,h,rot,standard){
+  const k=s.packageType,p=hydration[k],full=standard||s.format==='case',turn=rot%2;
+  let [nx,nz]=full?(p.layer||PACKS[k].grid||p.pack):p.pack,[gx,gz]=full&&p.groups?p.groups:p.pack;
+  if(turn){[nx,nz]=[nz,nx];[gx,gz]=[gz,gx]}
+  const dx=w/nx,dz=d/nz,D=Math.min(dx,dz)*.981;
+  const src=asset(id,'long',k);
+  const sprite=cached(['drink',k,id,D,h].join('/'),async()=>{
+   const im=await shipImage(src).ready;
+   if(!im.naturalWidth)throw Error('Missing bottle '+src);
+   return drinkSprite(im,p,p.wrap?'#e4edf5':drinkColors[k][id],D,h)
+  });
+  const tray=full&&s.tray&&hasTray(k);
+  // Keep the physical envelope independent of the tray setting.
+  for(const X of [x,x+w])for(const Z of [z,z+d]){point([X,Z,y]);point([X,Z,y+h])}
+  if(tray){
+   plane(x,z,y,w,d,flat('#aa7950'));
+   const lip=h*(k==='g28'?.28:.35);
+   front(x,z+d,y,w,lip,flat('#93623d'));side(x,z,y,d,lip,flat('#865732'))
+  }
+  if(p.band){
+   // Clear carrier web at the molded groove. Stop at each retail boundary.
+   for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){
+    const a=x+(i+.5)*dx,b=z+(j+.5)*dz,yy=y+.624*h;
+    if(i+1<nx&&(i+1)%gx)plane(a,b-D*.115,yy,dx,D*.23,flat('#cee1eeae'));
+    if(j+1<nz&&(j+1)%gz)plane(a-D*.115,b,yy,D*.23,dz,flat('#cee1eeae'))
+   }
+  }
+  if(p.wrap){
+   // Propel retains its original printed outer film below the shoulders.
+   // The clear web joins each retail bundle independently.
+   for(let j=0;j<nz;j+=gz)for(let i=0;i<nx;i+=gx){
+    const a=x+i*dx,b=z+j*dz;
+    plane(a,b,y+h*.78,gx*dx,gz*dz,c=>{
+     c.fillStyle='#c3d1e688';c.fillRect(.008,.008,.984,.984);
+     c.strokeStyle='#ffffffb3';c.lineWidth=.011;c.strokeRect(.014,.017,.972,.966)
+    })
+   }
+  }
+  const bottles=[];
+  for(let j=nz-1;j>=0;j--)for(let i=0;i<nx;i++){
+   const a=x+(i+.5)*dx,b=z+(j+.5)*dz;
+   const [u,v]=point([a,b,y+h]);
+   bottles.push([u,v,a*sn-b*cs])
+  }
+  bottles.sort((a,b)=>a[2]-b[2]);
+  queue.push(c=>{
+   const im=sprite.img,S=D/im.width;
+   for(const [u,v] of bottles)c.drawImage(im,u-D/2,v-D*lift/2-S,D,im.height*S)
+  });
+  if(p.wrap&&!overhead){
+   const film=dir=>{
+    const src=asset(id,dir,k),panel=cached(src,()=>shipImage(src).ready);
+    return c=>{
+     const im=panel.img,cut=.235,n=dir==='short'&&k==='propel8'&&!full?3:1;
+     c.beginPath();c.rect(0,0,1,1);c.clip();
+     c.drawImage(im,0,im.naturalHeight*cut,im.naturalWidth/n,im.naturalHeight*(1-cut),0,0,1,1);
+     c.fillStyle='#ffffff77';c.fillRect(0,0,1,.012)
+    }
+   };
+   front(x,z,y,w,h*.765,film(turn?'short':'long'));
+   if(iso)side(x+w,z,y,d,h*.765,film(turn?'long':'short'))
+  }
+  if(tray&&!overhead){
+   const wall=dir=>{
+    const t=pieces({...s,format:'case'},id,dir).tray;
+    const img=cached(t.src,()=>shipImage(t.src).ready);
+    return [h*t.fraction,c=>c.drawImage(img.img,0,0,1,1)]
+   };
+   front(x,z,y,w,...wall(turn?'short':'long'));
+   if(iso)side(x+w,z,y,d,...wall(turn?'long':'short'))
+  }
+ }
+
+ function bottles(s,id,x,z,y,w,d,h,rot,standard){
+  const k=s.packageType,ring=k==='6pk',large=k==='2l',shell=(standard||s.format==='case')&&(ring||large);
+  let [nx,nz]=ring?(shell?[6,4]:[3,2]):shell?[4,2]:[1,1];
+  if(rot%2)[nx,nz]=[nz,nx];
+  const src=ring?artPath('ring-'+id+'-long'):large?artPath('bottle-'+id):asset(id,'long',k);
+  const body=cached(src,()=>shipImage(src).ready);
+  const capFile='assets/tops/'+id+'-'+k+'.png',cap=cached(capFile,()=>shipImage(capFile).ready);
+  const dx=w/nx,dz=d/nz,diameter=Math.min(dx,dz)*(large&&shell?.925:.994),cr=diameter*(large?.133:.208);
+  const foot=shell?h*(large?.1:.035):0;
+  if(shell)plane(x,z,y+foot,w,d,flat(large?'#101b38':'#063277'));
+  for(let j=nz-1;j>=0;j--)for(let i=0;i<nx;i++){
+   const u=x+(i+.5)*dx,v=z+(j+.5)*dz;
+   const [a,b]=point([u,v,y+h]),base=point([u,v,y+foot])[1],bt=base+diameter*lift*.19;
+   point([x,z,y]);point([x+w,z+d,y+h]);point([x+w,z,y]);point([x,z+d,y+h]);
+   queue.push(c=>{
+    const img=body.img,ft=cap.img;
+    if(!img.naturalWidth||!ft.naturalWidth)throw Error('Bottle unavailable: '+id);
+    const sw=img.naturalWidth/(ring?3:1),crop=ring?(rot%2?j:i)%3:0;
+    c.drawImage(img,crop*sw,0,sw,img.naturalHeight,a-diameter/2,b,diameter,bt-b);
+    const r=large?30:47;
+    c.save();c.translate(a,b);c.scale(1,lift);c.beginPath();c.arc(0,0,cr,0,2*Math.PI);c.clip();
+    c.rotate(rot*Math.PI/2);c.drawImage(ft,110-r,110-r,2*r,2*r,-cr,-cr,2*cr,2*cr);c.restore()
+   })
+  }
+  if(shell){
+   const rail=type=>{
+    const path='assets/tops/rail-'+k+'-'+type+'.png',t=cached(path,()=>shipImage(path).ready);
+    return c=>c.drawImage(t.img,0,0,1,1)
+   };
+   const ht=h*(large?540/1260:219/734);
+   front(x,z,y,w,ht,rail(rot%2?'short':'long'));
+   if(iso)side(x+w,z,y,d,ht,rail(rot%2?'long':'short'))
+  }
+ }
+ function box(s,id,x,z,y,w,d,h,rot,standard,last,contact,hideFront=false,hideSide=false){
+  if(hydration[s.packageType])return isotonic(s,id,x,z,y,w,d,h,rot,standard);
+  const seal=['12','24'].includes(s.packageType);
+  if(view==='elevated'&&['6pk','2l','s20'].includes(s.packageType))return raised(s,id,x,z,y,w,d,h,rot,standard);
+  if(!overhead&&['6pk','2l','s20'].includes(s.packageType))return bottles(s,id,x,z,y,w,d,h,rot,standard);
+  const a=rot%2?'short':'long',b=rot%2?'long':'short';
+  if(!overhead){
+   if(!hideFront)front(x,z,y,w,h,face(s,id,a,standard,w,h,false),seal);
+   if(iso&&!hideSide)side(x+w,z,y,d,h,face(s,id,b,standard,d,h,true),seal)
+  }
+  if(last){
+   const print=top(s,id,rot,standard,w,d);
+   if(iso&&seal&&contact){
+    // Local v=0 is the back edge, where the next riser touches the lid.
+    // Cast the original gradient in lid space, independent of print rotation.
+    plane(x,z,y+h,w,d,c=>{
+     c.save();print(c);c.restore();
+     const g=c.createLinearGradient(0,0,0,Math.min(.38,px*1.6/d));
+     g.addColorStop(0,'#06132745');g.addColorStop(1,'#06132700');flat(g)(c)
+    },true);
+    return
+   }
+   plane(x,z,y+h,w,d,print,seal);
+   if(contact&&!overhead)plane(x,z,y+h,w,Math.min(d*.38,px*1.6),c=>{
+    const g=c.createLinearGradient(0,0,0,1);g.addColorStop(0,'#06132745');g.addColorStop(1,'#06132700');flat(g)(c)
+   })
+  }
+ }
+ function lane(l,back){
+  const {s,hs,step,caseW:w}=l,h=caseMetrics(s,l.face).displayH;
+  // Back to front, left to right, bottom to top is a depth order for
+  // these disjoint lanes. Skip buried prints within an opaque carton grid.
+  // Other lanes may be offset or partially exposed and keep their own masks.
+  const solid=iso&&['12','24'].includes(s.packageType);
+  stock=null;
+  for(let j=hs.length-1;j>=0;j--){
+   const i=back?hs.length-1-j:j,count=hs[i],higher=j<hs.length-1&&hs[back?i-1:i+1]>count;
+   const covered=solid&&j>0?hs[back?i+1:i-1]:0;
+   for(let f=0;f<(s.facings||1);f++)for(let n=overhead?count-1:0;n<count&&n>=0;n++){
+    const inner=solid&&f+1<s.facings;
+    if(inner&&n<covered&&n<count-1)continue;
+    box(s,l.products[i],l.x+f*w,l.z+j*step,n*h,w,step,h,(back?2:0)+(l.face==='short'?1:0),true,n===count-1,higher,n<covered,inner)
+   }
+  }
+ }
+ // Each fixture has its own local coordinate frame. Reuse print art from
+ // paintFixture, with the panels projected separately around the shelf contents.
+ function fixtureSpace(l){
+  const p=l.plan,brand=l.s.fixture.brand,turn=directions.indexOf(l.s.facing);
+  const {wall,base,sign,outer,maxD,rise}=p,U=outer+wall*2,V=maxD+wall*2,F=rise+base,H=F+sign;
+  const [main,deep]=inks[brand],L=(outer-p.w)/2,R=U-L,B=p.d+wall*2,T=p.h+base;
+  function loc(u,v,y){
+   const [dx,dz]=[[u,v],[V-v,u],[U-u,V-v],[v,U-u]][turn];
+   return [l.x+dx*px,l.z+dz*px,y*px]
+  }
+  function deck(u,v,y,w,d,paint){tile(loc(u,v+d,y),loc(u+w,v+d,y),loc(u,v,y),paint)}
+  const surfaces={};
+  function print(view,y,h,x=0,w=view==='left'||view==='right'?V:U){
+   if(!surfaces[view]){
+    const side=['left','right'].includes(view),size=side?V:U;
+    surfaces[view]=cached('wall:'+loads.size,async()=>{
+     await shipImage(artPath('mark-'+brand)).ready;
+     const scale=Math.min(24,3500/H,2500/size);
+     const panel=surfaceCanvas(size*scale,H*scale),g=panel.getContext('2d');
+     g.scale(panel.width/size,panel.height/H);paintFixture(g,p,view,brand,[]);return panel
+    })
+   }
+   return c=>{
+    const im=surfaces[view].img,q=im.width/(['left','right'].includes(view)?V:U);
+    c.drawImage(im,x*q,(H-y-h)*im.height/H,w*q,h*im.height/H,0,0,1,1)
+   }
+  }
+  const dir=d=>directions[(directions.indexOf(d)+turn)%4];
+  const visible=d=>dir(d)==='front'||(iso&&dir(d)==='right');
+  const wallFace=(u,v,a,b,y,h,paint)=>tile(loc(u,v,y+h),loc(a,b,y+h),loc(u,v,y),paint);
+  if(!overhead){
+   if(!visible('back')){
+    wallFace(L,B,R,B,0,T,flat(deep));
+    wallFace(L,B,R,B,T,sign,print('front',T,sign,L,R-L))
+   }
+   if(!visible('left'))wallFace(L,0,L,B,0,T,flat(deep));
+   if(!visible('right'))wallFace(R,0,R,B,0,T,flat(deep));
+   if(visible('front'))wallFace(L,0,R,0,0,base,print('front',0,base,L,R-L))
+  }
+  for(const bay of overhead?p.bays.slice(-1):p.bays){
+   const y=base+bay.y;
+   deck(L,0,y,R-L,B,flat(main));
+   deck(L+wall,wall,y,p.w,p.d,flat('#c6ad87'));
+   const cols=[];
+   for(const {s,m,x} of bay.rows){
+    for(let f=0;f<s.facings;f++)for(let j=0;j<s.depth;j++){
+     const u=wall+(outer-bay.w)/2+x+f*m.w,v=wall+j*m.d;
+     const [x1,z1]=loc(u,v,0),[x2,z2]=loc(u+m.w,v+m.d,0);
+     cols.push({s,m,x:Math.min(x1,x2),z:Math.min(z1,z2),w:Math.abs(x2-x1),d:Math.abs(z2-z1),u,v})
+    }
+   }
+   // A row defines an independent strip. Sort strips first, then depth in each.
+   cols.sort((a,b)=>([1,-1,-1,1][turn]*(a.u-b.u))||([-1,-1,1,1][turn]*(a.v-b.v)));
+   for(const {s,m,x,z,w,d} of cols)for(let n=overhead?s.height-1:0;n<s.height;n++){
+    box(s,s.levels[n],x,z,(y+n*m.h)*px,w,d,m.h*px,(4-turn)%4+(s.orientation==='short'?1:0),false,n===s.height-1,false)
+   }
+   if(bay.id){
+    const lip=Math.min(1.17,bay.span*.21);
+    if(!overhead&&visible('front'))wallFace(L,0,R,0,y-.22,lip+.22,print('front',y-.22,lip+.22,L,R-L));
+    deck(L,0,y+lip,R-L,wall,flat(main))
+   }
+  }
+  if(!overhead){
+   if(visible('front'))for(const x of [L,R-wall])wallFace(x,0,x+wall,0,base,T-base,flat(main));
+   if(visible('left'))wallFace(L,B,L,0,0,T,print('left',0,T,(V-B)/2,B));
+   if(visible('right'))wallFace(R,0,R,B,0,T,print('right',0,T,(V-B)/2,B));
+   if(visible('back'))wallFace(R,B,L,B,0,T+sign,print('back',0,T+sign,L,R-L))
+  }
+  for(const x of [L,R-wall])deck(x,0,T,wall,B,flat(main));
+  deck(L,B-wall,T+sign,R-L,wall,flat(main));
+  deck(L,B-wall,T+sign,R-L,wall*.22,flat('#eacf9d'))
+ }
+ function supports(){
+  const kind=$('baseType').value;if(kind==='floor'||!W||!D)return;
+  const a=palletLayout(W,'front'),b=palletLayout(D,'right'),h=a.height;
+  const x=(W-a.width)/2,z=(D-b.width)/2;
+  const edge=m=>c=>{c.scale(1/m.width,1/h);drawSupport(c,m.width,h,kind,m.count)};
+  front(x,z,-h,a.width,h,edge(a));side(x+a.width,z,-h,b.width,h,edge(b));
+  for(let j=0;j<b.count;j++)for(let i=0;i<a.count;i++){
+   const w=a.width/a.count,d=b.width/b.count;
+   plane(x+i*w,z+j*d,0,w,d,c=>{
+    const blue=kind==='plastic';flat(blue?'#073769':'#684931')(c);
+    const n=blue?16:9;
+    if($('palletFace').value==='short'){c.translate(1,0);c.rotate(Math.PI/2)}
+    for(let t=0;t<n;t++){
+     c.fillStyle=blue?'#2473c6':t%2?'#ceaa7a':'#dfbc8e';c.fillRect(.002,(t+.02)/n,.996,.89/n);
+     c.fillStyle=blue?'#4689d0':'#edcfa6';c.fillRect(.002,(t+.02)/n,.996,.075/n);
+     c.fillStyle=blue?'#104e94':'#846748';
+     for(let r=1;r<(blue?20:4);r++)c.fillRect(blue?r/20:r*.46-.424,(t+.32)/n,blue?.035:.008,blue?.34/n:.008)
+    }
+   })
+  }
+ }
+ supports();
+
+ for(const band of scene.sections.slice().reverse())for(const l of band.lanes){
+  if(l.plan)fixtureSpace(l);else lane(l,band.name==='back')
+ }
+ if(!queue.length){minX=minY=0;maxX=maxY=1}
+ const rw=maxX-minX,rh=maxY-minY,pad=dim?32:0,w=rw+pad,h=rh+pad;
+ const r=Math.min(detail,7800/w,7800/h,Math.sqrt(14500000/w/h)),canvas=surfaceCanvas(w*r,h*r);
+ const ready=Promise.all([...loads.values()].map(t=>t.ready)).then(()=>{
+  const c=canvas.getContext('2d');c.scale(canvas.width/w,canvas.height/h);
+  c.imageSmoothingQuality='high';c.save();c.translate(-minX,pad-minY);
+  for(const fn of queue)fn(c);c.restore();
+  if(dim)for(const vertical of [false,true]){
+   c.save();if(vertical){c.translate(w,pad);c.rotate(Math.PI/2)}
+   const n=vertical?rh:rw,cx=n/2;
+   c.fillStyle='#183b69';c.fillRect(0,23,n,1);for(const x of [0,n-1])c.fillRect(x,20,1,8);
+   c.font='bold 12px Arial';c.textAlign='center';c.fillText((vertical?'D ':'W ')+(n/px).toFixed(1)+' in',cx,16,n);c.restore()
+  }
+  return canvas
+ });
+ return {canvas,w,h,ready,scene}
+}
+function renderSpatial(){
+ const b=$('build'),r=projectSpace(currentView,2.5);
+ b.classList.remove('side-mode');b.style.width=r.w+'px';b.style.height=r.h+'px';
+ r.canvas.className='fixture';b.replaceChildren(r.canvas);
+ if(fixture)shipControls(r.scene.sections[0].lanes[0].plan);
+ shipReady=r.ready.catch(e=>{if(r.canvas.isConnected){$('surfaceError').hidden=false;$('surfaceError').textContent=e.message}});
+ fitBuild();renderCounts()
+}
+
 function render(){
  showReplacement();
  const mixed=!fixture&&stacks.some(isShip);
  const scene=mixed?sectionPlan():null;
  syncEmbedded(scene);
+ $('angleField').hidden=currentView!=='elevated';$('dimField').hidden=currentView!=='overhead';$('surfaceError').hidden=true;
+ if(spatial(currentView))return renderSpatial();
  if(fixture)return renderShipper();
  const build=$("build"); build.innerHTML="";
  const isSide=currentView==="left"||currentView==="right";
@@ -2370,11 +3037,11 @@ function render(){
  renderCounts();
 }
 
- // Four-view PNG export: render the existing geometry, not an AI approximation.
- const EXPORT_VIEWS=[{id:"overhead",title:"Overhead (24-packs)"},{id:"front",title:"Front side",btn:"frontBtn"},{id:"right",title:"Right side",btn:"rightBtn"},{id:"back",title:"Backside",btn:"backBtn"},{id:"left",title:"Left side",btn:"leftBtn"},{id:"center",title:"Center only",btn:"centerBtn"}];
+ // Builder and preview share the same projection for each camera.
+ const EXPORT_VIEWS=[{id:"overhead",title:"Overhead",btn:"overheadBtn"},{id:"front",title:"Front side",btn:"frontBtn"},{id:"right",title:"Right side",btn:"rightBtn"},{id:"back",title:"Backside",btn:"backBtn"},{id:"left",title:"Left side",btn:"leftBtn"},{id:"center",title:"Center only",btn:"centerBtn"},{id:"elevated",title:"Elevated Front",btn:"elevatedBtn"},{id:"iso",title:"Isometric",btn:"isoBtn"}];
  function hasViewContent(id){
+  if(spatial(id))return !!fixture||!!stacks.length;
   if(fixture)return ["front","back","left","right"].includes(id);
-  if(id==="overhead")return stacks.some(s=>((isCenter(s)||s.frontEnabled!==false)&&s.packageType==="24")||(s.backEnabled&&s.backPackageType==="24"));
   if(id==="center")return hasCenter();
   if(hasCenter()||stacks.some(isShip))return true;
   if(id==="front"||id==="back")return stacks.some(s=>hasSection(s,id));
@@ -2388,7 +3055,7 @@ function render(){
     const choices=$("exportChoices");choices.replaceChildren();
     EXPORT_VIEWS.filter(v=>hasViewContent(v.id)).forEach(v=>{
       const row=document.createElement("label");row.className="export-choice";
-      const cb=document.createElement("input");cb.type="checkbox";cb.value=v.id;cb.checked=v.id!=="center"||currentView==="center";
+      const cb=document.createElement("input");cb.type="checkbox";cb.value=v.id;cb.checked=spatial(currentView)?v.id===currentView:!spatial(v.id)&&(v.id!=="center"||currentView==="center");
       cb.addEventListener("change",requestPreview);
       row.append(cb,document.createTextNode(v.title));choices.appendChild(row);
     });
@@ -2422,149 +3089,16 @@ const EXPORT_DETAIL=3;
 // Top artwork is a single transparent PNG per 24-pack flavor. The app
 // rotates the same file 90 degrees when a case is short-side out.
 function top24Asset(id){return `assets/${id}-24-top.png`;}
-const overheadImageCache=new Map();
-function croppedTopArtwork(img){
-  const c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;
-  const g=c.getContext("2d",{willReadFrequently:true});g.drawImage(img,0,0);
-  const {data}=g.getImageData(0,0,c.width,c.height),w=c.width,h=c.height;
-  // Find the rectangular package, ignoring isolated specks, anti-aliasing,
-  // transparent padding, and near-white margins in exported artwork.
-  const cols=new Uint32Array(w),rows=new Uint32Array(h);
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-    const i=(y*w+x)*4,r=data[i],gg=data[i+1],b=data[i+2],a=data[i+3];
-    if(a<80)continue;
-    if(r>242&&gg>242&&b>242)continue;
-    cols[x]++;rows[y]++;
-  }
-  const xThreshold=Math.max(2,Math.floor(h*.035));
-  const yThreshold=Math.max(2,Math.floor(w*.035));
-  let minX=0,maxX=w-1,minY=0,maxY=h-1;
-  while(minX<maxX&&cols[minX]<xThreshold)minX++;
-  while(maxX>minX&&cols[maxX]<xThreshold)maxX--;
-  while(minY<maxY&&rows[minY]<yThreshold)minY++;
-  while(maxY>minY&&rows[maxY]<yThreshold)maxY--;
-  // Keep complete original art if the image has no identifiable package.
-  if(maxX-minX<w*.35||maxY-minY<h*.35)return {img,sx:0,sy:0,sw:w,sh:h};
-  return {img,sx:minX,sy:minY,sw:maxX-minX+1,sh:maxY-minY+1};
-}
-function loadTop24(id){
-  if(!overheadImageCache.has(id)){
-    overheadImageCache.set(id,new Promise(resolve=>{
-      const img=new Image();img.onload=()=>resolve(croppedTopArtwork(img));
-      img.onerror=()=>resolve(null);img.src=top24Asset(id);
-    }));
-  }
-  return overheadImageCache.get(id);
-}
-async function exportCaptureOverhead(){
-  const units=[];
-  const plan=hasCenter()||stacks.some(isShip)?sectionPlan():null;
-  if(plan){
-   for(const band of plan.sections)for(const lane of band.lanes){
-    if(lane.s.packageType!=="24")continue;
-    const {s,face,step,caseW,hs,products}=lane;
-    for(let f=0;f<(s.facings||1);f++)for(let d=0;d<hs.length;d++){
-     units.push({x:lane.x+caseW*f,y:lane.z+step*(band.name==="back"?hs.length-1-d:d),
-       w:caseW,h:step,id:products[d],orientation:face,section:band.name});
-    }
-   }
-  }else{
-  let x=0,frontDepth=0,backDepth=0;
-  const baseHeight=stacks.find(s=>s.frontEnabled!==false)?.caseHeight||stacks.find(s=>s.backEnabled)?.backCaseHeight||38;
-  // Match the front, back and side cameras.
-  const overheadFace=orientation=>caseMetrics({caseHeight:baseHeight,packageType:"24"},orientation).caseW;
-  const overheadDepth=orientation=>overheadFace(orientation==="long"?"short":"long");
-  for(const s of stacks){
-    if(s.packageType==="24"&&s.frontEnabled!==false){
-      const face=overheadFace(s.orientation);
-      const deep=overheadDepth(s.orientation);
-      const hs=s.depthHeights||[s.height||1];
-      for(let f=0;f<(s.facings||1);f++){
-        for(let d=0;d<hs.length;d++){
-          const id=productAtDepth(s,d);
-          units.push({x:x+f*face,y:d*deep,w:face,h:deep,id,orientation:s.orientation,section:"front"});
-        }
-      }
-      frontDepth=Math.max(frontDepth,hs.length*deep);
-      x+=(s.facings||1)*face;
-    }else if(s.frontEnabled!==false){
-      // Preserve the horizontal footprint of non-24-pack stacks.
-      x+=(s.facings||1)*caseMetrics({...s,caseHeight:baseHeight},s.orientation).caseW;
-    }
-  }
-  // Back sections use the visible back-face row widths, in physical left-to-right
-  // order, and extend beyond the front section.
-  let rowX=0;
-  for(const s of stacks){
-    if(!s.backEnabled)continue;
-    const b=backAsStack(s), hs=b.depthHeights||[b.height||1];
-    const face=b.packageType==="24"?overheadFace(b.orientation):caseMetrics({...b,caseHeight:baseHeight},b.orientation).caseW;
-    if(b.packageType==="24"){
-      const deep=overheadDepth(b.orientation);
-      for(let f=0;f<(b.facings||1);f++){
-        for(let d=0;d<hs.length;d++){
-          units.push({x:rowX+f*face,y:frontDepth+(hs.length-1-d)*deep,w:face,h:deep,id:productAtDepth(b,d),orientation:b.orientation,section:"back"});
-        }
-      }
-      backDepth=Math.max(backDepth,hs.length*deep);
-    }
-    rowX+=(b.facings||1)*face;
-  }
-  }
-  if(!units.length)throw new Error("Add at least one 24-pack to use the overhead preview.");
-  const maxX=plan?plan.width:Math.max(...units.map(u=>u.x+u.w));
-  const maxY=plan?plan.depth:Math.max(...units.map(u=>u.y+u.h));
-  const scale=EXPORT_DETAIL;
-  const canvas=document.createElement("canvas");
-  canvas.width=Math.max(1,Math.ceil(maxX*scale));
-  canvas.height=Math.max(1,Math.ceil(maxY*scale));
-  const ctx=canvas.getContext("2d");
-  ctx.scale(scale,scale);ctx.imageSmoothingQuality="high";
-  // The existing 24-pack plan shows shipper footprints with their open edge marked.
-  if(plan)for(const band of plan.sections)for(const lane of band.lanes)if(lane.plan){
-   const {x,z,width:w,depth:d,s}=lane;
-   const [main,deep,accent,light]=inks[s.fixture.brand];
-   const logo=await shipImage(artPath('mark-'+s.fixture.brand)).ready;
-   const turn=directions.indexOf(s.facing),W=turn%2?d:w,D=turn%2?w:d;
-   ctx.save();ctx.translate(x+w/2,z+d/2);ctx.rotate(turn*Math.PI/2);
-   ctx.fillStyle=deep;ctx.fillRect(-W/2,-D/2,W,D);
-   const wall=Math.min(W,D)*.055;
-   ctx.fillStyle=["pepper","poppi"].includes(s.fixture.brand)?"#fff8ee":main;ctx.fillRect(-W/2+wall,-D/2+wall,W-2*wall,D-2*wall);
-   if(logo.naturalWidth){
-    const k=Math.min(.78*W/logo.naturalWidth,.59*D/logo.naturalHeight);
-    const lw=logo.naturalWidth*k,lh=logo.naturalHeight*k;
-    ctx.drawImage(logo,-lw/2,-lh/2-.05*D,lw,lh)
-   }
-   ctx.fillStyle=accent;ctx.fillRect(-W/2,D/2-wall,W,wall);
-   ctx.fillStyle=["pepper","poppi"].includes(s.fixture.brand)?deep:light;ctx.beginPath();ctx.moveTo(-W*.11,D*.3);ctx.lineTo(W*.11,D*.3);
-   ctx.lineTo(0,D*.46);ctx.fill();ctx.restore()
-  }
-  const imgs=new Map(await Promise.all([...new Set(units.map(u=>u.id))].map(async id=>[id,await loadTop24(id)])));
-  for(const u of units){
-    const art=imgs.get(u.id);
-    ctx.save();
-    ctx.beginPath();ctx.rect(u.x,u.y,u.w,u.h);ctx.clip();
-    if(art){
-      // Crop the PNG canvas padding first, then fill the exact physical case
-      // footprint. Rotate the single top image for short-side-out cases.
-      const {img,sx,sy,sw,sh}=art;
-      if(u.orientation==="short"){
-        ctx.translate(u.x+u.w,u.y);
-        ctx.rotate(Math.PI/2);
-        ctx.drawImage(img,sx,sy,sw,sh,0,0,u.h,u.w);
-      }else ctx.drawImage(img,sx,sy,sw,sh,u.x,u.y,u.w,u.h);
-    }else{
-      ctx.fillStyle="#e9edf3";ctx.fillRect(u.x,u.y,u.w,u.h);
-      ctx.fillStyle="#333";ctx.font="bold 10px Arial";
-      ctx.textAlign="center";ctx.fillText(u.id,u.x+u.w/2,u.y+u.h/2);
-    }
-    ctx.restore();
-    // Cases meet edge-to-edge; avoid adding borders that look like gaps.
-  }
-  return canvas;
+// Fixed source rectangles avoid blocked pixel reads when launched locally.
+const printBounds={"7up-12-long":[0,0,2157,729],"7up-12-short":[0,0,1275,1233],"caffeine-free-diet-pepsi-12-long":[0,0,1249,423],"caffeine-free-diet-pepsi-12-short":[0,0,431,424],"caffeine-free-pepsi-12-long":[0,0,1249,423],"caffeine-free-pepsi-12-short":[0,0,431,424],"coke-12-long":[0,0,2242,701],"coke-12-short":[0,0,1239,1270],"diet-dr-pepper-12-long":[0,23,1200,354],"diet-dr-pepper-12-short":[6,14,386,371],"diet-mtn-dew-12-long":[0,0,1314,323],"diet-mtn-dew-12-short":[0,0,386,326],"diet-pepsi-12-long":[0,0,1515,471],"diet-pepsi-12-short":[0,0,460,471],"dr-pepper-12-long":[0,0,1515,471],"dr-pepper-12-short":[0,0,460,471],"dr-pepper-blackberry-12-long":[0,0,2178,722],"dr-pepper-blackberry-12-short":[0,0,1240,1268],"dr-pepper-cherry-12-long":[0,0,2152,731],"dr-pepper-cherry-12-short":[0,0,1254,1254],"dr-pepper-cream-soda-12-long":[0,0,2148,731],"dr-pepper-cream-soda-12-short":[0,0,1254,1254],"dr-pepper-strawberries-&-cream-12-long":[0,0,2185,720],"dr-pepper-strawberries-&-cream-12-short":[0,0,1254,1254],"dr-pepper-zero-12-long":[0,0,1515,471],"dr-pepper-zero-12-short":[0,0,460,471],"dr-pepper-zero-blackberry-12-long":[0,0,2179,721],"dr-pepper-zero-blackberry-12-short":[0,0,1240,1269],"dr-pepper-zero-cherry-12-long":[0,0,2152,731],"dr-pepper-zero-cherry-12-short":[0,0,458,436],"dr-pepper-zero-cream-soda-12-long":[0,0,2152,731],"dr-pepper-zero-cream-soda-12-short":[0,0,1254,1254],"dr-pepper-zero-strawberries-&-cream-12-long":[0,0,2092,751],"dr-pepper-zero-strawberries-&-cream-12-short":[0,0,1254,1254],"mtn-dew-12-long":[0,0,1524,464],"mtn-dew-12-short":[0,0,445,462],"mtn-dew-baja-blast-12-long":[0,0,1515,471],"mtn-dew-baja-blast-12-short":[0,0,460,471],"mtn-dew-code-red-12-long":[0,0,1515,471],"mtn-dew-code-red-12-short":[0,0,460,471],"mtn-dew-dirty-12-long":[0,0,2151,731],"mtn-dew-dirty-12-short":[0,0,1254,1254],"mtn-dew-voltage-12-long":[7,62,2127,659],"mtn-dew-voltage-12-short":[0,0,1265,1244],"mtn-dew-zero-12-long":[0,0,1515,471],"mtn-dew-zero-12-short":[0,0,460,471],"mtn-dew-zero-baja-blast-12-long":[0,0,1249,423],"mtn-dew-zero-baja-blast-12-short":[0,0,431,424],"mtn-dew-zero-code-red-12-long":[0,0,1249,423],"mtn-dew-zero-code-red-12-short":[0,0,431,424],"pepsi-12-long":[0,0,1249,423],"pepsi-12-short":[0,0,431,424],"pepsi-real-sugar-12-long":[0,0,1249,423],"pepsi-real-sugar-12-short":[0,0,431,424],"pepsi-wild-cherry-12-long":[0,0,2135,736],"pepsi-wild-cherry-12-short":[0,0,1278,1230],"pepsi-zero-12-long":[0,0,1515,471],"pepsi-zero-12-short":[0,0,460,471],"pepsi-zero-wild-cherry-12-long":[0,0,2141,734],"pepsi-zero-wild-cherry-12-short":[0,0,460,471],"mug-12-long":[0,0,2172,724],"mug-12-short":[0,0,1309,1201],"mug-zero-12-long":[0,0,2172,724],"mug-zero-12-short":[0,0,1254,1254],"crush-orange-12-long":[0,0,2176,722],"crush-orange-12-short":[7,8,1294,1188],"crush-grape-12-long":[0,0,2172,724],"crush-grape-12-short":[0,0,1309,1201],"crush-zero-orange-12-long":[0,0,2172,724],"crush-zero-orange-12-short":[0,0,1309,1201],"starry-12-long":[0,0,2172,724],"starry-12-short":[0,0,1254,1254],"starry-zero-12-long":[0,0,2172,724],"starry-zero-12-short":[0,0,1254,1254],"pepsi-lto-12-long":[0,0,2172,724],"pepsi-lto-12-short":[0,0,1254,1254],"mtn-dew-lto-12-long":[0,0,2172,724],"mtn-dew-lto-12-short":[0,0,1254,1254],"dr-pepper-lto-12-long":[0,0,2172,724],"dr-pepper-lto-12-short":[0,0,1254,1254],"crush-lto-12-long":[0,0,2172,724],"crush-lto-12-short":[0,0,1254,1254],"brisk-12-long":[0,0,2172,724],"brisk-12-short":[0,0,1254,1254],"diet-dr-pepper-24-long":[0,0,2135,736],"diet-dr-pepper-24-short":[0,0,1562,1007],"diet-dr-pepper-24-top":[0,3,1535,1021],"diet-mtn-dew-24-long":[0,0,2172,724],"diet-mtn-dew-24-short":[0,0,1536,1024],"diet-mtn-dew-24-top":[3,2,1531,1020],"diet-pepsi-24-long":[19,17,2080,712],"diet-pepsi-24-short":[31,11,1505,987],"diet-pepsi-24-top":[84,48,1369,928],"dr-pepper-24-long":[0,0,2135,736],"dr-pepper-24-short":[0,0,1562,1007],"dr-pepper-24-top":[0,0,1536,1024],"dr-pepper-zero-24-long":[0,0,2135,736],"dr-pepper-zero-24-short":[0,0,1562,1007],"dr-pepper-zero-24-top":[0,0,1536,1024],"mtn-dew-24-long":[0,0,2135,736],"mtn-dew-24-short":[0,0,1860,846],"mtn-dew-24-top":[0,0,1536,1024],"mtn-dew-baja-blast-24-long":[0,0,2135,736],"mtn-dew-baja-blast-24-short":[0,0,1562,1007],"mtn-dew-baja-blast-24-top":[0,0,1536,1024],"mtn-dew-zero-24-long":[8,7,2119,722],"mtn-dew-zero-24-short":[0,0,1562,1007],"mtn-dew-zero-24-top":[0,0,1536,1024],"pepsi-24-long":[0,0,2094,733],"pepsi-24-short":[11,8,1624,720],"pepsi-24-top":[98,63,1340,888],"pepsi-wild-cherry-24-long":[5,0,2124,736],"pepsi-wild-cherry-24-short":[0,0,1562,1007],"pepsi-wild-cherry-24-top":[0,0,1536,1024],"pepsi-zero-24-long":[0,0,2135,737],"pepsi-zero-24-short":[0,0,1562,1007],"pepsi-zero-24-top":[60,41,1417,941]};
+async function loadTop24(id){
+ const img=await shipImage(top24Asset(id)).ready;
+ if(!img.naturalWidth)return null;
+ const [sx,sy,sw,sh]=printBounds[id+'-24-top']||[0,0,img.naturalWidth,img.naturalHeight];
+ return {img,sx,sy,sw,sh}
 }
 async function exportCaptureView(view){
-  if(view==="overhead")return exportCaptureOverhead();
+  if(spatial(view))return projectSpace(view,EXPORT_DETAIL).ready;
   currentView=view;render();
   const build=$("build");
   if(fixture||stacks.some(isShip))await shipReady;
@@ -2766,7 +3300,7 @@ async function captureStoreFace(){
 $("storePreviewBtn").onclick=()=>{
  if(!fixture&&!stacks.length){alert("Add a display stack before opening Store Preview.");return;}
  if(previewBusy||storeBusy){alert("Please wait for the current preview to finish.");return;}
- const faces=EXPORT_VIEWS.filter(v=>v.id!=="overhead"&&hasViewContent(v.id));
+ const faces=EXPORT_VIEWS.filter(v=>hasViewContent(v.id));
  if(!faces.length){alert("Add a visible display stack before previewing.");return;}
  const select=$("storeFace");select.replaceChildren();
  for(const face of faces){select.add(new Option(face.title,face.id));}
@@ -2804,7 +3338,7 @@ let custom=false,active=null,working=false,normal=null,warp=null,redraw=0;
 const canvas=$('storeCanvas'),overlay=$('storeOverlay');
 const clamp=(a,min,max)=>Math.min(max,Math.max(min,a));
 const ranges={storeX:[0,100,.1],storeY:[0,100,.1],storeScale:[5,400,.1],turn:[-180,180,.5],skew:[-50,50,1],shade:[0,100,1],spread:[30,200,1]};
-const faces=['front','left','back','right','center'];
+const faces=EXPORT_VIEWS.map(v=>v.id);
 function defaults(){
  const w=active.image.naturalWidth,h=active.image.naturalHeight;
  const fit=storeLayer?.height?Math.min(100,Math.floor(100*w*.79*storeLayer.height/(h*.57*storeLayer.width))):100;
@@ -2904,17 +3438,32 @@ function fingers(){
  return b?{x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)}:a
 }
 function anchor(){
- origin=points.size&&active?{...fingers(),rect:canvas.getBoundingClientRect(),s:{...active.settings}}:null
+ const s=custom?active?.settings:Object.fromEntries(['storeX','storeY','storeScale'].map(k=>[k,+$(k).value]));
+ origin=points.size&&s?{...fingers(),rect:canvas.getBoundingClientRect(),s:{...s},custom}:null
 }
 canvas.addEventListener('pointerdown',e=>{
- if(!custom||!active||!storeLayer||working||storeBusy||e.button!==0||points.size>=2)return;
+ if((custom&&!active)||!storeLayer||working||storeBusy||e.button!==0||points.size>=2)return;
  e.preventDefault();points.set(e.pointerId,{x:e.clientX,y:e.clientY});anchor();
  try{canvas.setPointerCapture(e.pointerId)}catch{}
 });
 canvas.addEventListener('pointermove',e=>{
- if(!points.has(e.pointerId)||!origin||!active)return;
+ if(!points.has(e.pointerId)||!origin||custom!==origin.custom||(custom&&!active)||!storeLayer)return;
  points.set(e.pointerId,{x:e.clientX,y:e.clientY});
- const f=fingers(),{s,rect:r}=origin,t=active.settings;
+ const f=fingers(),{s,rect:r}=origin;
+ if(!custom){
+  const W=canvas.width,H=canvas.height;
+  const place=(scale,x,y)=>storePlacement(W,H,storeLayer.width,storeLayer.height,scale,x,y,storeActiveFace);
+  const old=place(s.storeScale,s.storeX,s.storeY);
+  $('storeScale').value=s.storeScale*(origin.d?f.d/origin.d:1);
+  const sc=+$('storeScale').value,zoom=sc/s.storeScale;
+  $('storeY').value=((f.y-r.top)+(s.storeY*r.height/100-origin.y+r.top)*zoom)*100/r.height;
+  const y=+$('storeY').value,left=place(sc,0,y),travel=place(sc,100,y).x-left.x;
+  const dest=(f.x-r.left)*W/r.width+(old.x-(origin.x-r.left)*W/r.width)*left.w/old.w;
+  $('storeX').value=travel>.1?(dest-left.x)*100/travel:s.storeX;
+  storePositionByFace[storeActiveFace]=+$('storeX').value;
+  drawStorePreview();return
+ }
+ const t=active.settings;
  t.storeScale=clamp(origin.d?Math.round(s.storeScale*f.d/origin.d*10)/10:s.storeScale,5,400);
  const z=t.storeScale/s.storeScale;
  t.storeX=clamp(s.storeX*z+100*((f.x-r.left)-(origin.x-r.left)*z)/r.width,0,100);
@@ -2922,7 +3471,7 @@ canvas.addEventListener('pointermove',e=>{
  changed()
 });
 for(const name of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(name,e=>{
- if(points.delete(e.pointerId)){anchor();if(!points.size)flush()}
+ if(points.delete(e.pointerId)){anchor();if(!points.size&&custom)flush()}
 });
 function decode(blob){
  return new Promise((resolve,reject)=>{
@@ -3346,7 +3895,7 @@ onFile('importFile',f=>manage(()=>importLibrary(f)));
 return {get custom(){return custom},get active(){return active},sync,controls,changeFace,draw,flush,close}
 
 })();
-new ResizeObserver(fitBuild).observe($("build").parentElement);
+new ResizeObserver(()=>requestAnimationFrame(fitBuild)).observe($("displayStage"));
 // Round once for a SKU across all front, back and mixed-depth placements.
 function caseTotals(rows){
  if(fixture)return shipTotals(rows);
@@ -3472,9 +4021,17 @@ function setView(view,title,btnId){
  // of the same display. A new target does not inherit selection from the other face.
  if(!fixture&&(view==="front"||view==="back"||view==="center")&&view!==editorSide){editorSide=view;selectedIndex=-1;resetTray();}
  currentView=view;$("viewTitle").textContent=title;
- ["frontBtn","centerBtn","leftBtn","rightBtn","backBtn"].forEach(id=>$(id).classList.toggle("active",id===btnId));
+ EXPORT_VIEWS.map(v=>v.btn).forEach(id=>$(id).classList.toggle("active",id===btnId));
  updateEditorLabels();selectedProduct=ps.value;syncButtons();render();
 }
+$('dimensions').onchange=()=>render();
+let elevationFrame;
+$('elevation').oninput=()=>{
+ $('degrees').value=$('elevation').value+'°';
+ cancelAnimationFrame(elevationFrame);
+ elevationFrame=requestAnimationFrame(()=>{if(currentView==='elevated')render()})
+};
+for(const v of EXPORT_VIEWS)if(spatial(v.id))$(v.btn).onclick=()=>setView(v.id,v.title,v.btn);
 $("frontBtn").onclick=()=>setView("front","Front side","frontBtn");
 $("centerBtn").onclick=()=>setView("center","Center only","centerBtn");
 $("leftBtn").onclick=()=>setView("left","Left side","leftBtn");
