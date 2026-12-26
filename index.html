@@ -250,6 +250,71 @@ body.shipping #centerBtn,body.shipping #swapFacesBtn,body.shipping .depthOpts,bo
  .workbar #shipEditBar button{padding:6px;font-size:11px}
 }
 #shipFoot{white-space:pre-line}
+.photoTop,.storeHeading,#photoTools,#photoNote,.nameTools,.backupTools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.photoTop,.storeHeading{justify-content:space-between}
+.photoTop{padding-bottom:6px}
+.photoTop h3,.personal h3{margin:0}
+.photoTop .segments{width:auto;max-width:100%}
+.photoTop .segments button{font-size:13px;white-space:nowrap;padding:8px 13px}
+#photoTools{margin:6px 0}
+#photoTools button,#photoAdjust button,.personal .action{font-size:13px;min-height:35px;padding:7px 12px}
+#saveLocation{margin-left:auto;color:var(--blue);border-color:#9abafa}
+#photoNote,#photoMessage,#localStatus,#saveStatus,#librarySpace,#savedInfo{font-size:12px;line-height:1.5;color:#526784;overflow-wrap:anywhere}
+#photoLabel{flex:1;min-width:120px}
+#photoNote{margin:8px 0}
+#photoMessage:not(:empty),.personal [role=status]:not(:empty){border-radius:6px;background:#fff1dc;color:#84380d;padding:8px;margin:7px 0}
+#sceneGrid{min-width:0}
+.customMode #sceneGrid{display:grid;grid-template-columns:minmax(0,1fr) 282px;align-items:center;gap:18px;margin:12px 0}
+.customMode #sceneGrid:has(#blankPhoto:not([hidden])){grid-template-columns:1fr}
+.customMode .store-scene{grid-column:1;grid-row:1;width:100%;max-width:none;min-width:0;background:#edf2f8;border:none;display:grid;place-items:center;min-height:140px}
+#blankPhoto{padding:45px 20px;text-align:center;font-size:14px;max-width:430px;line-height:1.55;color:#506580}
+#blankPhoto b{display:block;color:#1e3557;font-size:17px;margin:0 0 5px}
+.customMode #storeCanvas{max-width:100%;max-height:min(68dvh,760px);width:auto;height:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.customMode #storeCanvas:active{cursor:grabbing}
+.customMode .store-controls{grid-column:2;grid-row:1;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;gap:13px 14px}
+.customMode .store-controls label{display:block;font-weight:600;font-size:12px;line-height:1.5}
+.customMode .store-controls input[type=range]{display:block;margin:4px 0 0;height:23px}
+.customMode .store-controls output{float:right;color:#3155a5;font-weight:500;font-variant-numeric:tabular-nums}
+.customMode .store-controls label:first-child,.customMode .store-controls label:nth-child(2),#resetPhoto,.shadowLine{grid-column:1/-1}
+.customMode .store-controls select{display:block;background:#fff;width:100%;margin-top:5px}
+#photoAdjust{display:contents}
+#photoAdjust .shadowLine{display:flex;flex-direction:row;align-items:center;border-top:1px solid var(--line);padding-top:10px;gap:6px}
+#photoAdjust input[type=checkbox]{width:17px;height:17px;margin:0}
+#photoHint{margin:5px 0;font-size:12px;color:#54647b;line-height:1.5}
+#storeOverlay .store-actions{margin-top:6px;bottom:-22px}
+.personal{width:min(440px,94vw);max-height:90dvh;overflow:auto;padding:20px;border:1px solid var(--line);border-radius:14px;color:var(--ink);box-shadow:0 20px 64px #0003}
+.personal::backdrop{background:#11264777}
+.personal label{display:block;font-size:13px;font-weight:650;margin-top:14px}
+.personal select,.personal input:not([type=file]){display:block;width:100%;border-radius:7px;padding:9px 8px;background:white;border:1px solid #ced9e9;font-size:14px;font-weight:400;margin-top:5px}
+.personal p{font-size:13px;line-height:1.5;color:#53647b}
+.localNotice{background:#eef5ff;padding:10px 12px;border-radius:8px}
+#photoCard{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);margin-top:10px;padding-top:10px;font-size:14px;overflow-wrap:anywhere}
+#photoThumb{border-radius:6px;width:96px;height:65px;object-fit:contain;background:#eef3f7}
+.nameTools button,#discardPhoto{font-size:12px;border:none;background:transparent;color:var(--blue);padding:7px 2px;font-weight:600}
+.nameTools button:last-child{color:#a63539;margin-left:auto}
+#useLocation{width:100%;margin:8px 0}
+.backupTools{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.backupTools button{flex:1}
+#storeOverlay button:disabled,.personal button:disabled{cursor:default;opacity:.55}
+@media(max-width:760px){
+ #storeOverlay{padding:7px}
+ #storeOverlay .export-dialog{padding:12px;max-height:96dvh}
+ #storeOverlay .store-actions{bottom:-12px;gap:6px;justify-content:center}
+ #storeOverlay .store-actions button{font-size:12px;padding:7px;flex:1}
+ .customMode #sceneGrid{display:flex;flex-direction:column-reverse;gap:10px;margin:8px 0}
+ .customMode .store-controls{width:100%;gap:7px 13px}
+ .customMode .store-controls label:first-child,.customMode .store-controls label:nth-child(2){grid-column:auto}
+ .customMode #storeCanvas{max-height:46dvh}
+ .photoTop h3{font-size:16px}
+ .photoTop .segments{width:100%}
+ .photoTop .segments button{font-size:12px;padding:7px 5px;flex:1 1 auto}
+ #photoTools{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #photoTools button{width:100%;font-size:12px;padding:6px}
+ #storeOverlay select,.personal select,.personal input:not([type=file]){font-size:16px}
+ .personal{padding:14px}
+ .nameTools button,#discardPhoto{min-height:36px}
+}
+
 </style></head>
 <body><header class="top"><div class="brand"><span class="globe"></span><b>Display Builder</b></div><div class="tools"><button id="libraryBtn" title="Display Library" aria-label="Display Library"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6V4h7l2 3h9v13H3Z"/></svg>Display Library</button><button id="storePreviewBtn" title="Store Preview" aria-label="Store Preview"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 17l6-6 5 5 3-3 4 4 M15 8h1"/></svg>Store Preview</button><button id="exportBtn" title="Preview Display" aria-label="Preview Display"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 14v7h16v-7"/></svg>Preview Display</button></div></header><div class="app">
 <aside class="left"><h2>Products</h2><div class="catalog-tabs"><button type="button" id="sodaTab" class="catalog-tab active" aria-pressed="true">CSD</button><button type="button" id="gatoradeTab" class="catalog-tab" aria-pressed="false">Isotonic</button><button type="button" class="catalog-tab" id="teaTab" aria-pressed="false">Tea</button><button class="catalog-tab" id="energyTab" type="button" aria-pressed="false">Energy</button><button class="catalog-tab" id="modernTab" type="button" aria-pressed="false">Modern Soda</button></div><div class="segments" id="isotonicBrands" role="group" aria-label="Isotonic brand" hidden></div><div class="segments" id="sizes" role="group" aria-label="Package size"></div><input type="hidden" id="packageType" value="12"><label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6"/></svg><input type="search" id="search" placeholder="Search products" aria-label="Search products"></label><div id="noResults" hidden>No matching products</div><div id="products" class="soda-list"></div></aside>
@@ -317,17 +382,83 @@ body.shipping #centerBtn,body.shipping #swapFacesBtn,body.shipping .depthOpts,bo
 </aside><div id="mobileScrim" class="mobile-scrim"></div></div>
 <div id="exportOverlay" class="export-overlay" hidden style="display:none" role="dialog" aria-modal="true" aria-label="Preview display image"><div class="export-dialog"><h3>Preview display</h3><p style="font-size:13px;color:#555">Select the views to include. The preview updates automatically. Overhead shows 24-packs and branded shipper footprints. Arrows point toward the open fronts.</p><div id="exportChoices"></div><div id="exportStatus" class="export-status" aria-live="polite"></div><div id="exportPreviewWrap" class="export-preview-wrap"><img id="exportPreviewImage" alt="Preview of the combined display views" hidden></div><div class="export-actions"><button id="exportZoom" type="button">Zoom in</button><button id="exportCopy" type="button" disabled>Copy image</button><button id="exportShare" type="button" hidden disabled>Share / Save</button><button id="exportCancel" type="button">Close Preview</button><button id="exportDownload" class="primary" type="button" disabled>Save PNG</button></div></div></div>
 <div id="storeOverlay" class="export-overlay store-overlay" hidden role="dialog" aria-modal="true" aria-label="Store preview"><div class="export-dialog">
-<h3>Store preview</h3>
+<div class="photoTop">
+ <h3>Store Preview</h3>
+ <div class="segments" role="group" aria-label="Background">
+  <button id="builtIn" class="active" aria-pressed="true">Built-in aisle</button>
+  <button id="customStore" aria-pressed="false">Custom Store Photo</button>
+ </div>
+</div>
+<div id="photoTools" hidden>
+ <button class="action" id="takePhoto">Take photo</button>
+ <button class="action" id="choosePhoto">Choose photo</button>
+ <button class="action" id="myStores">My Stores</button>
+ <input id="photoCamera" type="file" accept="image/*" capture="environment" hidden>
+ <input id="photoFile" type="file" accept="image/*" hidden>
+ <button class="action" id="saveLocation">Save to My Stores</button>
+</div>
+<div id="photoNote" hidden><span id="photoLabel"></span><button id="discardPhoto">Remove from preview</button></div>
+<div id="photoMessage" role="status" hidden></div>
+<div id="sceneGrid">
+
 <div class="store-controls">
 <label>Display view<select id="storeFace"></select></label>
 <label>Display size <output id="storeScaleValue">100%</output><input id="storeScale" type="range" min="50" max="160" value="100" step="5"></label>
-<label>Horizontal position<input id="storeX" type="range" min="0" max="100" value="50"></label>
-<label>Floor position<input id="storeY" type="range" min="70" max="94" value="87"></label>
+<label><span id="horizontalText">Horizontal position</span><output hidden id="storeXValue"></output><input id="storeX" type="range" min="0" max="100" value="50"></label>
+<label><span id="floorText">Floor position</span><output hidden id="storeYValue"></output><input id="storeY" type="range" min="70" max="94" value="87"></label>
+<div id="photoAdjust" hidden>
+ <label>Rotation <output id="turnValue"></output><input id="turn" type="range" min="-180" max="180" step=".5" value="0"></label>
+ <label>Perspective <output id="skewValue"></output><input id="skew" type="range" min="-50" max="50" value="0"></label>
+ <label class="shadowLine"><input id="ground" type="checkbox" checked> Ground shadow</label>
+ <label>Strength <output id="shadeValue"></output><input id="shade" type="range" min="0" max="100" value="35"></label>
+ <label>Spread <output id="spreadValue"></output><input id="spread" type="range" min="30" max="200" value="100"></label>
+ <button id="resetPhoto" class="action">Reset positioning</button>
 </div>
-<div class="store-scene"><canvas id="storeCanvas" width="1672" height="941" aria-label="Your built display composited onto a Kroger-style supermarket aisle"></canvas></div>
+</div>
+<div class="store-scene"><div id="blankPhoto" hidden><b>Preview a display in your store</b>Take or choose a photo, or open My Stores. New photos are temporary until you save them. Photos stay on this device.</div><canvas id="storeCanvas" width="1672" height="941" aria-label="Display over the selected store background"></canvas></div></div>
+<p id="photoHint" hidden>Drag the display or pinch to resize. Saved locations remember changes automatically. Clearing website data can erase My Stores. Export a backup from My Stores.</p>
 <div id="storeStatus" class="store-status" aria-live="polite"></div>
 <div class="export-actions store-actions"><button id="storeCopy" type="button" disabled>Copy Image</button><button id="storeClose" type="button">Close</button><button id="storeSave" class="primary" type="button" disabled>Save PNG</button></div>
 </div></div>
+<dialog id="storesDialog" class="personal" aria-labelledby="storesTitle">
+ <div class="storeHeading"><h3 id="storesTitle">My Stores</h3><button class="action" id="closeStores">Close</button></div>
+ <p class="localNotice">Photos stay in this browser on this device. Clearing website data can erase them. Export a backup to keep a copy.</p>
+ <div id="savedFields">
+  <label for="storeList">Store</label>
+  <select id="storeList"></select>
+  <div class="nameTools"><button id="renameStore">Rename store</button><button id="removeStore">Delete store</button></div>
+  <label for="locationList">Display location</label>
+  <select id="locationList"></select>
+  <div class="nameTools"><button id="renameLocation">Rename location</button><button id="removeLocation">Delete location</button></div>
+  <div id="photoCard">
+   <img id="photoThumb" alt="Saved location">
+   <div><b id="savedName"></b><div id="savedInfo"></div></div>
+  </div>
+  <div class="nameTools"><button id="renamePhoto">Rename photo</button><button id="replacePhoto">Replace photo</button><button id="removePhoto">Delete photo</button></div>
+  <button class="action primary" id="useLocation">Use this location</button>
+ </div>
+ <p id="noStores">Choose or take a photo, then select Save to My Stores to create your first location.</p>
+ <div class="backupTools">
+  <button class="action" id="exportStores">Export Store Library</button>
+  <button class="action" id="importStores">Import Store Library</button>
+  <input id="importFile" type="file" hidden>
+  <input id="replaceFile" type="file" accept="image/*" hidden>
+ </div>
+ <p id="librarySpace"></p><div id="localStatus" role="status"></div>
+</dialog>
+<dialog id="locationDialog" class="personal" aria-labelledby="locationTitle">
+ <h3 id="locationTitle">Save to My Stores</h3>
+ <p class="localNotice">Saved only in this browser. Clearing website data can erase photos. Use Export Store Library to keep a backup.</p>
+ <form id="saveForm">
+  <label for="saveStore">Store</label><select id="saveStore"></select>
+  <label id="storeNameRow">New store name<input id="storeName" maxlength="80" placeholder="Store name"></label>
+  <label for="saveSpot">Display location</label><select id="saveSpot"></select>
+  <label id="spotNameRow">New location name<input id="spotName" maxlength="80" placeholder="Main aisle"></label>
+  <label>Photo name<input id="photoName" required maxlength="80" placeholder="Photo name"></label>
+  <div id="saveStatus" role="status"></div>
+  <div class="export-actions"><button type="button" id="cancelSave">Cancel</button><button id="commitSave" class="primary" type="submit">Save photo</button></div>
+ </form>
+</dialog>
 <dialog id="shipDialog" aria-labelledby="shipAddTitle">
  <h3 id="shipAddTitle">Add shipper</h3>
  <div class="field"><label for="shipSource">Start with</label><select id="shipSource"></select></div>
@@ -2594,6 +2725,7 @@ function storePlacement(sceneW,sceneH,layerW,layerH,scale,xPos,yPos,view="right"
  return {x:leftEdge+(usable-w)*Math.max(0,Math.min(1,xPos/100)),y:floor-h,w,h,floor};
 }
 function drawStorePreview(){
+ if(localPhoto.custom)return localPhoto.draw();
  const scale=+$("storeScale").value;$("storeScaleValue").textContent=scale+"%";
  if(!storeBackground)return;
  const canvas=$("storeCanvas"),ctx=canvas.getContext("2d");
@@ -2610,11 +2742,11 @@ function drawStorePreview(){
 async function captureStoreFace(){
  if(storeBusy||$("storeOverlay").hidden)return;
  if(previewBusy){$("storeStatus").textContent="Please wait for the existing display preview to finish.";return;}
- storeBusy=true;storeLayer=null;storeBackground=null;storeActiveFace=$("storeFace").value;$("storeX").value=storePositionByFace[storeActiveFace]??50;$("storeCopy").disabled=$("storeSave").disabled=true;$("storeFace").disabled=true;$("storeClose").disabled=true;
+ storeBusy=true;storeLayer=null;storeBackground=null;storeActiveFace=$("storeFace").value;if(!localPhoto.custom)$("storeX").value=storePositionByFace[storeActiveFace]??50;$("storeCopy").disabled=$("storeSave").disabled=true;$("storeFace").disabled=true;$("storeClose").disabled=true;
  $("storeStatus").textContent="Rendering your display in the aisle…";
  const previousView=currentView,previousIndex=selectedIndex;
  try{
-  storeBackground=await loadStoreBackground(storeActiveFace);drawStorePreview();
+  if(!localPhoto.custom){storeBackground=await loadStoreBackground(storeActiveFace);drawStorePreview()}
   // Reuse the same original-artwork capture as the multi-view preview, keeping
   // the image transparent until it is placed over the store photo.
   storeLayer=await exportCaptureView(storeActiveFace);
@@ -2628,7 +2760,7 @@ async function captureStoreFace(){
   // Capturing a camera view must not change the user's active editor face,
   // selection, stack settings, or visible canvas after the preview closes.
   currentView=previousView;selectedIndex=previousIndex;render();storeBusy=false;
-  $("storeClose").disabled=false;$("storeFace").disabled=false;
+  $("storeClose").disabled=false;$("storeFace").disabled=false;localPhoto.sync();
  }
 }
 $("storePreviewBtn").onclick=()=>{
@@ -2638,15 +2770,17 @@ $("storePreviewBtn").onclick=()=>{
  if(!faces.length){alert("Add a visible display stack before previewing.");return;}
  const select=$("storeFace");select.replaceChildren();
  for(const face of faces){select.add(new Option(face.title,face.id));}
- select.value=faces.some(f=>f.id===currentView)?currentView:faces[0].id;
+ const preferred=localPhoto.custom&&localPhoto.active?localPhoto.active.settings.face:currentView;
+ select.value=faces.some(f=>f.id===preferred)?preferred:faces.some(f=>f.id===currentView)?currentView:faces[0].id;
  $("storeOverlay").hidden=false;captureStoreFace();
 };
-$("storeFace").onchange=captureStoreFace;
-["storeScale","storeY"].forEach(id=>$(id).oninput=drawStorePreview);
-$("storeX").oninput=()=>{storePositionByFace[storeActiveFace]=+$("storeX").value;drawStorePreview();};
-$("storeClose").onclick=()=>{if(!storeBusy)$("storeOverlay").hidden=true;};
+$("storeFace").onchange=()=>{localPhoto.changeFace();captureStoreFace()};
+["storeScale","storeY"].forEach(id=>$(id).oninput=()=>localPhoto.custom?localPhoto.controls():drawStorePreview());
+$("storeX").oninput=()=>{if(localPhoto.custom)return localPhoto.controls();storePositionByFace[storeActiveFace]=+$("storeX").value;drawStorePreview();};
+$("storeClose").onclick=()=>{if(!storeBusy){localPhoto.close();$("storeOverlay").hidden=true;}};
 $("storeCopy").onclick=async()=>{
  if(storeBusy||!storeLayer)return;
+ if(localPhoto.custom)localPhoto.draw();
  const status=$("storeStatus");
  try{
   if(!navigator.clipboard?.write||!window.ClipboardItem)throw Error("Clipboard unavailable");
@@ -2657,11 +2791,561 @@ $("storeCopy").onclick=async()=>{
 };
 $("storeSave").onclick=()=>{
  if(storeBusy||!storeLayer)return;
+ if(localPhoto.custom)localPhoto.draw();
  $("storeCanvas").toBlob(blob=>{
   if(!blob){$("storeStatus").textContent="Unable to save the preview image.";return;}
   const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="store-display-preview.png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
  },"image/png");
 };
+
+const localPhoto=(()=>{
+// The input File is decoded locally and released. Only a compressed copy can enter My Stores.
+let custom=false,active=null,working=false,normal=null,warp=null,redraw=0;
+const canvas=$('storeCanvas'),overlay=$('storeOverlay');
+const clamp=(a,min,max)=>Math.min(max,Math.max(min,a));
+const ranges={storeX:[0,100,.1],storeY:[0,100,.1],storeScale:[5,400,.1],turn:[-180,180,.5],skew:[-50,50,1],shade:[0,100,1],spread:[30,200,1]};
+const faces=['front','left','back','right','center'];
+function defaults(){
+ const w=active.image.naturalWidth,h=active.image.naturalHeight;
+ const fit=storeLayer?.height?Math.min(100,Math.floor(100*w*.79*storeLayer.height/(h*.57*storeLayer.width))):100;
+ return {face:$('storeFace').value||'front',storeX:50,storeY:83,storeScale:Math.max(5,fit),turn:0,skew:0,ground:true,shade:35,spread:100}
+}
+function validSettings(s){
+ return s&&faces.includes(s.face)&&typeof s.ground==='boolean'&&Object.entries(ranges).every(([k,[a,b]])=>Number.isFinite(s[k])&&s[k]>=a&&s[k]<=b)
+}
+function message(t=''){$('photoMessage').textContent=t}
+function sync(){
+ const ready=!!active,blocked=working||storeBusy,photoMode=custom&&ready;
+ overlay.classList.toggle('customMode',custom);
+ for(const id of ['photoTools','photoMessage','photoAdjust'])$(id).hidden=!custom;
+ for(const id of ['photoNote','photoHint','storeXValue','storeYValue'])$(id).hidden=!photoMode;
+ $('blankPhoto').hidden=!custom||ready;canvas.hidden=custom&&!ready;
+ overlay.querySelector('.store-controls').hidden=custom&&!ready;
+ $('floorText').textContent=custom?'Vertical':'Floor position';
+ $('horizontalText').textContent=custom?'Horizontal':'Horizontal position';
+ for(const id of ['customStore','builtIn']){
+  const selected=custom===(id==='customStore');
+  $(id).classList.toggle('active',selected);$(id).setAttribute('aria-pressed',String(selected));
+ }
+ for(const id of ['takePhoto','choosePhoto','myStores','customStore','builtIn','discardPhoto','storeFace','storeClose'])$(id).disabled=blocked;
+ $('saveLocation').disabled=blocked||!ready;
+ $('saveLocation').textContent=active?.id?'Save a copy':'Save to My Stores';
+ $('storeCopy').disabled=$('storeSave').disabled=blocked||!storeLayer||(custom?!ready:!storeBackground);
+ if(photoMode){
+  const r=spots.find(x=>x.id===active.id);
+  $('photoLabel').textContent=r?storeTitle(r.storeId)+' / '+r.name+' · '+r.photoName:'Temporary · '+active.name+' · Not saved';
+ }
+}
+function showValues(){
+ const s=active.settings;
+ for(const k in ranges){
+  $(k).value=s[k];$(k+'Value').textContent=Number(s[k].toFixed(1))+(k==='turn'?'°':'%')
+ }
+ $('ground').checked=s.ground;$('shade').disabled=$('spread').disabled=!s.ground
+}
+function controls(){
+ if(!active)return;
+ for(const k in ranges)active.settings[k]=+$(k).value;
+ active.settings.ground=$('ground').checked;
+ changed()
+}
+function changeFace(){
+ if(custom&&active){active.settings.face=$('storeFace').value;scheduleSave()}
+}
+function changed(){
+ showValues();scheduleSave();
+ if(!redraw)redraw=requestAnimationFrame(()=>{redraw=0;if(custom)draw()})
+}
+function releaseWarp(){if(warp){warp.c.width=warp.c.height=1;warp=null}}
+// A plane turned about its vertical center. Resample full opaque/transparent columns
+// at integer destination boundaries so there are no triangle seams in the product artwork.
+function projected(k){
+ if(!k){releaseWarp();return storeLayer}
+ if(warp?.src===storeLayer&&warp.k===k)return warp.c;
+ releaseWarp();
+ const c=document.createElement('canvas'),sw=storeLayer.width,sh=storeLayer.height;
+ const q=Math.min(1,2600/sw,2600/(sh*(1+Math.abs(k))),Math.sqrt(4800000/(sw*sh)));
+ c.width=Math.max(1,Math.round(sw*q));c.height=Math.max(1,Math.ceil(sh*q*(1+Math.abs(k))));
+ const g=c.getContext('2d');if(!g)throw Error('Not enough memory to adjust perspective.');
+ for(let i=0;i<c.width;i++){
+  const x=2*i/c.width-1,x2=2*(i+1)/c.width-1;
+  const u=sw*.5*(1+(x+k)/(1+k*x)),end=sw*.5*(1+(x2+k)/(1+k*x2));
+  const h=sh*q*(1+k*(x+x2)/2);
+  g.drawImage(storeLayer,u,0,end-u,sh,i,(c.height-h)/2,1,h)
+ }
+ warp={src:storeLayer,k,c};return c
+}
+function draw(){
+ if(!custom||!active)return;
+ const {image,settings:s}=active,w=image.naturalWidth,h=image.naturalHeight;
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+ const g=canvas.getContext('2d');if(!g){message('Not enough memory. Close other previews and try again.');return}
+ g.drawImage(image,0,0,w,h);
+ if(!storeLayer)return;
+ const k=s.skew/100,H=h*.57*s.storeScale/100,W=H*storeLayer.width/storeLayer.height;
+ let source;
+ try{source=projected(k)}catch(e){message(e.message+' Reset positioning to continue.');$('storeSave').disabled=$('storeCopy').disabled=true;return}
+ if(!working&&!storeBusy)$('storeSave').disabled=$('storeCopy').disabled=false;
+ g.save();g.translate(w*s.storeX/100,h*s.storeY/100);g.rotate(s.turn*Math.PI/180);
+ if(s.ground&&s.shade){
+  g.save();g.transform(1,H*k/W,0,1,0,0);
+  g.scale(W*.64*s.spread/100,Math.max(2,Math.min(H*.064,W*.16))*s.spread/100);
+  const grad=g.createRadialGradient(0,0,0,0,0,1);
+  grad.addColorStop(0,'rgba(0,0,0,'+s.shade/100+')');grad.addColorStop(.60,'rgba(0,0,0,'+s.shade/172+')');grad.addColorStop(1,'rgba(0,0,0,0)');
+  g.fillStyle=grad;g.fillRect(-1,-1,2,2);g.restore()
+ }
+ g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+ const hh=H*(1+Math.abs(k));g.drawImage(source,-W/2,-(H+hh)/2,W,hh);g.restore()
+}
+const points=new Map();
+let origin;
+function fingers(){
+ const [a,b]=points.values();
+ return b?{x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)}:a
+}
+function anchor(){
+ origin=points.size&&active?{...fingers(),rect:canvas.getBoundingClientRect(),s:{...active.settings}}:null
+}
+canvas.addEventListener('pointerdown',e=>{
+ if(!custom||!active||!storeLayer||working||storeBusy||e.button!==0||points.size>=2)return;
+ e.preventDefault();points.set(e.pointerId,{x:e.clientX,y:e.clientY});anchor();
+ try{canvas.setPointerCapture(e.pointerId)}catch{}
+});
+canvas.addEventListener('pointermove',e=>{
+ if(!points.has(e.pointerId)||!origin||!active)return;
+ points.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ const f=fingers(),{s,rect:r}=origin,t=active.settings;
+ t.storeScale=clamp(origin.d?Math.round(s.storeScale*f.d/origin.d*10)/10:s.storeScale,5,400);
+ const z=t.storeScale/s.storeScale;
+ t.storeX=clamp(s.storeX*z+100*((f.x-r.left)-(origin.x-r.left)*z)/r.width,0,100);
+ t.storeY=clamp(s.storeY*z+100*((f.y-r.top)-(origin.y-r.top)*z)/r.height,0,100);
+ changed()
+});
+for(const name of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(name,e=>{
+ if(points.delete(e.pointerId)){anchor();if(!points.size)flush()}
+});
+function decode(blob){
+ return new Promise((resolve,reject)=>{
+  const url=URL.createObjectURL(blob),img=new Image();
+  img.onload=()=>{URL.revokeObjectURL(url);resolve(img)};
+  img.onerror=()=>{URL.revokeObjectURL(url);reject(Error('This photo could not be read. Try a JPEG or PNG.'))};
+  img.src=url
+ })
+}
+async function compress(file){
+ if(file.size>65*1024*1024)throw Error('Photo exceeds 65 MB. Choose a smaller copy.');
+ const b=new Uint8Array(await file.slice(0,32).arrayBuffer());
+ const magic=(at,word)=>word.split('').every((c,i)=>c.charCodeAt(0)===b[i+at]);
+ if(!(b[0]===255&&b[1]===216||b[0]===137&&magic(1,'PNG')||magic(0,'GIF8')||magic(8,'WEBP')||magic(4,'ftyp')||magic(0,'BM')))throw Error('Choose a supported photo such as JPEG, HEIC or PNG.');
+ const image=await decode(file),w=image.naturalWidth,h=image.naturalHeight;
+ const scale=Math.min(1,2400/Math.max(w,h),Math.sqrt(4500000/(w*h)));
+ const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*scale));c.height=Math.max(1,Math.round(h*scale));
+ try{
+  const g=c.getContext('2d');if(!g)throw Error('Insufficient memory. Try a smaller photo.');
+  g.fillStyle='white';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.drawImage(image,0,0,c.width,c.height);
+  const jpeg=q=>new Promise(resolve=>c.toBlob(resolve,'image/jpeg',q));
+  let blob=await jpeg(.89);
+  if(blob&&blob.size>file.size&&file.type==='image/jpeg')blob=await jpeg(.84)||blob;
+  if(!blob)throw Error('Could not compress this photo. Try a smaller photo.');
+  return {blob,width:c.width,height:c.height}
+ }finally{c.width=c.height=1;image.removeAttribute('src')}
+}
+async function activate(blob,name,id=null,settings=null,token=null){
+ const image=await decode(blob);
+ await flush();
+ active={image,blob,name,id,token,settings:settings?{...settings}:null};
+ if(!settings)active.settings=defaults();
+ const face=active.settings.face;
+ sync();showValues();
+ if(face!==storeActiveFace&&[...$('storeFace').options].some(o=>o.value===face)){
+  $('storeFace').value=face;await captureStoreFace()
+ }else draw()
+}
+async function mode(on){
+ if(on===custom||working||storeBusy)return;
+ await flush();
+ if(on){
+  normal={};for(const [k,[min,max,step]] of Object.entries(ranges)){
+   const el=$(k);normal[k]={min:el.min,max:el.max,step:el.step,value:el.value};Object.assign(el,{min,max,step})
+  }
+ }else{
+  releaseWarp();for(const k in normal)Object.assign($(k),normal[k]);
+  $('storeX').value=storePositionByFace[$('storeFace').value]??50
+ }
+ custom=on;sync();if(custom&&active)showValues();
+ if(!custom)await captureStoreFace();
+ else if(active&&active.settings.face!==storeActiveFace&&[...$('storeFace').options].some(o=>o.value===active.settings.face)){
+  $('storeFace').value=active.settings.face;await captureStoreFace()
+ }else if(storeLayer){$('storeStatus').textContent='';draw()}else await captureStoreFace()
+}
+
+// Keep image bytes separate from small, frequently edited placement records.
+let stores=[],spots=[],connection=null,dirty=null,timer=0,pending=Promise.resolve();
+const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+const storeTitle=id=>stores.find(r=>r.id===id)?.name||'My Stores';
+const selectedSpot=()=>spots.find(r=>r.id===$('locationList').value);
+const formatSize=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.ceil(n/1024)+' KB';
+function openDB(){
+ if(connection)return Promise.resolve(connection);
+ return new Promise((resolve,reject)=>{
+  if(!window.indexedDB)return reject(Error('Local storage unavailable. You can still use a temporary photo.'));
+  const req=indexedDB.open('DisplayBuilder.MyStores',1);
+  req.onupgradeneeded=()=>{
+   for(const name of ['stores','places'])req.result.createObjectStore(name,{keyPath:'id'});
+   req.result.createObjectStore('photos')
+  };
+  req.onerror=()=>reject(req.error);
+  req.onblocked=()=>reject(Error('Close other Display Builder tabs and try again.'));
+  req.onsuccess=()=>{
+   const db=req.result;connection=db;
+   db.onversionchange=()=>{db.close();connection=null};db.onclose=()=>{connection=null};
+   resolve(db)
+  }
+ })
+}
+async function transaction(names,mode,fn){
+ const db=await openDB();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction(names,mode);
+  const table=name=>tx.objectStore(name);
+  let output,reason;
+  tx.oncomplete=()=>resolve(output?.result);
+  tx.onabort=()=>reject(reason||tx.error||Error('Storage change canceled.'));
+  try{output=fn(table,err=>{reason=err;tx.abort()})}
+  catch(err){reason=err;tx.abort()}
+ })
+}
+const write=fn=>transaction(['stores','places','photos'],'readwrite',fn);
+const readAll=name=>transaction([name],'readonly',t=>t(name).getAll());
+async function fetchPhoto(row){
+ const bytes=await transaction(['photos'],'readonly',t=>t('photos').get(row.token));
+ if(!bytes||bytes.byteLength!==row.bytes)throw Error('Saved photo unavailable. Replace it or import a backup.');
+ return new Blob([bytes],{type:'image/jpeg'})
+}
+async function refresh(){
+ [stores,spots]=await Promise.all([readAll('stores'),readAll('places')]);
+ const compare=(a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true});
+ stores.sort(compare);spots.sort(compare)
+}
+function explain(e){
+ if(e.name==='QuotaExceededError')return 'Device storage is full. Export a backup and free space before retrying. You can still preview temporary photos.';
+ if(['SecurityError','InvalidStateError','UnknownError','NotAllowedError'].includes(e.name))return 'Local storage is unavailable. Check browser permissions or private browsing. Temporary preview still works.';
+ return e.message||'Could not complete this change. Your source photo is unchanged.'
+}
+async function task(fn,where='photoMessage'){
+ if(working||storeBusy)return;
+ working=true;sync();$(where).textContent='';
+ try{await fn()}catch(e){$(where).textContent=explain(e)}
+ finally{working=false;sync()}
+}
+function scheduleSave(){
+ if(!active?.id)return;
+ dirty=active;clearTimeout(timer);timer=setTimeout(flush,260)
+}
+function flush(){
+ clearTimeout(timer);
+ if(!dirty)return pending;
+ const current=dirty,{id,token}=current,settings={...current.settings};
+ dirty=null;
+ pending=pending.then(async()=>{
+  await transaction(['places'],'readwrite',(t,abort)=>{
+   const table=t('places'),req=table.get(id);
+   req.onsuccess=()=>{
+    const r=req.result;
+    if(!r||r.token!==token)return abort(Error('Location changed in another tab. Save this photo as a new copy.'));
+    r.settings=settings;table.put(r)
+   }
+  });
+  const r=spots.find(x=>x.id===id);if(r)r.settings=settings
+ }).catch(e=>{
+  message('Position not saved. '+explain(e));
+  if(current===active&&!dirty)dirty=current
+ });
+ return pending
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+window.addEventListener('pagehide',flush);
+function nameOf(s){
+ const name=s?.trim().slice(0,80);
+ if(!name)throw Error('Enter a name first.');
+ return name
+}
+function unique(name,rows,skip){
+ if(rows.some(r=>r.id!==skip&&r.name.toLowerCase()===name.toLowerCase()))throw Error('This name is already in use. Choose an existing entry or enter a different name.')
+}
+function chooseList(id,rows,current,empty){
+ const list=rows.map(r=>[r.id,r.name]);if(empty)list.unshift(['',empty]);
+ optList($(id),list,rows.some(r=>r.id===current)?current:list[0]?.[0]||'')
+}
+const byStore=id=>spots.filter(r=>r.storeId===id);
+function close(){
+ flush();releaseWarp();points.clear();anchor();
+ if(custom){
+  // Free large compositing surfaces while the user is editing in the builder.
+  canvas.width=canvas.height=1;storeLayer=null;storeBackground=null
+ }
+}
+function forget(){
+ clearTimeout(timer);dirty=null;active=null;points.clear();anchor();releaseWarp();
+ canvas.width=canvas.height=1;sync()
+}
+
+function saveStoreOptions(){
+ const id=$('saveStore').value;
+ $('storeNameRow').hidden=!!id;$('storeName').required=!id;
+ chooseList('saveSpot',byStore(id),'','New location');
+ $('saveSpot').disabled=!id;saveSpotOptions()
+}
+function saveSpotOptions(){
+ const id=$('saveSpot').value;
+ $('spotNameRow').hidden=!!id;$('spotName').required=!id;
+ $('commitSave').textContent=id&&spots.find(r=>r.id===id)?.token?'Replace photo':'Save photo'
+}
+function openSave(){
+ task(async()=>{
+  await flush();await refresh();
+  const current=spots.find(r=>r.id===active.id);
+  chooseList('saveStore',stores,current?.storeId||'','New store');
+  $('storeName').value=$('spotName').value='';$('photoName').value=active.name;
+  saveStoreOptions();$('saveStatus').textContent='';$('locationDialog').showModal()
+ })
+}
+async function commit(){
+ const storeId=$('saveStore').value,spotId=$('saveSpot').value;
+ const store=stores.find(r=>r.id===storeId)||{id:uid(),name:nameOf($('storeName').value)};
+ if(!storeId)unique(store.name,stores);
+ const old=spots.find(r=>r.id===spotId);
+ const name=old?.name||nameOf($('spotName').value);
+ if(!old)unique(name,byStore(store.id));
+ const photoName=nameOf($('photoName').value);
+ if(old?.token&&!confirm('Replace the saved photo and positioning at '+old.name+'?'))return;
+ const {image,blob,settings}=active;
+ const r={id:old?.id||uid(),storeId:store.id,name,photoName,settings:{...settings},token:uid(),width:image.naturalWidth,height:image.naturalHeight,bytes:blob.size};
+ const bytes=await blob.arrayBuffer();await flush();
+ await write(t=>{
+  if(!storeId)t('stores').add(store);
+  if(old?.token)t('photos').delete(old.token);
+  t('photos').add(bytes,r.token);t('places').put(r)
+ });
+ if(!storeId)stores.push(store);
+ spots=spots.filter(x=>x.id!==r.id);spots.push(r);
+ dirty=null;active.id=r.id;active.token=r.token;active.name=photoName;
+ $('locationDialog').close();message();$('storeStatus').textContent='Saved on this device. Position changes will save automatically.'
+}
+let previewURL=null,thumbSeq=0;
+function clearThumb(){
+ thumbSeq++;
+ $('photoThumb').removeAttribute('src');
+ if(previewURL)URL.revokeObjectURL(previewURL);
+ previewURL=null
+}
+async function thumbnail(){
+ clearThumb();const seq=thumbSeq,r=selectedSpot(),has=!!r?.token;
+ $('savedName').textContent=r?.photoName||'No photo saved';
+ $('savedInfo').textContent=has?r.width+' × '+r.height+' · '+formatSize(r.bytes):'Add a photo to use this location.';
+ $('photoThumb').hidden=!has;$('useLocation').disabled=$('renamePhoto').disabled=$('removePhoto').disabled=!has;
+ $('replacePhoto').textContent=has?'Replace photo':'Add photo';
+ $('replacePhoto').disabled=$('renameLocation').disabled=$('removeLocation').disabled=!r;
+ if(!has)return;
+ try{
+  const blob=await fetchPhoto(r);if(seq!==thumbSeq)return;
+  $('photoThumb').src=previewURL=URL.createObjectURL(blob)
+ }catch(e){if(seq===thumbSeq)$('localStatus').textContent=explain(e)}
+}
+function listLocations(id){
+ chooseList('locationList',byStore($('storeList').value),id);thumbnail()
+}
+async function library(store,location){
+ await refresh();
+ $('savedFields').hidden=!stores.length;$('noStores').hidden=!!stores.length;
+ $('exportStores').disabled=!stores.length;
+ $('librarySpace').textContent=stores.length+' stores · '+spots.length+' locations · '+formatSize(spots.reduce((a,b)=>a+(b.bytes||0),0))+' of photos';
+ chooseList('storeList',stores,store);listLocations(location)
+}
+function openLibrary(){
+ task(async()=>{
+  await flush();
+  const r=spots.find(x=>x.id===active?.id);
+  await library(r?.storeId||$('storeList').value,r?.id||$('locationList').value);$('localStatus').textContent='';
+  $('storesDialog').showModal()
+ })
+}
+const manage=fn=>task(fn,'localStatus');
+function rename(kind){
+ manage(async()=>{
+  const sid=$('storeList').value,r=selectedSpot(),store=kind==='store';
+  const row=store?stores.find(x=>x.id===sid):r,key=kind==='photo'?'photoName':'name';
+  const val=prompt('Rename '+kind,row[key]);if(val===null)return;
+  const next=nameOf(val);
+  if(kind!=='photo')unique(next,store?stores:byStore(sid),row.id);
+  await flush();await write(t=>t(store?'stores':'places').put({...row,[key]:next}));
+  if(kind==='photo'&&active?.id===r.id)active.name=next;
+  await library(sid,r?.id)
+ })
+}
+function remove(kind){
+ manage(async()=>{
+  const sid=$('storeList').value,r=selectedSpot(),all=kind==='store',rows=all?byStore(sid):[r];
+  const title=all?storeTitle(sid)+' and all its locations':kind==='location'?r.name+' and its photo':'only the photo at '+r.name+' and its placement settings';
+  if(!confirm('Delete '+title+' from this device?'))return;
+  await flush();await write(t=>{
+   for(const row of rows){
+    if(row.token)t('photos').delete(row.token);
+    if(kind==='photo')t('places').put({id:row.id,storeId:sid,name:row.name});
+    else t('places').delete(row.id)
+   }
+   if(all)t('stores').delete(sid)
+  });
+  if(rows.some(x=>x.id===active?.id))forget();
+  await library(sid,r?.id);$('localStatus').textContent='Deleted from My Stores.'
+ })
+}
+async function replace(file){
+ const r=selectedSpot();if(!r)return;
+ if(r.token&&!confirm('Replace the photo at '+r.name+'? Its positioning will be kept.'))return;
+ const {blob,width,height}=await compress(file),bytes=await blob.arrayBuffer();
+ await flush();
+ const next={...r,token:uid(),width,height,bytes:blob.size,photoName:fileLabel(file),settings:r.settings||null};
+ if(!next.settings){
+  next.settings={face:$('storeFace').value,storeScale:100,storeX:50,storeY:83,turn:0,skew:0,ground:true,shade:35,spread:100}
+ }
+ await write(t=>{
+  if(r.token)t('photos').delete(r.token);
+  t('photos').add(bytes,next.token);t('places').put(next)
+ });
+ if(active?.id===next.id)await activate(blob,next.photoName,next.id,next.settings,next.token);
+ await library(r.storeId,r.id);$('localStatus').textContent='Photo saved.'
+}
+
+// Portable .dbstores v1 = signature, little-endian JSON length, UTF-8 manifest, JPEGs.
+// No filenames, URLs, or executable markup from a backup are used as image sources.
+const signature='DBSTORE1';
+async function exportLibrary(){
+ await flush();if(dirty)throw Error('Save pending position changes before exporting.');
+ await refresh();
+ const parts=[],manifest=[];
+ for(const s of stores){
+  const locations=[];
+  for(const r of byStore(s.id)){
+   const loc={name:r.name};
+   if(r.token){
+    const blob=await fetchPhoto(r);parts.push(blob);
+    Object.assign(loc,{photoName:r.photoName,width:r.width,height:r.height,bytes:r.bytes,settings:r.settings})
+   }
+   locations.push(loc)
+  }
+  manifest.push({name:s.name,locations})
+ }
+ const data=new TextEncoder().encode(JSON.stringify(manifest)),len=new DataView(new ArrayBuffer(4));
+ len.setUint32(0,data.length,true);
+ const blob=new Blob([signature,len.buffer,data,...parts],{type:'application/octet-stream'});
+ const link=document.createElement('a'),url=URL.createObjectURL(blob);
+ link.href=url;link.download='My-Stores-'+new Date().toISOString().slice(0,10)+'.dbstores';
+ document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ $('localStatus').textContent='Backup prepared. Keep the file private. It contains your photos and location names.'
+}
+async function importLibrary(file){
+ const bad=()=>{throw Error('Invalid or incomplete Store Library file. Existing stores are unchanged.')};
+ const header=new DataView(await file.slice(0,12).arrayBuffer());
+ if(header.byteLength!==12||await file.slice(0,8).text()!==signature)bad();
+ const length=header.getUint32(8,true);let offset=12+length;
+ if(length>16000000||offset>file.size)bad();
+ let data;try{data=JSON.parse(await file.slice(12,offset).text())}catch{bad()}
+ if(!Array.isArray(data)||!data.length)bad();
+ await flush();await refresh();
+ const labels=new Set(stores.map(r=>r.name.toLowerCase()));
+ const added=[],rows=[];let renamed=0;
+ const name=x=>{if(typeof x!=='string'||!x.trim()||x.length>80)bad();return x.trim()};
+ for(const group of data){
+  if(!Array.isArray(group?.locations))bad();
+  const original=name(group.name);let label=original,n=1;
+  while(labels.has(label.toLowerCase())){const end=' ('+(++n)+')';label=original.slice(0,80-end.length)+end}
+  if(n>1)renamed++;
+  const store={id:uid(),name:label};added.push(store);labels.add(label.toLowerCase());
+  for(const x of group.locations){
+   const r={storeId:store.id,id:uid(),name:name(x?.name)};
+   if(x.bytes!==undefined){
+    const {bytes,width,height,settings}=x;
+    if(!Number.isSafeInteger(bytes)||bytes<4||bytes>16000000||offset+bytes>file.size||!validSettings(settings)||
+       ![width,height].every(n=>Number.isInteger(n)&&n>=1&&n<=2400))bad();
+    const photo=file.slice(offset,offset+bytes,'image/jpeg');
+    const magic=new Uint8Array(await photo.slice(0,3).arrayBuffer());
+    if(magic[0]!==255||magic[1]!==216||magic[2]!==255)bad();
+    const im=await decode(photo);
+    if(im.naturalWidth!==width||im.naturalHeight!==height)bad();
+    im.removeAttribute('src');
+    const safe={face:settings.face,ground:settings.ground};
+    for(const k in ranges)safe[k]=settings[k];
+    Object.assign(r,{token:uid(),photoName:name(x.photoName),bytes,width,height,settings:safe});
+    offset+=bytes
+   }
+   rows.push(r)
+  }
+ }
+ if(offset!==file.size)bad();
+ if(!confirm('Import '+added.length+' store(s) with '+rows.length+' location(s)? '+(renamed?'Matching store names will receive a number. ':'')+'Existing stores will be kept.'))return;
+ $('localStatus').textContent='Restoring local photos…';
+ // Stage large binary records one at a time. Only publish the store list when all writes succeed.
+ let start=12+length;const staged=[];
+ try{
+  for(const r of rows)if(r.token){
+   const bytes=await file.slice(start,start+r.bytes).arrayBuffer();start+=r.bytes;
+   await transaction(['photos'],'readwrite',t=>t('photos').add(bytes,r.token));staged.push(r.token)
+  }
+  await write(t=>{
+   for(const s of added)t('stores').add(s);
+   for(const r of rows)t('places').add(r)
+  })
+ }catch(e){
+  if(staged.length)await transaction(['photos'],'readwrite',t=>{for(const k of staged)t('photos').delete(k)}).catch(()=>{});
+  throw e
+ }
+ await library(added[0].id);$('localStatus').textContent='Imported '+added.length+' store(s) and '+rows.length+' location(s).'
+}
+
+function fileLabel(f){return f.name.replace(/\.[^.]+$/,'').trim().slice(0,80)||'Store photo'}
+function onFile(input,fn){
+ $(input).onchange=e=>{const f=e.target.files?.[0];e.target.value='';if(f)fn(f)}
+}
+$('builtIn').onclick=()=>mode(false);
+$('customStore').onclick=()=>mode(true);
+$('takePhoto').onclick=()=>$('photoCamera').click();
+$('choosePhoto').onclick=()=>$('photoFile').click();
+for(const id of ['photoFile','photoCamera'])onFile(id,file=>task(async()=>{
+ message('Preparing your photo on this device…');
+ const {blob}=await compress(file);await activate(blob,fileLabel(file));message();
+ $('storeStatus').textContent=''
+}));
+$('discardPhoto').onclick=()=>task(async()=>{await flush();forget();$('storeStatus').textContent=''});
+for(const key of ['turn','skew','shade','spread','ground'])$(key).oninput=controls;
+$('resetPhoto').onclick=()=>{active.settings=defaults();releaseWarp();changed()};
+$('myStores').onclick=openLibrary;
+$('saveLocation').onclick=openSave;
+$('cancelSave').onclick=()=>$('locationDialog').close();
+$('saveStore').onchange=saveStoreOptions;$('saveSpot').onchange=saveSpotOptions;
+$('saveForm').onsubmit=e=>{e.preventDefault();task(commit,'saveStatus')};
+$('closeStores').onclick=()=>{if(!working)$('storesDialog').close()};
+$('storesDialog').onclose=clearThumb;
+for(const id of ['storesDialog','locationDialog'])$(id).oncancel=e=>{if(working)e.preventDefault()};
+$('storeList').onchange=()=>listLocations();
+$('locationList').onchange=thumbnail;
+$('useLocation').onclick=()=>manage(async()=>{
+ const r=selectedSpot();if(!r?.token)return;
+ await activate(await fetchPhoto(r),r.photoName,r.id,r.settings,r.token);
+ $('storesDialog').close();message();$('storeStatus').textContent=''
+});
+for(const kind of ['Store','Location','Photo']){
+ $('rename'+kind).onclick=()=>rename(kind.toLowerCase());
+ $('remove'+kind).onclick=()=>remove(kind.toLowerCase())
+}
+$('replacePhoto').onclick=()=>$('replaceFile').click();
+onFile('replaceFile',f=>manage(()=>replace(f)));
+$('exportStores').onclick=()=>manage(exportLibrary);
+$('importStores').onclick=()=>$('importFile').click();
+onFile('importFile',f=>manage(()=>importLibrary(f)));
+return {get custom(){return custom},get active(){return active},sync,controls,changeFace,draw,flush,close}
+
+})();
 new ResizeObserver(fitBuild).observe($("build").parentElement);
 // Round once for a SKU across all front, back and mixed-depth placements.
 function caseTotals(rows){
