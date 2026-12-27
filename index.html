@@ -147,6 +147,8 @@ button.primary,#exportBtn,#addBtn,.export-actions .primary,.library-actions .pri
 .countrow .itemText{display:block;line-height:1.35}.itemText small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
 #products .sample:not(.small){width:34%;aspect-ratio:1.85;box-shadow:none}
 #products .prod{overflow-wrap:anywhere}
+#products .prod small{display:block;font-size:11px;line-height:1.35;font-weight:400;margin-top:3px;color:#4a5b73}
+#products .sample[data-sku^="alani-variety-"]:not(.small){aspect-ratio:9/6.16;width:30%}
 #products .prod.active:after{align-self:center}
 #build .column,#build .stack{flex:none}
 #build img.case{flex:none}
@@ -711,6 +713,12 @@ const poppiColors={
  "classic-cola": "#d14337",
  "sherbet-swirl": "#df358d"
 };
+const alaniBoxes={
+ 'alani-variety-1':{name:'Variety Pack 1',flavors:'Orange Kiss, Cherry Twist, Pink Slush',color:'#ee8919'},
+ 'alani-variety-2':{name:'Variety Pack 2',flavors:'Juicy Peach, Cherry Slush, Hawaiian Shaved Ice',color:'#952580'},
+ 'alani-variety-3':{name:'Variety Pack 3',flavors:'Strawberry Sunrise, Cotton Candy, Sherbet Swirl',color:'#16b4a6'}
+};
+const alaniHeight=9;
 const PACKS={
  g28:{
   label:"28oz Single",suffix:"28oz",height:6,grid:[5,3],
@@ -736,10 +744,16 @@ const PACKS={
   note:"8 bottles per shell · 1 shell per case.",
   ids:["pepsi", "diet-pepsi", "caffeine-free-diet-pepsi", "pepsi-zero", "pepsi-wild-cherry", "mtn-dew", "diet-mtn-dew", "mtn-dew-code-red", "mtn-dew-baja-blast", "dr-pepper", "diet-dr-pepper", "dr-pepper-zero", "mug", "crush-orange", "crush-grape", "starry"]
  },
+ // Sealed Alani retail carton. Long edge, short edge and upright height in inches.
+ alaniBox:{
+  inches:[9,6.75,6.16],unitsPerLayer:1,unitsPerCase:1,
+  label:"12oz 12pk",suffix:"12pk",ids:Object.keys(alaniBoxes),
+  height:alaniHeight,note:"12 cans per box · 1 box per case."
+ },
  "alani12":{
   inches:[9.25,7,6.25],grid:[4,3],unitsPerLayer:12,unitsPerCase:12,
   label:"12oz Can",suffix:"12oz",ids:Object.keys(alaniColors).map(slug=>"alani-"+slug),
-  height:9,note:"12 cans per case · 4 across by 3 deep."
+  height:alaniHeight,note:"12 cans per case · 4 across by 3 deep."
  },
  "8": {
   "label": "8-Pack",
@@ -1034,7 +1048,7 @@ const PACKS={
 };
 const groupsByCategory={
  "Modern Soda":[{name:"Poppi",keys:["poppi12","poppi4"]}],
- Energy:[{name:"Alani Nu",keys:["alani12"]}],
+ Energy:[{name:"Alani Nu",keys:["alani12","alaniBox"]}],
  CSD:PRODUCT_GROUPS,
  Isotonic:[{name:"Gatorade",keys:["8","g12","g28"]},{name:"Propel",keys:["propel12","propel8"]}],
  Tea:[{name:"Lipton",keys:["lipton12"]},{name:"Pure Leaf",keys:["leaf12","leaf6"]}]
@@ -1043,7 +1057,7 @@ const brandOf=new Map(),items=new Map(),buttonById=new Map(),groupByBrand=new Ma
 const rememberedChoice=new Map(),lastSize=new Map();
 const sizeGroups={
  "Modern Soda":[["12oz Single","poppi12"],["12oz 4pk","poppi4"]],
- Energy:[["12oz Can","alani12"]],
+ Energy:[["12oz Can","alani12"],["12oz 12pk","alaniBox"]],
  CSD:[["12pk","12"],["0.5L 6pk","6pk"],["24pk","24"],["2 Liter","2l"]],
  Isotonic:[["20oz 8pk","8"],["12oz 12pk","g12"],["28oz Single","g28"],["12oz 8pk","propel8"],["0.5L 12pk","propel12"]],
  Tea:[["0.5L 6pk","leaf6"],["0.5L 12pk","lipton12","leaf12"]]
@@ -2410,6 +2424,7 @@ const sizeSelect=$("packageType"),mixedSelect=$("mixedFrontProduct");
 const titleCase=s=>s.split("-").map(x=>x[0].toUpperCase()+x.slice(1)).join(" ");
 const colors={kiwi:"#7abe24",lemon:"#e1bf26",grape:"#893ba6",berry:"#db298d",black:"#9a1644",watermelon:"#ec4d4f",tropical:"#fa7834",green:"#70ac27",peach:"#f59135",sweet:"#174baa",unsweetened:"#a22b22",raspberry:"#bd0051",extra:"#773caf",blackberry:"#683389"};
 function productName(p,key){
+ if(p.flavors)return p.name+' — '+p.flavors;
  if(key!=='s20')return p.name;
  if(p.id==='pepsi-zero-wild-cherry')return 'Pepsi Zero Sugar Wild Cherry';
  if(p.id==='mtn-dew-zero-baja-blast')return 'Mountain Dew Baja Blast Zero Sugar';
@@ -2476,6 +2491,7 @@ for(const [category,groups] of Object.entries(groupsByCategory)){
    group.members=[...new Set(group.keys.flatMap(k=>PACKS[k].ids))].map(id=>{
     const flavor=id.replace(/^(propel|lipton|pure-leaf|alani|poppi)-/,"");
     if(group.name==="Poppi")return {id,name:titleCase(flavor),color:poppiColors[flavor]};
+    if(alaniBoxes[id])return {id,...alaniBoxes[id]};
     if(group.name==="Alani Nu")return {id,name:titleCase(flavor),color:alaniColors[flavor]};
     return {id,name:titleCase(flavor),color:colors[flavor.replace("zero-sugar-","").split("-")[0]]||"#678"};
    });
@@ -2531,7 +2547,13 @@ function updateCatalog(){
     const label=productName(p,key);
     b.hidden=!allowed(p.id,key)||!words.every(t=>(label+" "+p.name+" "+brand+" "+p.id+(p.id==="poppi-sherbet-swirl"?" Rainbow Sherbet":"")).toLowerCase().includes(t));
     if(b.hidden)continue;
-    if(b.lastChild.nodeValue!==label)b.lastChild.nodeValue=label;
+    if(p.flavors){
+     if(b.lastChild.nodeType===Node.TEXT_NODE){
+      const title=document.createElement('span'),detail=document.createElement('small');
+      title.textContent=p.name;detail.textContent=p.flavors;
+      title.append(detail);b.lastChild.replaceWith(title);b.title=label
+     }
+    }else if(b.lastChild.nodeValue!==label)b.lastChild.nodeValue=label;
     first??=p;thumbnail(b.firstChild,p.id,key,"long");
    }
    section.hidden=!first;
@@ -3130,7 +3152,7 @@ function projectFaces(build,plan,view){
   let edge=lane.x;
   for(const other of b.lanes){
    if(other.x>edge+1e-6)break;
-   if(!other.plan&&other.height>=lane.height&&["12","24"].includes(other.s.packageType||"12"))
+   if(!other.plan&&other.height>=lane.height&&closedCarton(other.s.packageType||"12"))
     edge=Math.max(edge,other.x+other.width);
    if(edge>=lane.x+lane.width-1e-6)return true;
   }
@@ -3202,7 +3224,9 @@ function projectEnds(build,plan,view){
 // One orthographic scene, in the same layout units used by sectionPlan.
 // x runs right, z runs toward the backside and y is height above the floor.
 function spatial(v){return ['overhead','elevated','iso'].includes(v)}
+const closedCarton=k=>k==='12'||k==='24'||k==='alaniBox';
 const surfaceProfiles={
+ alaniBox:{},
  '12':{}, '24':{legacy:true}, '6pk':{shell:[2,2]}, '2l':{shell:[4,2]}, s20:{}
 };
 // Physical counts for a single retail unit and a complete shipping layer.
@@ -3372,7 +3396,7 @@ function projectSpace(view,detail){
    if(standard&&s.packageType!=='8')art.copies=1;
    const im=await shipImage(art.src).ready;
    if(!im.naturalWidth)throw Error('Missing '+art.src);
-   if(['12','24'].includes(s.packageType)){
+   if(closedCarton(s.packageType)){
     const t=printTile(im,w/art.copies,h,printBounds[id+'-'+s.packageType+'-'+dir]);
     if(art.copies===1)return t;
     const pair=surfaceCanvas(t.width*art.copies,t.height),g=pair.getContext('2d');
@@ -3383,10 +3407,10 @@ function projectSpace(view,detail){
    const m=surfaceCanvas(Math.min(1400,ratio*440),440);
    paintItem(m.getContext('2d'),art,0,0,m.width,m.height);return m
   });
-  return c=>{c.drawImage(tex.img,0,0,1,1);if(shade&&['12','24'].includes(s.packageType))flat('#03143438')(c)}
+  return c=>{c.drawImage(tex.img,0,0,1,1);if(shade&&closedCarton(s.packageType))flat('#03143438')(c)}
  }
  function top(s,id,rot,standard,w,d0){
-  const k=s.packageType,p=surfaceProfiles[k],boxed=k==='12'||k==='24';
+  const k=s.packageType,p=surfaceProfiles[k],boxed=closedCarton(k);
   let tex;
   const tw=rot%2?d0:w,td=rot%2?w:d0;
   if(p)tex=cached(['top',k,id,tw,td].join(':'),async()=>{
@@ -3999,7 +4023,7 @@ function projectSpace(view,detail){
   if(teaPacks[s.packageType])return teaUnit(s,id,x,z,y,w,d,h,rot,standard,last);
   if(s.packageType==='poppi4')return poppiCarton(s,id,x,z,y,w,d,h,rot,standard,last);
   if(hydration[s.packageType]||cans[s.packageType])return roundPack(s,id,x,z,y,w,d,h,rot,standard);
-  const seal=['12','24'].includes(s.packageType);
+  const seal=closedCarton(s.packageType);
   if(view==='elevated'&&['6pk','2l','s20'].includes(s.packageType))return raised(s,id,x,z,y,w,d,h,rot,standard);
   if(!overhead&&['6pk','2l','s20'].includes(s.packageType))return bottles(s,id,x,z,y,w,d,h,rot,standard);
   const a=rot%2?'short':'long',b=rot%2?'long':'short';
@@ -4030,7 +4054,7 @@ function projectSpace(view,detail){
   // Back to front, left to right, bottom to top is a depth order for
   // these disjoint lanes. Skip buried prints within an opaque carton grid.
   // Other lanes may be offset or partially exposed and keep their own masks.
-  const solid=iso&&['12','24'].includes(s.packageType);
+  const solid=iso&&closedCarton(s.packageType);
   stock=null;
   for(let j=hs.length-1;j>=0;j--){
    const i=back?hs.length-1-j:j,count=hs[i],higher=j<hs.length-1&&hs[back?i-1:i+1]>count;
@@ -5175,7 +5199,7 @@ function renderCounts(){
  for(const p of items.values())for(const key of new Set([...brandOf.get(p.id).keys,'s20','g20'])){
    const row=totals.get(key+"|"+p.id);if(!row)continue;
    const pkg=PACKS[key]||singles[key];
-   html+='<div class="countrow" data-sku="'+key+'|'+p.id+'"><span><i style="background:'+p.color+'"></i><span class="itemText">'+fullName(p.id,key)+'<small>'+pkg.label+' · '+row.units+(key==='2l'||key==='g28'||is20(key)||(row.per&&key==='8')?' bottles':key==='alani12'||key==='poppi12'?' cans':key==='poppi4'?' four-pack boxes':' retail unit'+(row.units===1?'':'s'))+'</small></span></span><b>'+row.cases+'</b></div>';
+   html+='<div class="countrow" data-sku="'+key+'|'+p.id+'"><span><i style="background:'+p.color+'"></i><span class="itemText">'+fullName(p.id,key)+'<small>'+pkg.label+' · '+row.units+(key==='2l'||key==='g28'||is20(key)||(row.per&&key==='8')?' bottles':key==='alani12'||key==='poppi12'?' cans':key==='alaniBox'?(row.units===1?' box':' boxes'):key==='poppi4'?' four-pack boxes':' retail unit'+(row.units===1?'':'s'))+'</small></span></span><b>'+row.cases+'</b></div>';
  }
  $("counts").innerHTML=html+'<div class="countrow"><b>Total cases</b><b id="grandCases">'+total+'</b></div>';
 }
