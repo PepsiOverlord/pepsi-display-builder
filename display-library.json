@@ -2,6 +2,1177 @@
   "version": 1,
   "templates": [
     {
+      "name": "12pk 6 facings solo",
+      "base": "floor",
+      "palletFace": "short",
+      "stacks": [
+        {
+          "frontEnabled": false,
+          "backEnabled": true,
+          "packageType": "12",
+          "product": "pepsi",
+          "facings": 1,
+          "depth": 1,
+          "height": 1,
+          "depthHeights": [
+            1
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "backTray": false,
+          "backPackageType": "12",
+          "backProduct": "pepsi-zero",
+          "backFacings": 1,
+          "backDepth": 1,
+          "backDepthHeights": [
+            11
+          ],
+          "backOrientation": "short",
+          "backCaseHeight": 38,
+          "backStairStep": true,
+          "backMixedEnabled": false,
+          "backMixedFrontProduct": "pepsi",
+          "backMixedFrontDepth": 2
+        },
+        {
+          "frontEnabled": false,
+          "backEnabled": true,
+          "packageType": "12",
+          "product": "pepsi",
+          "facings": 1,
+          "depth": 1,
+          "height": 1,
+          "depthHeights": [
+            1
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "backTray": false,
+          "backPackageType": "12",
+          "backProduct": "pepsi-zero",
+          "backFacings": 1,
+          "backDepth": 1,
+          "backDepthHeights": [
+            11
+          ],
+          "backOrientation": "short",
+          "backCaseHeight": 38,
+          "backStairStep": true,
+          "backMixedEnabled": false,
+          "backMixedFrontProduct": "pepsi",
+          "backMixedFrontDepth": 2
+        },
+        {
+          "frontEnabled": false,
+          "backEnabled": true,
+          "packageType": "12",
+          "product": "pepsi",
+          "facings": 1,
+          "depth": 1,
+          "height": 1,
+          "depthHeights": [
+            1
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "backTray": false,
+          "backPackageType": "12",
+          "backProduct": "caffeine-free-diet-pepsi",
+          "backFacings": 1,
+          "backDepth": 1,
+          "backDepthHeights": [
+            11
+          ],
+          "backOrientation": "short",
+          "backCaseHeight": 38,
+          "backStairStep": true,
+          "backMixedEnabled": false,
+          "backMixedFrontProduct": "pepsi",
+          "backMixedFrontDepth": 2
+        },
+        {
+          "frontEnabled": false,
+          "backEnabled": true,
+          "packageType": "12",
+          "product": "pepsi",
+          "facings": 1,
+          "depth": 1,
+          "height": 1,
+          "depthHeights": [
+            1
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "backTray": false,
+          "backPackageType": "12",
+          "backProduct": "pepsi-real-sugar",
+          "backFacings": 1,
+          "backDepth": 1,
+          "backDepthHeights": [
+            11
+          ],
+          "backOrientation": "short",
+          "backCaseHeight": 38,
+          "backStairStep": true,
+          "backMixedEnabled": false,
+          "backMixedFrontProduct": "pepsi",
+          "backMixedFrontDepth": 2
+        },
+        {
+          "frontEnabled": false,
+          "backEnabled": true,
+          "packageType": "12",
+          "product": "pepsi",
+          "facings": 1,
+          "depth": 1,
+          "height": 1,
+          "depthHeights": [
+            1
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "backTray": false,
+          "backPackageType": "12",
+          "backProduct": "pepsi-zero-wild-cherry",
+          "backFacings": 1,
+          "backDepth": 1,
+          "backDepthHeights": [
+            11
+          ],
+          "backOrientation": "short",
+          "backCaseHeight": 38,
+          "backStairStep": true,
+          "backMixedEnabled": false,
+          "backMixedFrontProduct": "pepsi",
+          "backMixedFrontDepth": 2
+        },
+        {
+          "frontEnabled": false,
+          "backEnabled": true,
+          "packageType": "12",
+          "product": "pepsi",
+          "facings": 1,
+          "depth": 1,
+          "height": 1,
+          "depthHeights": [
+            1
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "backTray": false,
+          "backPackageType": "12",
+          "backProduct": "mtn-dew-zero",
+          "backFacings": 1,
+          "backDepth": 1,
+          "backDepthHeights": [
+            11
+          ],
+          "backOrientation": "short",
+          "backCaseHeight": 38,
+          "backStairStep": true,
+          "backMixedEnabled": false,
+          "backMixedFrontProduct": "pepsi",
+          "backMixedFrontDepth": 2
+        },
+        {
+          "frontEnabled": false,
+          "backEnabled": true,
+          "packageType": "12",
+          "product": "pepsi",
+          "facings": 1,
+          "depth": 1,
+          "height": 1,
+          "depthHeights": [
+            1
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "backTray": false,
+          "backPackageType": "12",
+          "backProduct": "mtn-dew-baja-blast",
+          "backFacings": 1,
+          "backDepth": 1,
+          "backDepthHeights": [
+            11
+          ],
+          "backOrientation": "short",
+          "backCaseHeight": 38,
+          "backStairStep": true,
+          "backMixedEnabled": false,
+          "backMixedFrontProduct": "pepsi",
+          "backMixedFrontDepth": 2
+        },
+        {
+          "frontEnabled": false,
+          "backEnabled": true,
+          "packageType": "12",
+          "product": "pepsi",
+          "facings": 1,
+          "depth": 1,
+          "height": 1,
+          "depthHeights": [
+            1
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "backTray": false,
+          "backPackageType": "12",
+          "backProduct": "mtn-dew-code-red",
+          "backFacings": 1,
+          "backDepth": 1,
+          "backDepthHeights": [
+            11
+          ],
+          "backOrientation": "short",
+          "backCaseHeight": 38,
+          "backStairStep": true,
+          "backMixedEnabled": false,
+          "backMixedFrontProduct": "pepsi",
+          "backMixedFrontDepth": 2
+        },
+        {
+          "frontEnabled": false,
+          "backEnabled": true,
+          "packageType": "12",
+          "product": "pepsi",
+          "facings": 1,
+          "depth": 1,
+          "height": 1,
+          "depthHeights": [
+            1
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "backTray": false,
+          "backPackageType": "12",
+          "backProduct": "mtn-dew-zero-code-red",
+          "backFacings": 1,
+          "backDepth": 1,
+          "backDepthHeights": [
+            11
+          ],
+          "backOrientation": "short",
+          "backCaseHeight": 38,
+          "backStairStep": true,
+          "backMixedEnabled": false,
+          "backMixedFrontProduct": "pepsi",
+          "backMixedFrontDepth": 2
+        },
+        {
+          "frontEnabled": false,
+          "backEnabled": true,
+          "packageType": "12",
+          "product": "pepsi",
+          "facings": 1,
+          "depth": 1,
+          "height": 1,
+          "depthHeights": [
+            1
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "backTray": false,
+          "backPackageType": "12",
+          "backProduct": "dr-pepper-zero",
+          "backFacings": 1,
+          "backDepth": 1,
+          "backDepthHeights": [
+            11
+          ],
+          "backOrientation": "short",
+          "backCaseHeight": 38,
+          "backStairStep": true,
+          "backMixedEnabled": false,
+          "backMixedFrontProduct": "pepsi",
+          "backMixedFrontDepth": 2
+        },
+        {
+          "frontEnabled": false,
+          "backEnabled": true,
+          "packageType": "12",
+          "product": "pepsi",
+          "facings": 1,
+          "depth": 1,
+          "height": 1,
+          "depthHeights": [
+            1
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "backTray": false,
+          "backPackageType": "12",
+          "backProduct": "dr-pepper-zero",
+          "backFacings": 1,
+          "backDepth": 1,
+          "backDepthHeights": [
+            11
+          ],
+          "backOrientation": "short",
+          "backCaseHeight": 38,
+          "backStairStep": true,
+          "backMixedEnabled": false,
+          "backMixedFrontProduct": "pepsi",
+          "backMixedFrontDepth": 2
+        },
+        {
+          "frontEnabled": false,
+          "backEnabled": true,
+          "packageType": "12",
+          "product": "pepsi",
+          "facings": 1,
+          "depth": 1,
+          "height": 1,
+          "depthHeights": [
+            1
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "backTray": false,
+          "backPackageType": "12",
+          "backProduct": "dr-pepper-cream-soda",
+          "backFacings": 1,
+          "backDepth": 1,
+          "backDepthHeights": [
+            11
+          ],
+          "backOrientation": "short",
+          "backCaseHeight": 38,
+          "backStairStep": true,
+          "backMixedEnabled": false,
+          "backMixedFrontProduct": "pepsi",
+          "backMixedFrontDepth": 2
+        },
+        {
+          "frontEnabled": false,
+          "backEnabled": true,
+          "packageType": "12",
+          "product": "pepsi",
+          "facings": 1,
+          "depth": 1,
+          "height": 1,
+          "depthHeights": [
+            1
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "backTray": false,
+          "backPackageType": "12",
+          "backProduct": "dr-pepper-zero-cream-soda",
+          "backFacings": 1,
+          "backDepth": 1,
+          "backDepthHeights": [
+            11
+          ],
+          "backOrientation": "short",
+          "backCaseHeight": 38,
+          "backStairStep": true,
+          "backMixedEnabled": false,
+          "backMixedFrontProduct": "pepsi",
+          "backMixedFrontDepth": 2
+        },
+        {
+          "frontEnabled": false,
+          "backEnabled": true,
+          "packageType": "12",
+          "product": "pepsi",
+          "facings": 1,
+          "depth": 1,
+          "height": 1,
+          "depthHeights": [
+            1
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "backTray": false,
+          "backPackageType": "12",
+          "backProduct": "dr-pepper-zero-cherry",
+          "backFacings": 1,
+          "backDepth": 1,
+          "backDepthHeights": [
+            11
+          ],
+          "backOrientation": "short",
+          "backCaseHeight": 38,
+          "backStairStep": true,
+          "backMixedEnabled": false,
+          "backMixedFrontProduct": "pepsi",
+          "backMixedFrontDepth": 2
+        },
+        {
+          "frontEnabled": false,
+          "backEnabled": true,
+          "packageType": "12",
+          "product": "pepsi",
+          "facings": 1,
+          "depth": 1,
+          "height": 1,
+          "depthHeights": [
+            1
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "backTray": false,
+          "backPackageType": "12",
+          "backProduct": "dr-pepper-zero-strawberries-&-cream",
+          "backFacings": 1,
+          "backDepth": 1,
+          "backDepthHeights": [
+            11
+          ],
+          "backOrientation": "short",
+          "backCaseHeight": 38,
+          "backStairStep": true,
+          "backMixedEnabled": false,
+          "backMixedFrontProduct": "pepsi",
+          "backMixedFrontDepth": 2
+        },
+        {
+          "frontEnabled": false,
+          "backEnabled": true,
+          "packageType": "12",
+          "product": "pepsi",
+          "facings": 1,
+          "depth": 1,
+          "height": 1,
+          "depthHeights": [
+            1
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "backTray": false,
+          "backPackageType": "12",
+          "backProduct": "mug",
+          "backFacings": 1,
+          "backDepth": 1,
+          "backDepthHeights": [
+            11
+          ],
+          "backOrientation": "short",
+          "backCaseHeight": 38,
+          "backStairStep": true,
+          "backMixedEnabled": false,
+          "backMixedFrontProduct": "pepsi",
+          "backMixedFrontDepth": 2
+        },
+        {
+          "frontEnabled": false,
+          "backEnabled": true,
+          "packageType": "12",
+          "product": "pepsi",
+          "facings": 1,
+          "depth": 1,
+          "height": 1,
+          "depthHeights": [
+            1
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "backTray": false,
+          "backPackageType": "12",
+          "backProduct": "mug-zero",
+          "backFacings": 1,
+          "backDepth": 1,
+          "backDepthHeights": [
+            11
+          ],
+          "backOrientation": "short",
+          "backCaseHeight": 38,
+          "backStairStep": true,
+          "backMixedEnabled": false,
+          "backMixedFrontProduct": "pepsi",
+          "backMixedFrontDepth": 2
+        },
+        {
+          "frontEnabled": false,
+          "backEnabled": true,
+          "packageType": "12",
+          "product": "pepsi",
+          "facings": 1,
+          "depth": 1,
+          "height": 1,
+          "depthHeights": [
+            1
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "backTray": false,
+          "backPackageType": "12",
+          "backProduct": "crush-zero-orange",
+          "backFacings": 1,
+          "backDepth": 1,
+          "backDepthHeights": [
+            11
+          ],
+          "backOrientation": "short",
+          "backCaseHeight": 38,
+          "backStairStep": true,
+          "backMixedEnabled": false,
+          "backMixedFrontProduct": "pepsi",
+          "backMixedFrontDepth": 2
+        },
+        {
+          "backEnabled": false,
+          "tray": false,
+          "packageType": "12",
+          "product": "pepsi",
+          "height": 11,
+          "facings": 1,
+          "depth": 4,
+          "depthHeights": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pepsi",
+          "mixedFrontDepth": 2,
+          "stairStep": true,
+          "frontEnabled": true
+        },
+        {
+          "backEnabled": false,
+          "tray": false,
+          "packageType": "12",
+          "product": "diet-pepsi",
+          "height": 11,
+          "facings": 1,
+          "depth": 4,
+          "depthHeights": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pepsi",
+          "mixedFrontDepth": 2,
+          "stairStep": true,
+          "frontEnabled": true
+        },
+        {
+          "backEnabled": false,
+          "tray": false,
+          "packageType": "12",
+          "product": "mtn-dew",
+          "height": 11,
+          "facings": 1,
+          "depth": 4,
+          "depthHeights": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pepsi",
+          "mixedFrontDepth": 2,
+          "stairStep": true,
+          "frontEnabled": true
+        },
+        {
+          "backEnabled": false,
+          "tray": false,
+          "packageType": "12",
+          "product": "diet-mtn-dew",
+          "height": 11,
+          "facings": 1,
+          "depth": 4,
+          "depthHeights": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pepsi",
+          "mixedFrontDepth": 2,
+          "stairStep": true,
+          "frontEnabled": true
+        },
+        {
+          "backEnabled": false,
+          "tray": false,
+          "packageType": "12",
+          "product": "dr-pepper",
+          "height": 11,
+          "facings": 1,
+          "depth": 4,
+          "depthHeights": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pepsi",
+          "mixedFrontDepth": 2,
+          "stairStep": true,
+          "frontEnabled": true
+        },
+        {
+          "backEnabled": false,
+          "tray": false,
+          "packageType": "12",
+          "product": "diet-dr-pepper",
+          "height": 11,
+          "facings": 1,
+          "depth": 4,
+          "depthHeights": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pepsi",
+          "mixedFrontDepth": 2,
+          "stairStep": true,
+          "frontEnabled": true
+        }
+      ]
+    },
+    {
+      "name": "12pk endcap (9 facings)",
+      "stacks": [
+        {
+          "frontEnabled": true,
+          "packageType": "12",
+          "product": "pepsi",
+          "height": 11,
+          "facings": 1,
+          "depth": 2,
+          "depthHeights": [
+            11,
+            11
+          ],
+          "orientation": "short",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pepsi",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "backStairStep": false,
+          "backEnabled": false,
+          "backPackageType": "12",
+          "backProduct": "pepsi",
+          "backFacings": 1,
+          "backDepth": 1,
+          "backDepthHeights": [
+            11
+          ],
+          "backOrientation": "short"
+        },
+        {
+          "frontEnabled": true,
+          "packageType": "12",
+          "product": "diet-pepsi",
+          "height": 11,
+          "facings": 1,
+          "depth": 2,
+          "depthHeights": [
+            11,
+            11
+          ],
+          "orientation": "short",
+          "caseHeight": 38,
+          "stairStep": false,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pepsi",
+          "mixedFrontDepth": 2,
+          "backEnabled": false
+        },
+        {
+          "frontEnabled": true,
+          "packageType": "12",
+          "product": "pepsi-zero",
+          "height": 11,
+          "facings": 1,
+          "depth": 2,
+          "depthHeights": [
+            11,
+            11
+          ],
+          "orientation": "short",
+          "caseHeight": 38,
+          "stairStep": false,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pepsi",
+          "mixedFrontDepth": 2,
+          "backEnabled": false
+        },
+        {
+          "frontEnabled": true,
+          "packageType": "12",
+          "product": "mtn-dew",
+          "height": 11,
+          "facings": 1,
+          "depth": 2,
+          "depthHeights": [
+            11,
+            11
+          ],
+          "orientation": "short",
+          "caseHeight": 38,
+          "stairStep": false,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pepsi",
+          "mixedFrontDepth": 2,
+          "backEnabled": false
+        },
+        {
+          "frontEnabled": true,
+          "packageType": "12",
+          "product": "diet-mtn-dew",
+          "height": 11,
+          "facings": 1,
+          "depth": 2,
+          "depthHeights": [
+            11,
+            11
+          ],
+          "orientation": "short",
+          "caseHeight": 38,
+          "stairStep": false,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pepsi",
+          "mixedFrontDepth": 2,
+          "backEnabled": false
+        },
+        {
+          "frontEnabled": true,
+          "packageType": "12",
+          "product": "mtn-dew-baja-blast",
+          "height": 11,
+          "facings": 1,
+          "depth": 2,
+          "depthHeights": [
+            11,
+            11
+          ],
+          "orientation": "short",
+          "caseHeight": 38,
+          "stairStep": false,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pepsi",
+          "mixedFrontDepth": 2,
+          "backEnabled": false
+        },
+        {
+          "frontEnabled": true,
+          "packageType": "12",
+          "product": "dr-pepper",
+          "height": 11,
+          "facings": 1,
+          "depth": 2,
+          "depthHeights": [
+            11,
+            11
+          ],
+          "orientation": "short",
+          "caseHeight": 38,
+          "stairStep": false,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pepsi",
+          "mixedFrontDepth": 2,
+          "backEnabled": false
+        },
+        {
+          "frontEnabled": true,
+          "packageType": "12",
+          "product": "diet-dr-pepper",
+          "height": 11,
+          "facings": 1,
+          "depth": 2,
+          "depthHeights": [
+            11,
+            11
+          ],
+          "orientation": "short",
+          "caseHeight": 38,
+          "stairStep": false,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pepsi",
+          "mixedFrontDepth": 2,
+          "backEnabled": false
+        },
+        {
+          "frontEnabled": true,
+          "packageType": "12",
+          "product": "dr-pepper-zero",
+          "height": 11,
+          "facings": 1,
+          "depth": 2,
+          "depthHeights": [
+            11,
+            11
+          ],
+          "orientation": "short",
+          "caseHeight": 38,
+          "stairStep": false,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pepsi",
+          "mixedFrontDepth": 2,
+          "backEnabled": false
+        }
+      ]
+    },
+    {
+      "name": "Meijer 12pk short side pallet",
+      "base": "riser",
+      "palletFace": "short",
+      "stacks": [
+        {
+          "backEnabled": false,
+          "tray": false,
+          "packageType": "12",
+          "product": "pepsi",
+          "height": 11,
+          "facings": 1,
+          "depth": 3,
+          "depthHeights": [
+            11,
+            11,
+            11
+          ],
+          "orientation": "short",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pepsi",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "frontEnabled": true
+        },
+        {
+          "backEnabled": false,
+          "tray": false,
+          "packageType": "12",
+          "product": "diet-pepsi",
+          "height": 11,
+          "facings": 1,
+          "depth": 3,
+          "depthHeights": [
+            11,
+            11,
+            11
+          ],
+          "orientation": "short",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pepsi",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "frontEnabled": true
+        },
+        {
+          "backEnabled": false,
+          "tray": false,
+          "packageType": "12",
+          "product": "pepsi-zero",
+          "height": 11,
+          "facings": 1,
+          "depth": 3,
+          "depthHeights": [
+            11,
+            11,
+            11
+          ],
+          "orientation": "short",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pepsi",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "frontEnabled": true
+        },
+        {
+          "backEnabled": false,
+          "tray": false,
+          "packageType": "12",
+          "product": "mtn-dew",
+          "height": 11,
+          "facings": 1,
+          "depth": 3,
+          "depthHeights": [
+            11,
+            11,
+            11
+          ],
+          "orientation": "short",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pepsi",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "frontEnabled": true
+        },
+        {
+          "backEnabled": false,
+          "tray": false,
+          "packageType": "12",
+          "product": "diet-mtn-dew",
+          "height": 11,
+          "facings": 1,
+          "depth": 3,
+          "depthHeights": [
+            11,
+            11,
+            11
+          ],
+          "orientation": "short",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pepsi",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "frontEnabled": true
+        },
+        {
+          "backEnabled": false,
+          "tray": false,
+          "packageType": "12",
+          "product": "mtn-dew-zero",
+          "height": 11,
+          "facings": 1,
+          "depth": 3,
+          "depthHeights": [
+            11,
+            11,
+            11
+          ],
+          "orientation": "short",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pepsi",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "frontEnabled": true
+        },
+        {
+          "backEnabled": false,
+          "tray": false,
+          "packageType": "12",
+          "product": "mtn-dew-baja-blast",
+          "height": 11,
+          "facings": 1,
+          "depth": 3,
+          "depthHeights": [
+            11,
+            11,
+            11
+          ],
+          "orientation": "short",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pepsi",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "frontEnabled": true
+        },
+        {
+          "backEnabled": false,
+          "tray": false,
+          "packageType": "12",
+          "product": "mug",
+          "height": 11,
+          "facings": 1,
+          "depth": 3,
+          "depthHeights": [
+            11,
+            11,
+            11
+          ],
+          "orientation": "short",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pepsi",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "frontEnabled": true
+        },
+        {
+          "backEnabled": false,
+          "tray": false,
+          "packageType": "12",
+          "product": "dr-pepper",
+          "height": 11,
+          "facings": 1,
+          "depth": 3,
+          "depthHeights": [
+            11,
+            11,
+            11
+          ],
+          "orientation": "short",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pepsi",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "frontEnabled": true
+        },
+        {
+          "backEnabled": false,
+          "tray": false,
+          "packageType": "12",
+          "product": "dr-pepper",
+          "height": 11,
+          "facings": 1,
+          "depth": 3,
+          "depthHeights": [
+            11,
+            11,
+            11
+          ],
+          "orientation": "short",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pepsi",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "frontEnabled": true
+        },
+        {
+          "backEnabled": false,
+          "tray": false,
+          "packageType": "12",
+          "product": "diet-dr-pepper",
+          "height": 11,
+          "facings": 1,
+          "depth": 3,
+          "depthHeights": [
+            11,
+            11,
+            11
+          ],
+          "orientation": "short",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pepsi",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "frontEnabled": true
+        },
+        {
+          "backEnabled": false,
+          "tray": false,
+          "packageType": "12",
+          "product": "diet-dr-pepper",
+          "height": 11,
+          "facings": 1,
+          "depth": 3,
+          "depthHeights": [
+            11,
+            11,
+            11
+          ],
+          "orientation": "short",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pepsi",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "frontEnabled": true
+        },
+        {
+          "backEnabled": false,
+          "tray": false,
+          "packageType": "12",
+          "product": "dr-pepper-zero",
+          "height": 11,
+          "facings": 1,
+          "depth": 3,
+          "depthHeights": [
+            11,
+            11,
+            11
+          ],
+          "orientation": "short",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pepsi",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "frontEnabled": true
+        },
+        {
+          "backEnabled": false,
+          "tray": false,
+          "packageType": "12",
+          "product": "dr-pepper-zero",
+          "height": 11,
+          "facings": 1,
+          "depth": 3,
+          "depthHeights": [
+            11,
+            11,
+            11
+          ],
+          "orientation": "short",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pepsi",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "frontEnabled": true
+        },
+        {
+          "backEnabled": false,
+          "tray": false,
+          "packageType": "12",
+          "product": "dr-pepper-zero-cherry",
+          "height": 11,
+          "facings": 1,
+          "depth": 3,
+          "depthHeights": [
+            11,
+            11,
+            11
+          ],
+          "orientation": "short",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pepsi",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "frontEnabled": true
+        },
+        {
+          "backEnabled": false,
+          "tray": false,
+          "packageType": "12",
+          "product": "dr-pepper-zero-cream-soda",
+          "height": 11,
+          "facings": 1,
+          "depth": 3,
+          "depthHeights": [
+            11,
+            11,
+            11
+          ],
+          "orientation": "short",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pepsi",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "frontEnabled": true
+        }
+      ]
+    },
+    {
       "name": "Meijer Super Bowl",
       "layout": "advanced",
       "board": {
@@ -31,7 +1202,7 @@
             "z": 0
           }
         ],
-        "active": "3,0",
+        "active": "4,0",
         "kind": "riser",
         "face": "long"
       },
@@ -1019,6 +2190,287 @@
           "home": "2,0",
           "xIn": 117.17894736842103,
           "zIn": 20
+        },
+        {
+          "tray": false,
+          "packageType": "alaniBox",
+          "product": "alani-variety-1",
+          "height": 9,
+          "facings": 1,
+          "depth": 3,
+          "depthHeights": [
+            9,
+            9,
+            9
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "alani-variety-1",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "section": "front",
+          "edge": "front",
+          "frontEnabled": true,
+          "backEnabled": false,
+          "zoneEdge": "front",
+          "home": "3,0",
+          "xIn": 135.97894736842107,
+          "zIn": 0
+        },
+        {
+          "tray": false,
+          "packageType": "alaniBox",
+          "product": "alani-variety-2",
+          "height": 9,
+          "facings": 1,
+          "depth": 3,
+          "depthHeights": [
+            9,
+            9,
+            9
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "alani-variety-1",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "section": "front",
+          "edge": "front",
+          "frontEnabled": true,
+          "backEnabled": false,
+          "zoneEdge": "front",
+          "home": "3,0",
+          "xIn": 145.26315789473685,
+          "zIn": 0
+        },
+        {
+          "tray": false,
+          "packageType": "poppi4",
+          "product": "poppi-sherbet-swirl",
+          "height": 11,
+          "facings": 1,
+          "depth": 1,
+          "depthHeights": [
+            11
+          ],
+          "orientation": "short",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "poppi-sherbet-swirl",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "section": "front",
+          "edge": "front",
+          "frontEnabled": true,
+          "backEnabled": false,
+          "zoneEdge": "front",
+          "home": "3,0",
+          "xIn": 154.26315789473685,
+          "zIn": 0
+        },
+        {
+          "tray": false,
+          "packageType": "poppi4",
+          "product": "poppi-shirley-temple",
+          "height": 11,
+          "facings": 1,
+          "depth": 1,
+          "depthHeights": [
+            11
+          ],
+          "orientation": "short",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "poppi-sherbet-swirl",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "section": "front",
+          "edge": "front",
+          "frontEnabled": true,
+          "backEnabled": false,
+          "zoneEdge": "front",
+          "home": "3,0",
+          "xIn": 164.76315789473685,
+          "zIn": 0
+        },
+        {
+          "tray": false,
+          "packageType": "alaniBox",
+          "product": "alani-variety-1",
+          "height": 9,
+          "facings": 1,
+          "depth": 2,
+          "depthHeights": [
+            9,
+            9
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "alani-variety-1",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "section": "front",
+          "edge": "back",
+          "frontEnabled": true,
+          "backEnabled": false,
+          "zoneEdge": "back",
+          "home": "3,0",
+          "xIn": 135.97894736842107,
+          "zIn": 25.3
+        },
+        {
+          "tray": false,
+          "packageType": "alaniBox",
+          "product": "alani-variety-2",
+          "height": 9,
+          "facings": 1,
+          "depth": 2,
+          "depthHeights": [
+            9,
+            9
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "alani-variety-1",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "section": "front",
+          "edge": "back",
+          "frontEnabled": true,
+          "backEnabled": false,
+          "zoneEdge": "back",
+          "home": "3,0",
+          "xIn": 144.97894736842107,
+          "zIn": 25.3
+        },
+        {
+          "tray": false,
+          "packageType": "poppi4",
+          "product": "poppi-orange",
+          "height": 11,
+          "facings": 1,
+          "depth": 1,
+          "depthHeights": [
+            11
+          ],
+          "orientation": "short",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "poppi-sherbet-swirl",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "section": "front",
+          "edge": "front",
+          "frontEnabled": true,
+          "backEnabled": false,
+          "zoneEdge": "front",
+          "home": "3,0",
+          "xIn": 153.97894736842107,
+          "zIn": 23.05
+        },
+        {
+          "tray": false,
+          "packageType": "poppi4",
+          "product": "poppi-strawberry-lemon",
+          "height": 11,
+          "facings": 1,
+          "depth": 1,
+          "depthHeights": [
+            11
+          ],
+          "orientation": "short",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "poppi-sherbet-swirl",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "section": "front",
+          "edge": "front",
+          "frontEnabled": true,
+          "backEnabled": false,
+          "zoneEdge": "front",
+          "home": "3,0",
+          "xIn": 164.47894736842105,
+          "zIn": 23.05
+        },
+        {
+          "tray": false,
+          "packageType": "leaf6",
+          "product": "pure-leaf-unsweetened-tea",
+          "height": 8,
+          "facings": 1,
+          "depth": 1,
+          "depthHeights": [
+            8
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pure-leaf-sweet-tea",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "section": "front",
+          "edge": "front",
+          "frontEnabled": true,
+          "backEnabled": false,
+          "zoneEdge": "front",
+          "home": "4,0",
+          "xIn": 175.26315789473685,
+          "zIn": 0
+        },
+        {
+          "tray": false,
+          "packageType": "leaf6",
+          "product": "pure-leaf-sweet-tea",
+          "height": 8,
+          "facings": 1,
+          "depth": 1,
+          "depthHeights": [
+            8
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pure-leaf-sweet-tea",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "section": "front",
+          "edge": "front",
+          "frontEnabled": true,
+          "backEnabled": false,
+          "zoneEdge": "front",
+          "home": "4,0",
+          "xIn": 183.16315789473683,
+          "zIn": 0
+        },
+        {
+          "tray": false,
+          "packageType": "leaf6",
+          "product": "pure-leaf-extra-sweet-tea",
+          "height": 8,
+          "facings": 1,
+          "depth": 1,
+          "depthHeights": [
+            8
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pure-leaf-sweet-tea",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "section": "front",
+          "edge": "front",
+          "frontEnabled": true,
+          "backEnabled": false,
+          "zoneEdge": "front",
+          "home": "4,0",
+          "xIn": 191.0631578947368,
+          "zIn": 0
         }
       ]
     },
