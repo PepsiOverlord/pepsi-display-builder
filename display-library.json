@@ -1174,6 +1174,7 @@
     },
     {
       "name": "Meijer Super Bowl",
+      "base": "riser",
       "layout": "advanced",
       "board": {
         "quick": false,
@@ -1206,7 +1207,6 @@
         "kind": "riser",
         "face": "long"
       },
-      "base": "riser",
       "palletFace": "long",
       "stacks": [
         {
