@@ -328,8 +328,8 @@ body.shipping .workbar .views button{grid-column:span 15}
 .workbar .shop #angleField{flex:0 1 232px;flex-direction:row;align-items:center;gap:7px;flex-wrap:nowrap}
 #elevation{width:105px;min-width:60px;accent-color:var(--blue);margin:0;flex:1}
 #degrees{font-variant-numeric:tabular-nums;color:var(--blue);width:29px}
-#floorTools[hidden],#placed[hidden],#resizeGap[hidden],#palletGrid[hidden],#layoutField[hidden],#edgeField[hidden],#dragField[hidden],.free #centerBtn,.free #shipManager>.field,.free #shipSelection .field:has(#shipSection,#shipSlot),.free #shipDialog .field:has(#newSection,#newSlot),.free #dupObject[hidden],.free #sodaSettings .field:has(#caseHeight){display:none!important}
-body.free .workbar .views button:not(.angle){grid-column:span 15}
+#floorTools[hidden],#placed[hidden],#resizeGap[hidden],#palletGrid[hidden],#layoutField[hidden],#edgeField[hidden],#dragField[hidden],.free:not(.palletRun) #centerBtn,.free #shipManager>.field,.free #shipSelection .field:has(#shipSection,#shipSlot),.free #shipDialog .field:has(#newSection,#newSlot),.free #dupObject[hidden],.free #sodaSettings .field:has(#caseHeight){display:none!important}
+body.free:not(.palletRun) .workbar .views button:not(.angle){grid-column:span 15}
 #floorTools{padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid #dfe7f2}
 #floorTools select,#floorTools input{width:100%;min-width:0}
 #floorTools p,#floorTools summary,#placeNote{font-size:12px;line-height:1.4;color:#51667e;margin:6px 0}
@@ -364,6 +364,14 @@ body.free .stack,body.free #build [data-stack-index]{touch-action:none!important
 #sizes[hidden],.left .search[hidden],#products[hidden],#isotonicBrands[hidden],#sodaSettings[hidden],#floorTools .floorRow[hidden],#gapSize[hidden]{display:none!important}
 #chooseHint{color:#526783;font-size:13px;line-height:1.45;margin:0 0 18px}
 
+#activeField[hidden],#newPallet[hidden],.quickRun #floorTools,.deckEditing #newPallet,.deckEditing #activeField{display:none!important}
+#activePallet.locked,.deck.locked span,.lockShade span{background:#743f0c;color:white}
+#newPallet{font-size:12px;padding:6px 9px}
+.lockShade{pointer-events:none;position:absolute;box-shadow:inset 0 0 0 2px #b76900;z-index:4}
+.lockShade span{font-weight:700;font-size:11px;display:inline-block;padding:3px 6px;border-radius:3px}
+.floorHit.deck.locked{background:repeating-linear-gradient(135deg,#ffb72f30 0 5px,transparent 5px 13px);cursor:grab}
+.floorHit.deck.locked.chosen span{background:#743f0c;color:white}
+#sodaSettings[inert],#placed[inert],#shipSelection[inert]{opacity:.65}
 #deckToggle[hidden],#deckActions[hidden],.deckEditing .workbar .edits,.deckEditing #edgeField,.deckEditing #dragField,.deckEditing #floorTools,.deckEditing #sodaSettings,.deckEditing #chooseHint,.deckEditing #shipManager,.deckEditing .workbar .shipActions{display:none!important}
 #deckToggle,#deckActions .action,#deckActions select{font-size:12px;padding:6px 9px;min-height:31px}
 #deckToggle[aria-pressed=true]{background:#054dd5;color:white}
@@ -376,6 +384,9 @@ body.free .stack,body.free #build [data-stack-index]{touch-action:none!important
 .deck span{position:absolute;left:6px;top:6px;background:#172839;color:#fff;padding:3px 7px;border-radius:5px;font:bold 13px Arial;pointer-events:none}
 .deck.chosen span{color:#122842;background:#ffce42}
 .deck:focus-visible{outline:3px solid #19cbd5}
+.floorHit.deck.swapHere{background:#1dd8ae55;box-shadow:inset 0 0 0 4px #008461}
+.floorHit.deck.insertLeft{box-shadow:inset 6px 0 #00af88,inset 8px 0 white}
+.floorHit.deck.insertRight{box-shadow:inset -6px 0 #00af88,inset -8px 0 white}
 .deckEditing #build{overflow:visible}
 @media(max-width:650px){#deckActions .action,#deckActions select,#deckToggle{font-size:11px;padding:5px 6px}#deckActions{gap:4px}}
 
@@ -387,16 +398,19 @@ body.free .stack,body.free #build [data-stack-index]{touch-action:none!important
 <div id="shipEditBar" hidden><span id="shipEditTitle"></span><button class="action" id="shipCancel">Cancel</button><button class="action primary" id="shipApply">Apply to display</button></div>
 <div class="shop"><label id="angleField" hidden>Elevation <input type="range" min="10" max="65" step="1" value="30" id="elevation"><output id="degrees" for="elevation">30°</output></label><span id="surfaceError" hidden></span><label>Display type<select id="displayType"><option value="standard">Standard Display</option><option value="shelved">Shelved Shipper</option><option value="stacker">Case Stacker</option></select></label>
 <label id="layoutField">Layout<select id="layoutMode"><option value="standard">Standard Layout</option><option value="advanced">Advanced Layout</option></select></label>
+<label id="activeField" hidden>Build on<select id="activePallet" aria-label="Active pallet"></select></label>
+<button type="button" class="action" id="newPallet" hidden title="Add a pallet at the right end">+ Pallet</button>
 <button type="button" class="action" id="deckToggle" aria-pressed="false" hidden>Pallet Editing</button>
 
-<label id="edgeField" hidden>Add from<select id="addEdge"><option value="front">Front</option><option value="right">Right</option><option value="back">Backside</option><option value="left">Left</option></select></label>
-<label id="dragField">Drag<select id="dragMode"><option value="move">Move/Swap Stacks</option><option value="flavor">Swap Flavors</option></select></label>
+<label id="edgeField" hidden>Add from<select id="addEdge"><option value="front">Front</option><option value="center">Center</option><option value="right">Right</option><option value="back">Backside</option><option value="left">Left</option></select></label>
+<label id="dragField">Drag<select id="dragMode"><option value="move">Move/Swap Stacks</option><option value="flavor">Swap Flavors</option><option id="dragPallet" value="pallet" hidden>Move/Swap Pallets</option></select></label>
 <label id="brandField" hidden>Shipper brand<select id="fixBrand"></select></label>
 <label id="zoneField" hidden>Section<select id="fixZone"></select></label><label>Display base<select id="baseType"><option value="floor">None</option><option value="riser">Grocery Pallet/Plastic</option><option value="wood">Grocery Pallet</option><option value="plastic">Pepsi Pallet</option></select></label>
 <label id="palletOptions" hidden>Pallet orientation<select id="palletFace"><option value="long">Long side out</option><option value="short">Short side out</option></select></label></div>
 <div id="deckActions" hidden>
  <select aria-label="Add pallet toward" id="deckDir"><option value="right">Right</option><option value="left">Left</option><option value="front">Front</option><option value="back">Backside</option></select>
  <button class="action" id="deckAdd">+ Add pallet</button>
+ <button class="action" id="deckLock">Lock pallet</button>
  <button class="action" id="deckRemove">Remove selected</button>
  <button class="action" id="deckPrune">Remove all empty</button>
 </div>
@@ -1043,10 +1057,228 @@ const preferredTray=key=>trayPreferences[trayBrand(key)]===true;
 let board=null, standardDraft=null, advancedDraft=null;
 const free=()=>!!board&&!fixture, gap=s=>s?.kind==='gap';
 const crossEdge=e=>e==='right'||e==='left', epsilon=.00001;
-function addEdge(){
- return directions.includes(currentView)?currentView:$('addEdge').value
+// All pallet coordinates share one stationary origin. Neither changing the
+// active pallet nor extending the run translates the existing world.
+const quick=()=>free()&&board.quick===true;
+const run=()=>usingDecks()&&Array.isArray(board.pallets);
+const activeCell=()=>cells().find(c=>cellKey(c)===board.active)||cells()[0];
+const locks=()=>run()?board.pallets.filter(p=>p.locked):[];
+const keyAt=r=>{
+ const {w,d}=deckSize();
+ return cellKey({x:Math.floor((r.x+r.width/2)/w),z:Math.floor((r.z+r.depth/2)/d)})
+};
+function touches(r,p){
+ const {w,d}=deckSize(),pad=Math.min(supportInset(r),.49*r.width,.49*r.depth);
+ return r.x+pad<(p.x+1)*w-epsilon&&r.x+r.width-pad>p.x*w+epsilon&&
+        r.z+pad<(p.z+1)*d-epsilon&&r.z+r.depth-pad>p.z*d+epsilon
 }
-function toAdvanced(){
+function blocked(r){return locks().some(p=>touches(r,p))}
+function frozen(s){return !!s&&run()&&locks().some(p=>cellKey(p)===s.home||touches(footprint(s),p))}
+function refuse(msg='Pallet locked. Unlock it in Overhead → Pallet Editing.'){
+ notice(msg,true);return false
+}
+function focusRow(s){
+ if(!run()||!s)return;
+ const key=s.home||keyAt(footprint(s));
+ if(cells().some(c=>cellKey(c)===key))board.active=key
+}
+function activate(key){
+ board.active=key;chosenDeck=deckMode?key:null;
+ selectedIndex=-1;priorTarget=freshRow=recentAdd=null;waitingForFlavor=false;render()
+}
+function adoptRun(){
+ if(!usingDecks())return;
+ setDecks(cells());
+ for(const s of stacks){
+  if(!s.home)s.home=keyAt(footprint(s));
+  if(!s.zoneEdge)s.zoneEdge=s.edge
+ }
+ board.active=activeCell()?cellKey(activeCell()):null;
+ board.kind=$('baseType').value;board.face=$('palletFace').value
+}
+function changeSupport(){
+ if(locks().length){
+  setBase(board.kind,board.face);return refuse()
+ }
+ recentAdd=null;
+ setBase($('baseType').value,$('palletFace').value);
+ if(!fixture&&!free()&&$('baseType').value!=='floor'){
+  toAdvanced(true);
+ }else{
+  if(quick()&&!usingDecks()&&!stacks.length)board=null;
+  if(usingDecks()){adoptRun();extendBase()}
+  render()
+ }
+}
+// Search one physical footprint at a time. Aisle order is reversed at
+// the rear. X stays in world space for placement, selection and export.
+function onCell(a,edge,p,others){
+ const {w,d}=deckSize(),m=shellLip(a),tol=supportInset(a)+epsilon;
+ const x0=p.x*w,z0=p.z*d,X=x0+w,Z=z0+d;
+ const margin=(span,step)=>{
+  if(step<span-epsilon&&a.s.packageType!=='6pk')return m;
+  const extra=Math.ceil((span-epsilon)/step)*step-span;
+  return extra<=2*tol?Math.max(m,extra/2):m
+ };
+ const mx=margin(w,a.width),mz=margin(d,a.depth);
+ const left=x0-mx,right=X-a.width+mx,front=z0-mz,rear=Z-a.depth+mz;
+ const local=others.filter(r=>r.x<X+tol&&r.x+r.width>x0-tol&&r.z<Z+tol&&r.z+r.depth>z0-tol);
+ const xs=new Set([left,right,x0,X-a.width]),zs=new Set([front,rear,z0,Z-a.depth]);
+ let lo=z0,hi=Z;
+ for(const r of local){
+  xs.add(r.x+r.width);xs.add(r.x-a.width);
+  zs.add(r.z+r.depth);zs.add(r.z-a.depth);
+  // Neighbor seams are useful snap points, but cannot define this
+  // pallet's center band, even where a shell lip crosses the seam.
+  if(r.s.home!==cellKey(p))continue;
+  const side=r.s.zoneEdge||r.s.edge;
+  if(side==='front')lo=Math.max(lo,r.z+r.depth);
+  if(side==='back')hi=Math.min(hi,r.z)
+ }
+ const mid=Math.max(lo,Math.min(hi-a.depth,z0+(d-a.depth)/2));
+ if(edge==='center')zs.add(mid);
+ const targetX=edge==='back'||edge==='right'?right:left;
+ const targetZ=edge==='center'?mid:edge==='back'||edge==='left'?rear:front;
+ let best=null;
+ const wide=a.width>w+2*tol,tall=a.depth>d+2*tol;
+ for(const x of xs)for(const z of zs){
+  if(wide?Math.abs(x-targetX)>epsilon:x<x0-tol||x+a.width>X+tol)continue;
+  if(tall?Math.abs(z-targetZ)>epsilon:z<z0-tol||z+a.depth>Z+tol)continue;
+  const r={...a,x,z};
+  if(!opening(r,others)||blocked(r))continue;
+  const dx=Math.abs(x-targetX),dz=Math.abs(z-targetZ);
+  // Prefer seats that meet the opposing row. This permits interlocking
+  // perpendicular footprints without assuming a particular SKU.
+  const contact=local.reduce((v,b)=>v+((Math.abs(z-b.z-b.depth)<epsilon||Math.abs(z+a.depth-b.z)<epsilon)?
+    Math.max(0,Math.min(x+a.width,b.x+b.width)-Math.max(x,b.x)):0),0);
+  // On a tie, avoid trapping a sliver narrower than one package.
+  const sliver=[x-left,right-x].some(v=>v>epsilon&&v<Math.min(a.width,a.depth)-epsilon);
+  const rank=[crossEdge(edge)?dx:dz,edge==='back'?-contact:0,edge==='back'&&sliver?1:0,crossEdge(edge)?dz:dx];
+  const t=best?rank.findIndex((v,i)=>Math.abs(v-best.rank[i])>epsilon):-1;
+  if(!best||t>=0&&rank[t]<best.rank[t])best={x,z,rank,home:cellKey(p)}
+ }
+ return best
+}
+function chooseSeat(s,others,key,list=cells(),only=false){
+ const a=footprint(s),edge=s.zoneEdge||s.edge;
+ const p=list.find(c=>cellKey(c)===key)||list[0]||{x:0,z:0};
+ const sign=edge==='left'?-1:1;
+ const choices=list.filter(c=>!c.locked&&c.z===p.z&&(cellKey(c)===key||!only&&sign*(c.x-p.x)>0&&!others.some(b=>touches(b,c))))
+  .sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x)||sign*(a.x-b.x));
+ for(const c of choices){
+  const hit=onCell(a,edge,c,others);
+  if(hit)return hit
+ }
+ if(only)return null;
+ const span=spanOf(list);
+ let x=list.length?(sign<0?span.x-1:span.x+span.cols):0;
+ for(let n=0;n<252;n++,x+=sign){
+  const c={x,z:p.z},hit=onCell(a,edge,c,others);
+  if(hit)return {...hit,extra:c}
+ }
+ return null
+}
+function placeSeat(s,hit,list){
+ if(hit.extra)list=[...list,hit.extra];
+ setDecks(list);s.home=board.active=hit.home;setPoint(s,hit)
+}
+function addToRun(s){
+ const edge=gap(s)||isShip(s)?addEdge():s.edge;
+ priorTarget=null;
+ s.zoneEdge=edge;s.edge=edge==='center'?'front':edge;
+ s.caseHeight=board.scale;
+ const plan={row:s,grid:board,original:cells(),active:board.active};
+ const seat=chooseSeat(s,stacks.map(footprint),board.active);
+ if(!seat)return refuse('No open pallet position.');
+ placeSeat(s,seat,plan.original);selectedIndex=stacks.push(s)-1;
+ extendBase();
+ if(!gap(s)&&!isShip(s))loadControls(s);
+ recentAdd=plan;render()
+}
+// While finishing a new item, retry the original layout with its final
+// package, depth and orientation. Only provisional supports can be removed.
+function editOnRun(s,delta,anchor){
+ const reload=msg=>{if(stacks[selectedIndex]===s&&!gap(s)&&!isShip(s))loadControls(s);render();return refuse(msg)};
+ if(frozen(s))return reload();
+ const next={...s,...delta},prev=footprint(s),a=footprint(next);
+ const others=stacks.filter(b=>b!==s).map(footprint);
+ const pending=recentAdd?.row===s&&recentAdd.grid===board&&recentAdd.original;
+ if(delta.edge&&s.zoneEdge!=='center')next.zoneEdge=next.edge;
+ if(anchor&&(prev.width!==a.width||prev.depth!==a.depth)){
+  const edge=next.zoneEdge||next.edge;
+  if(pending){
+   const seat=chooseSeat(next,others,recentAdd.active,pending);
+   if(!seat)return reload('No open pallet position.');
+   placeSeat(next,seat,pending)
+  }else{
+   if(edge==='right'||edge==='back')a.x+=prev.width-a.width;
+   if(edge==='back'||edge==='left')a.z+=prev.depth-a.depth;
+   if(edge==='center')a.z+=(prev.depth-a.depth)/2;
+   const home=cells().find(c=>cellKey(c)===s.home);
+   if(home&&(!opening(a,others)||blocked(a)||!touches(a,home))){
+    const hit=onCell(a,edge,home,others);
+    if(!hit)return reload('No room on this pallet. Move a placement first.');
+    Object.assign(a,hit)
+   }
+   setPoint(next,a)
+  }
+ }
+ const dest=footprint(next);
+ if(blocked(dest))return reload();
+ if(!opening(dest,others))return reload('Space occupied. Move a placement first.');
+ if(!anchor){recentAdd=null;next.home=keyAt(dest)}
+ Object.assign(s,next);focusRow(s);extendBase();render();return true
+}
+// Only extend across the run. A depth overhang is reported by syncLayout.
+// Holes are refilled only by a new or physically changed placement.
+function extendRun(){
+ const list=cells().slice(),keys=new Set(list.map(cellKey));
+ const span=spanOf(list);
+ let left=span.x,right=left+span.cols-1;
+ const {w}=deckSize();
+ for(const s of stacks){
+  if(gap(s)||frozen(s))continue;
+  const r=footprint(s),old=lastFootprints.get(s);
+  if(old&&r.x>=old.x-epsilon&&r.z>=old.z-epsilon&&r.x+r.width<=old.endX+epsilon&&r.z+r.depth<=old.endZ+epsilon)continue;
+  const row=Number((s.home||'0,0').split(',')[1]);
+  const z=list.some(c=>c.z===row)?row:activeCell()?.z??0;
+  const m=Math.min(supportInset(r)+epsilon,r.width*.49);
+  let first=Math.floor((r.x+m)/w),last=Math.floor((r.x+r.width-m)/w);
+  if(list.length&&first>right)first=right+1;
+  if(list.length&&last<left)last=left-1;
+  for(let x=first;x<=last;x++){
+   const c={x,z},key=cellKey(c);
+   if(!keys.has(key)){list.push(c);keys.add(key);left=Math.min(left,x);right=Math.max(right,x)}
+  }
+ }
+ if(list.length!==board.pallets.length)setDecks(list)
+}
+function flipLocal(horizontal,flush=false){
+ const key=board.active,c=activeCell();
+ if(!c||c.locked)return refuse();
+ const rows=stacks.filter(s=>s.home===key),others=stacks.filter(s=>s.home!==key).map(footprint);
+ if(!rows.length)return;
+ if(rows.some(frozen))return refuse();
+ const {w,d}=deckSize(),min=Math.min(...rows.map(s=>s.zIn));
+ const changes=rows.map(s=>{
+  const r=footprint(s),next={...s},k=isShip(s)?'facing':'edge';
+  if(flush)next.zIn=s.zIn-min+c.z*d*5/board.scale;
+  else{
+   if(horizontal)r.x=2*c.x*w+w-r.x-r.width;else r.z=2*c.z*d+d-r.z-r.depth;
+   if(crossEdge(s[k])===horizontal)next[k]=directions[(directions.indexOf(s[k])+2)%4];
+   if(s.zoneEdge!=='center')next.zoneEdge=next.edge;
+   setPoint(next,r)
+  }
+  return next
+ });
+ if(changes.map(footprint).some(r=>blocked(r)||!opening(r,others)))return refuse('No room to reverse this pallet.');
+ rows.forEach((s,i)=>Object.assign(s,changes[i]));recentAdd=null;extendBase();render()
+}
+
+function addEdge(){
+ return currentView==='center'||directions.includes(currentView)?currentView:$('addEdge').value
+}
+function toAdvanced(standard=false,legacy=false){
  const p=sectionPlan(),a=palletLayout(p.width,'front'),b=palletLayout(p.depth,'right');
  const next=[];
  for(const band of p.sections)for(const l of band.lanes){
@@ -1054,13 +1286,27 @@ function toAdvanced(){
   if(!isShip(s))s.packageType=s.packageType||'12';
   s.section='front';s.frontEnabled=true;s.backEnabled=false;
   s.edge=band.name==='back'?'back':'front';
+  s.zoneEdge=band.name;
   s.xIn=(l.x+(a.width-p.width)/2)/p.px;
   s.zIn=(l.z+(b.width-p.depth)/2)/p.px;
   next.push(s)
  }
- board={scale:p.px*5,cols:a.count||1,rows:b.count||1};
+ board={quick:standard,scale:p.px*5,cols:a.count||1,rows:b.count||1};
  stacks=next;editorSide='front';selectedIndex=-1;priorTarget=null;
- const v=currentView==='center'?'front':currentView;
+ if(usingDecks()){
+  if(!legacy)board.rows=1;
+  adoptRun();
+  if(!legacy&&stacks.length){
+   const rows=stacks;stacks=[];setDecks([{x:0,z:0}]);board.active='0,0';
+   for(const s of rows){
+    const hit=chooseSeat(s,stacks.map(footprint),'0,0');
+    if(hit)placeSeat(s,hit,cells());
+    stacks.push(s);extendBase()
+   }
+   board.active='0,0'
+  }
+ }
+ const v=!usingDecks()&&currentView==='center'?'front':currentView;
  setView(v,sideLabel[v],v+'Btn')
 }
 function footprint(s,idx){
@@ -1108,13 +1354,14 @@ function spanOf(list){
  return {x,z,cols:right-x+1,rows:back-z+1}
 }
 function setDecks(list){
+ list=list.slice().sort(deckOrder);
  const {cols,rows}=spanOf(list);
  Object.assign(board,{pallets:list,cols,rows})
 }
 function validDecks(b){
  if(b.pallets===undefined)return true;
  const list=b.pallets;
- if(!Array.isArray(list)||!list.every(p=>p&&[p.x,p.z].every(v=>Number.isSafeInteger(v)&&Math.abs(v)<=10000)))return false;
+ if(!Array.isArray(list)||!list.every(p=>p&&(p.locked===undefined||typeof p.locked==="boolean")&&[p.x,p.z].every(v=>Number.isSafeInteger(v)&&Math.abs(v)<=10000)))return false;
  const bounds=spanOf(list);
  return bounds.cols===b.cols&&bounds.rows===b.rows&&new Set(list.map(cellKey)).size===list.length
 }
@@ -1125,7 +1372,8 @@ function deckFrame(){
 // A narrow bottle-shell lip is not inventory on the adjoining pallet.
 // Ignore the same edge contact for growth, occupancy and removal checks.
 function supportInset(r){
- if(r.s.packageType!=='6pk'||$('baseType').value!=='plastic')return lip();
+ if(r.s.packageType!=='6pk')return lip();
+ if($('baseType').value!=='plastic')return lip()*2;
  const span=caseMetrics(r.s,'short').caseW*3.5;
  return Math.max(lip(),span-deckSize().w)
 }
@@ -1150,31 +1398,130 @@ function supported(r,set){
  needed(r,p=>{if(!set.has(cellKey(p)))ok=false});
  return ok
 }
-function deckChange(list,selection=null){
- const next=new Set(list.map(cellKey)),used=occupancy(),affected=new Set();
- for(const p of cells())if(!next.has(cellKey(p)))for(const i of used.get(cellKey(p))||[])affected.add(i);
- if(affected.size&&!confirm('This change will leave '+affected.size+' placement'+(affected.size===1?'':'s')+' partly or fully unsupported. Products and case counts will stay unchanged. Continue?'))return false;
- recentAdd=null;setDecks(list);chosenDeck=selection;render();return true
+// Group by the saved owner, not by the number in the selector or the
+// footprint of an overhanging shell. The old keys survive until commit.
+function deckOrder(a,b){return a.z-b.z||a.x-b.x}
+function layoutDecks(next,selection,rows,removed=[],transfer=null){
+ const {w,d}=deckSize(),moves=new Map(),list=[];
+ if(transfer){
+  moves.set(selection,transfer);
+  list.push(transfer)
+ }
+ for(const cell of next)if(!rows.has(cell.z))list.push(cell);
+ for(const [z,order] of rows){
+  const first=Math.min(...cells().filter(c=>c.z===z).map(c=>c.x));
+  order.forEach((c,i)=>{
+   const to={...c,x:first+i};
+   moves.set(cellKey(c),to);list.push(to)
+  });
+  // Keep inventory from a removed support outside the compact run.
+  let end=first+order.length;
+  for(const c of removed.filter(c=>c.z===z).sort(deckOrder)){
+   if(stacks.some(s=>s.home===cellKey(c)))moves.set(cellKey(c),{x:end++,z})
+  }
+ }
+ list.sort(deckOrder);
+ const key=selection??board.active,old=cells().find(c=>cellKey(c)===key);
+ let active=moves.get(key)||list.find(c=>cellKey(c)===key);
+ if(!list.includes(active))active=old&&list.find(c=>c.z===old.z&&c.x>=old.x)||
+  (old&&list.filter(c=>c.z===old.z).at(-1))||list[0];
+ const boxes=stacks.map(footprint);
+ const groups=new Map();
+ for(const b of boxes){
+  const owner=b.s.home||keyAt(b),to=moves.get(owner),[fromX,fromZ]=owner.split(',').map(Number);
+  if(!groups.has(owner))groups.set(owner,{to,delta:to?(to.x-fromX)*w:0,dz:to?(to.z-fromZ)*d:0,items:[]});
+  const group=groups.get(owner);
+  b.x+=group.delta;b.z+=group.dz;group.items.push(b);b.group=group
+ }
+ // An exposed shell lip can end up at an interior seam after a swap.
+ // Shift only the entire load within its existing overhang allowance.
+ // Never resize, split, or individually refit a stack.
+ const low=new Map(),high=new Map();
+ for(const g of groups.values()){
+  let a=0,b=0;
+  if(g.to&&g.items.every(t=>t.s.packageType==='6pk')){
+   const start=g.to.x*w;
+   const l=Math.min(...g.items.map(t=>t.x))-start;
+   const r=start+w-Math.max(...g.items.map(t=>t.x+t.width));
+   const lip=Math.min(supportInset(g.items[0]),Math.max(0,-l,-r));
+   if(lip>epsilon){a=Math.min(0,-lip-l);b=Math.max(0,lip+r)}
+  }
+  low.set(g,a);high.set(g,b)
+ }
+ const conflict='There is not enough room for these loads side by side. Check overhangs and stacks spanning multiple pallets.';
+ const constraints=[];
+ for(let i=0;i<boxes.length;i++)for(let j=0;j<i;j++){
+  const a=boxes[i],b=boxes[j];
+  if(a.group===b.group||a.z>=b.z+b.depth-epsilon||b.z>=a.z+a.depth-epsilon)continue;
+  const [left,right]=a.x<b.x?[a,b]:[b,a];
+  const overlap=left.x+left.width-right.x;
+  if(overlap+high.get(left.group)>low.get(right.group)+epsilon)constraints.push([left.group,right.group,overlap])
+ }
+ const offsets=new Map([...groups.values()].map(g=>[g,0]));
+ for(let pass=0;pass<=groups.size;pass++){
+  let changed=false;
+  for(const [l,r,dist] of constraints){
+   const diff=offsets.get(l)+dist-offsets.get(r);
+   if(diff<=epsilon)continue;
+   const shift=Math.min(diff,offsets.get(l)-low.get(l));
+   offsets.set(l,offsets.get(l)-shift);offsets.set(r,offsets.get(r)+diff-shift);
+   if(offsets.get(r)>high.get(r)+epsilon)return refuse(conflict);
+   changed=true
+  }
+  if(!changed)break;
+  if(pass===groups.size)return refuse(conflict)
+ }
+ for(const b of boxes)b.x+=offsets.get(b.group);
+ if(boxes.some((b,i)=>boxes.slice(0,i).some(a=>a.group!==b.group&&intersects(a,b))))return refuse(conflict);
+ const before=new Set(cells().map(cellKey)),after=new Set(list.map(cellKey));
+ const affected=boxes.filter(b=>!gap(b.s)&&supported(footprint(b.s),before)&&!supported(b,after));
+ const parked=boxes.some(b=>b.group.to&&!after.has(cellKey(b.group.to)));
+ if(removed.length&&(affected.length||parked)&&!confirm('Remove the pallet support and close the gap? Inventory on removed pallets will be kept at the right end without a pallet. Case counts will stay the same.'))return false;
+ if(!removed.length&&affected.length)return refuse('This would leave a load without support. Move the spanning stack first.');
+ for(const b of boxes){
+  if(!b.group.to)continue;
+  b.s.home=cellKey(b.group.to);
+  if(b.group.dz)b.s.zIn=b.z*5/board.scale;
+  if(Math.abs(b.group.delta+offsets.get(b.group))>epsilon)b.s.xIn=b.x*5/board.scale
+ }
+ setDecks(list);board.active=active?cellKey(active):null;
+ chosenDeck=deckMode?board.active:null;
+ selectedIndex=-1;recentAdd=priorTarget=freshRow=null;waitingForFlavor=false;
+ render();return true
 }
+function deckChange(list,selection=null){
+ const next=new Set(list.map(cellKey)),removed=cells().filter(p=>!next.has(cellKey(p)));
+ if(removed.some(p=>p.locked))return refuse();
+ if(removed.length){
+  const rows=new Map();
+  for(const p of removed)if(!rows.has(p.z))rows.set(p.z,list.filter(c=>c.z===p.z).sort(deckOrder));
+  return layoutDecks(list,selection,rows,removed)
+ }
+ recentAdd=null;setDecks(list);
+ chosenDeck=next.has(selection)?selection:null;board.active=chosenDeck||(next.has(board.active)?board.active:list.length?cellKey(list[0]):null);
+ selectedIndex=-1;priorTarget=freshRow=null;render();return true
+}
+function reorderDeck(source,target,edge=0){
+ const row=cells().filter(c=>c.z===source.z).sort(deckOrder);
+ const i=row.indexOf(source),j=row.indexOf(target);
+ if(i<0||j<0)return false;
+ if(!edge)[row[i],row[j]]=[row[j],row[i]];
+ else if(i!==j){
+  row.splice(i,1);row.splice(row.indexOf(target)+(edge>0?1:0),0,source)
+ }
+ return layoutDecks(cells(),cellKey(source),new Map([[source.z,row]]))
+}
+
 // Only newly placed or physically changed items request support. Merely
 // rendering, opening a template or changing a flavor must not fill a hole.
 const lastFootprints=new WeakMap();
 function deckBounds(r){return {x:r.x,z:r.z,endX:r.x+r.width,endZ:r.z+r.depth}}
-function growDecks(){
- const list=cells().slice(),keys=new Set(list.map(cellKey));
- for(const s of stacks){
-  const r=footprint(s);
-  const prev=lastFootprints.get(s);
-  if(prev&&r.x>=prev.x-epsilon&&r.z>=prev.z-epsilon&&r.x+r.width<=prev.endX+epsilon&&r.z+r.depth<=prev.endZ+epsilon)continue;
-  needed(r,p=>{const key=cellKey(p);if(!keys.has(key)){keys.add(key);list.push(p)}})
- }
- if(list.length!==board.pallets.length)setDecks(list)
-}
+
 function resizeDecks(cols,rows){
  const f=spanOf(cells()),list=[];
  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
   const p={x:f.x+i,z:f.z+j};
-  if(i>=board.cols||j>=board.rows||!customDecks()||board.pallets.some(v=>cellKey(v)===cellKey(p)))list.push(p)
+  if(i>=board.cols||j>=board.rows||!customDecks()||board.pallets.some(v=>cellKey(v)===cellKey(p)))list.push(cells().find(c=>cellKey(c)===cellKey(p))||p)
  }
  if(!deckChange(list))render()
 }
@@ -1252,20 +1599,11 @@ function candidates(a,others,w,d){
  }
  return [xs,zs]
 }
-// Grow only on a committed edit. A negative edge adds whole pallets before
-// the origin, so translate all coordinates together once, including gaps.
 const lip=()=>board.scale/5*.625;
 function extendBase(){
- if(!free()||$('baseType').value==='floor'||!stacks.length)return;
- if(customDecks())return growDecks();
- const {w,d}=boardSize(),pw=w/board.cols,pd=d/board.rows;
- const boxes=stacks.map(footprint);
- const growth=(pos,size)=>Math.max(0,...boxes.map(r=>extra(size,pos(r)-Math.max(0,supportInset(r)-lip()))));
- const extra=(size,n)=>Math.max(0,Math.ceil((n-lip()-epsilon)/size));
- const left=growth(r=>-r.x,pw),front=growth(r=>-r.z,pd);
- const right=growth(r=>r.x+r.width-w,pw),back=growth(r=>r.z+r.depth-d,pd);
- if(left||front)for(const r of boxes)setPoint(r.s,{x:r.x+left*pw,z:r.z+front*pd});
- board.cols+=left+right;board.rows+=front+back
+ if(!usingDecks())return;
+ if(!customDecks())adoptRun();
+ extendRun()
 }
 // Six by four cap centers. Reserve an equal lip on each side when a
 // seven-pitch pinwheel is slightly wider than the physical Pepsi pallet.
@@ -1349,6 +1687,7 @@ function retryOriginal(s,next){
 function addObject(s){
  if(stacks.length>=250)return notice('The display is full.',true);
  s.section='front';s.edge=s.edge||addEdge();s.frontEnabled=true;s.backEnabled=false;
+ if(run())return addToRun(s);
  if(!stacks.length)board.scale=s.caseHeight||38;
  const sizing=!isShip(s)&&!gap(s)?{row:s,grid:board,tiles:board.pallets,cols:board.cols,rows:board.rows,edge:addEdge(),others:stacks.map(v=>[v,v.xIn,v.zIn])}:null;
  setPoint(s,findSpace(footprint(s),addEdge(),stacks.map(footprint)));
@@ -1359,6 +1698,7 @@ function addObject(s){
  render()
 }
 function revise(s,delta,anchor=true){
+ if(run())return editOnRun(s,delta,anchor);
  const prev=footprint(s),next={...s,...delta},a=footprint(next),{w,d}=boardSize();
  if(!anchor||delta.edge)recentAdd=null;
  if((a.width!==prev.width||a.depth!==prev.depth)&&retryOriginal(s,next)){Object.assign(s,next);render();return true}
@@ -1375,6 +1715,7 @@ function revise(s,delta,anchor=true){
  Object.assign(s,next);extendBase();noteGrowth(s);render();return true
 }
 function mirrorFloor(horizontal){
+ if(run())return flipLocal(horizontal);
  recentAdd=null;
  const p=floorPlan();
  for(const r of p.boxes){
@@ -1388,13 +1729,14 @@ function mirrorFloor(horizontal){
 }
 function cardinalFloor(build,scene){
  const lanes=scene.sections[0].lanes;
+ if(currentView==='center')scene.sections[0].lanes=lanes.filter(l=>stacks[l.idx]?.zoneEdge==='center');
  if(crossEdge(currentView)){
   lanes.sort((a,b)=>a.x-b.x);
   build.style.width=Math.max(1,scene.depth)+'px';build.style.height=scene.height+'px';
   projectEnds(build,scene,currentView)
  }else{
   lanes.sort((a,b)=>b.z-a.z);
-  projectFaces(build,scene,currentView)
+  projectFaces(build,scene,currentView==='center'?'front':currentView)
  }
  for(const el of build.children){
   const i=+el.dataset.stackIndex;
@@ -1403,6 +1745,7 @@ function cardinalFloor(build,scene){
   axisDrag(el,i,scene);
   if(i===selectedIndex)el.style.outline='2px solid #1460ea'
  }
+ if(movingDecks()&&!crossEdge(currentView))faceDecks(scene);
  shipReady=Promise.all(scene.jobs);fitBuild();renderCounts()
 }
 function baseOffset(view){
@@ -2003,6 +2346,7 @@ function chooseCatalog(category){
  isotonicBrand='';browse(category)
 }
 function beginProduct(){
+ if(frozen(stacks[selectedIndex])){selectedIndex=-1;priorTarget=freshRow=null}
  if(ps.value&&allowed(ps.value,sizeSelect.value)){
   addForCurrentView();freshRow=fixture?null:stacks[selectedIndex];return
  }
@@ -2026,6 +2370,7 @@ function pickFlavor(id,key){
    next.height=PACKS[key].height;next.depthHeights=next.stairStep?backStairValues(next.height,s.depth):Array(s.depth).fill(next.height)
   }
   if(free()){
+   if(run()){const plan=recentAdd;if(editOnRun(row,next,true)){selectedIndex=stacks.indexOf(row);loadControls(row);recentAdd=plan;render()}return}
    if(!retryOriginal(row,next)&&!opening(footprint(next),stacks.filter(v=>v!==row).map(footprint)))setPoint(next,findSpace(footprint(next),next.edge,stacks.filter(v=>v!==row).map(footprint)));
    Object.assign(row,next);extendBase()
   }else writeSection(row,next);
@@ -2034,8 +2379,9 @@ function pickFlavor(id,key){
  if(!fixture&&selectedIndex>=0)updateSelected();else render()
 }
 function blankDisplay(){
+ if(locks().length)return refuse('Unlock the pallets before clearing this display.');
  stacks=[];selectedIndex=-1;priorTarget=freshRow=null;waitingForFlavor=false;
- if(free()){board.cols=board.rows=1;delete board.pallets;exitDecks()}
+ if(free()){board.cols=board.rows=1;delete board.pallets;exitDecks();if(usingDecks())adoptRun()}
  manualHeight=false;
  if(!fixture){
   $('facings').value=$('depth').value=1;$('orientation').value='long';
@@ -2057,7 +2403,7 @@ $("replacePrevious").onclick=()=>{
  const changed={...section,product:ps.value,packageType:key,tray:hasTray(key)&&$("tray").checked};
  if(!allowed(section.mixedFrontProduct,key)){changed.mixedFrontProduct=ps.value;changed.mixedEnabled=false}
  if(free()&&!revise(row,changed))return;
- writeSection(row,changed);selectedIndex=stacks.indexOf(row);loadControls(row);render()
+ if(!free())writeSection(row,changed);selectedIndex=stacks.indexOf(row);loadControls(row);render()
 };
 let activeCatalog="",activeBrand="",manualHeight=false;
 const sizeSelect=$("packageType"),mixedSelect=$("mixedFrontProduct");
@@ -2459,8 +2805,7 @@ function setBase(base,face,legacyStore){
  $("palletOptions").hidden=!["riser","wood"].includes($("baseType").value);
 }
 
-$("baseType").onchange=()=>{recentAdd=null;setBase($("baseType").value,$("palletFace").value);extendBase();render()};
-$("palletFace").onchange=()=>{recentAdd=null;extendBase();render()};
+$('baseType').onchange=$('palletFace').onchange=changeSupport;
 function sample(p,small=false){
  const box=document.createElement("span");box.className="sample"+(small?" small":"");box.style.setProperty("--c",p.color);
  box.dataset.sku=p.id;box.dataset.gatorade=String(GATORADE_PRODUCTS.includes(p));box.setAttribute("aria-hidden","true");return box;
@@ -2593,6 +2938,7 @@ function slotMenu(el,section,row=null){
  optList(el,labels,slot)
 }
 function selectShip(i,follow=true){
+ focusRow(stacks[i]);
  const s=stacks[i];if(!isShip(s))return;
  const target=follow&&!free()?s.section:currentView;
  editorSide=s.section;selectedIndex=i;priorTarget=null;
@@ -2637,6 +2983,7 @@ function syncEmbedded(plan){
  $('shipWarning').textContent=alerts.join(' ');$('shipWarning').hidden=!alerts.length
 }
 function startEmbedded(row,slot=null){
+ if(slot===null&&frozen(row))return refuse();
  editingShip={parent:displaySnapshot(),row,slot,zoom:displayZoom,query:$('search').value};
  document.body.classList.add('in-ship');$('shipEditBar').hidden=false;
  $('shipEditTitle').textContent=sideLabel[row.section]+' · '+(slot===null?'Edit shipper':'New shipper');
@@ -2653,6 +3000,14 @@ function finishEmbedded(apply){
  if(apply&&parent.board&&slot===null){
   const saved=board;board=parent.board;
   const valid=opening(footprint({...row,fixture,stacks}),parent.stacks.filter(s=>s!==row).map(footprint));
+  if(valid&&parent.board.pallets?.some(p=>p.locked)){
+   const after=footprint({...row,fixture,stacks});
+   const unit=caseMetrics({packageType:'12',caseHeight:parent.board.scale},'short').caseW;
+   const axes=parent.base==='plastic'?[7,7]:parent.pallet==='short'?[8,9]:[9,8];
+   if(parent.board.pallets.some(p=>p.locked&&intersects(after,{x:p.x*unit*axes[0],z:p.z*unit*axes[1],width:unit*axes[0],depth:unit*axes[1]}))){
+    board=saved;alert('This shipper would extend onto a locked pallet.');return
+   }
+  }
   board=saved;
   if(!valid){alert('This shipper would overlap another placement. Reduce its size or cancel and move it first.');return}
  }
@@ -2678,7 +3033,7 @@ $('addShipBtn').onclick=()=>{
  optList($('shipSource'),[['shelved','Shelved Shipper'],['stacker','Case Stacker'],...sources.map((t,i)=>['saved-'+i,'Library · '+t.name])],'shelved');
  optList($('newBrand'),Object.entries(marks),currentShip()?.fixture.brand||'pepsi');
  optList($('newSection'),sectionMenu,editorSide);optList($('newFacing'),facingMenu,editorSide==='back'?'back':'front');
- if(free())$('newFacing').value=addEdge();
+ if(free())$('newFacing').value=addEdge()==='center'?'front':addEdge();
  slotMenu($('newSlot'),editorSide);sourceChanged();$('shipDialog').showModal()
 };
 $('shipSource').onchange=sourceChanged;
@@ -2699,6 +3054,7 @@ $('shipSection').onchange=e=>positionShip(currentShip(),e.target.value,aisleRows
 $('shipSlot').onchange=e=>positionShip(currentShip(),editorSide,+e.target.value);
 $('editShip').onclick=()=>startEmbedded(currentShip());
 $('copyShip').onclick=()=>{
+ if(frozen(currentShip()))return refuse();
  const s=currentShip();addEmbedded(s.fixture,s.stacks,s.section,s.facing,aisleRows(s.section).indexOf(s)+1,false)
 };
 $('shipDone').onclick=()=>{selectedIndex=-1;priorTarget=null;syncButtons();render()};
@@ -3829,6 +4185,7 @@ function render(){
  $('chooseHint').hidden=!noProduct||!canChoose;
  if(waitingForFlavor)notice('Select a flavor in Products to add it.');
  syncDecks();
+ syncRun();
 
  $('angleField').hidden=currentView!=='elevated';$('surfaceError').hidden=true;
  if(spatial(currentView))return renderSpatial();
@@ -3923,7 +4280,7 @@ function render(){
  // Builder and preview share the same projection for each camera.
  const EXPORT_VIEWS=[{id:"overhead",title:"Overhead",btn:"overheadBtn"},{id:"front",title:"Front side",btn:"frontBtn"},{id:"right",title:"Right side",btn:"rightBtn"},{id:"back",title:"Backside",btn:"backBtn"},{id:"left",title:"Left side",btn:"leftBtn"},{id:"center",title:"Center only",btn:"centerBtn"},{id:"elevated",title:"Elevated Front",btn:"elevatedBtn"},{id:"iso",title:"Isometric",btn:"isoBtn"}];
  function hasViewContent(id){
-  if(free())return id!=='center'&&(!!stacks.length||hasDecks());
+  if(free())return id==='center'?run()&&stacks.some(s=>s.zoneEdge==='center'&&!gap(s)):(!!stacks.length||hasDecks());
   if(spatial(id))return !!fixture||!!stacks.length;
   if(fixture)return ["front","back","left","right"].includes(id);
   if(id==="center")return hasCenter();
@@ -4857,6 +5214,7 @@ for(const [id,max,min] of [["depth",8,1],["facings",null,1],["height",15,1],["ca
 function resetTray(){priorTarget=null;$("tray").checked=preferredTray(sizeSelect.value);showReplacement()}
 function deleteSelected(){
  if(fixture){if(selectedIndex>=0)stacks.splice(selectedIndex,1);resetItem();render();return}
+ if(frozen(stacks[selectedIndex]))return refuse();
  const row=stacks[selectedIndex];if(!hasSection(row))return;
  if(isShip(row)){stacks.splice(selectedIndex,1);selectedIndex=-1;resetTray();render();return}
  // Templates may contain both faces of one row. Delete the selected face only.
@@ -4911,7 +5269,7 @@ function setView(view,title,btnId){
  // Only section tabs change the editor target. Side cameras are inspections
  // of the same display. A new target does not inherit selection from the other face.
  if(!fixture&&!free()&&(view==="front"||view==="back"||view==="center")&&view!==editorSide){editorSide=view;selectedIndex=-1;resetTray();}
- if(free()&&!currentShip()&&!gap(stacks[selectedIndex])&&view!==currentView&&directions.includes(view)){
+ if(free()&&!currentShip()&&!gap(stacks[selectedIndex])&&view!==currentView&&(directions.includes(view)||view==='center')){
   selectedIndex=-1;resetTray()
  }
  currentView=view;$("viewTitle").textContent=title;
@@ -5033,6 +5391,7 @@ function notice(msg,bad=false){
  const el=$('placeNote');el.hidden=!msg;el.textContent=msg;el.classList.toggle('bad',bad)
 }
 function pickObject(i,side){
+ if(i>=0)focusRow(stacks[i]);
  selectedIndex=i;priorTarget=null;
  if(!free()&&side){editorSide=side;updateEditorLabels()}
  if(stacks[i])loadControls(stacks[i]);else resetTray();
@@ -5041,8 +5400,8 @@ function pickObject(i,side){
 function syncLayout(){
  const on=free(),s=stacks[selectedIndex],top=currentView==='overhead';
  document.body.classList.toggle('free',on);
- $('layoutField').hidden=!!fixture;$('layoutMode').value=on?'advanced':'standard';
- $('edgeField').hidden=!on||directions.includes(currentView);
+ $('layoutField').hidden=!!fixture;$('layoutMode').value=on&&!quick()?'advanced':'standard';
+ $('edgeField').hidden=!on||directions.includes(currentView)||currentView==='center';
  $('dragField').hidden=!!fixture||(!top&&(!on&&crossEdge(currentView)||spatial(currentView)));
  $('floorTools').hidden=!on;$('overhang').hidden=true;
  notice(!fixture&&top?(on?'Drag to move or swap. Add gaps in Settings.':'Drag between stacks to reorder or swap flavors.'):on?(directions.includes(currentView)?'Drag horizontally or use Overhead. ':'')+'Adding from '+sideLabel[addEdge()]+'.':'');
@@ -5052,14 +5411,14 @@ function syncLayout(){
  const keys=customDecks()?new Set(board.pallets.map(cellKey)):null;
  if(keys)for(const r of boxes)lastFootprints.set(r.s,deckBounds(r));
  const over=boxes.filter(r=>w&&!gap(r.s)&&!(keys?supported(r,keys):insideBoard(r,w,d))).map(r=>r.idx+1);
- $('overhang').hidden=!over.length;$('overhang').textContent=(keys?'Missing pallet support under ':'Pallet overhang on ')+over.map(i=>'#'+i).join(', ');
+ $('overhang').hidden=!over.length;$('overhang').textContent=(keys?'Overhang or missing support under ':'Pallet overhang on ')+over.map(i=>'#'+i).join(', ');
  optList($('objectPick'),[[-1,'New product'],...stacks.map((r,i)=>[i,'#'+(i+1)+' · '+(gap(r)?(r.orientation==='short'?'Short':'Long')+' gap':isShip(r)?marks[r.fixture.brand]+' shipper':fullName(r.product,r.packageType||'12'))])],selectedIndex);
  $('palletGrid').hidden=!w;$('gridW').value=board.cols;$('gridD').value=board.rows;
  $('placed').hidden=!s;$('resizeGap').hidden=!gap(s);$('dupObject').hidden=isShip(s);
  $('sodaSettings').hidden=!!currentShip()||gap(s);
  $('gapSize').hidden=$('addGap').parentElement.hidden=!sizeSelect.value;
  if(sizeSelect.value)$('gapSize').textContent='Gap uses '+PACKS[sizeSelect.value].label+' from '+sideLabel[addEdge()]+'.';
- const edge=s?.edge||addEdge();
+ const edge=s?.zoneEdge||s?.edge||addEdge();
  $('stackSettingsTitle').innerHTML='Stack settings <span class="face-tag">'+sideLabel[edge]+'</span>';
  $('depthHeightsLabel').textContent='Depth heights ('+sideLabel[edge]+' inward)';
  $('mixedProductLabel').textContent=sideLabel[edge]+' product';$('mixedDepthLabel').textContent=sideLabel[edge]+' product depth';
@@ -5073,6 +5432,7 @@ function syncLayout(){
  }
 }
 $('layoutMode').onchange=()=>{
+ if(run()){board.quick=$('layoutMode').value==='standard';recentAdd=null;render();return}
  if(free()){
   if(!confirm('Return to your Standard draft? Your Advanced layout stays available in this session. Save it in Display Library to keep it after closing.'))return render();
   advancedDraft=displaySnapshot();restoreDisplay('standard',standardDraft);
@@ -5101,6 +5461,7 @@ $('applyXY').onclick=()=>{
  revise(s,{xIn:x===+s.xIn.toFixed(3)?s.xIn:x,zIn:z===+s.zIn.toFixed(3)?s.zIn:z},false)
 };
 $('flushFront').onclick=()=>{
+ if(run())return flipLocal(false,true);
  recentAdd=null;
  const min=Math.min(...stacks.map(s=>s.zIn));
  stacks.forEach(s=>s.zIn-=min);extendBase();render()
@@ -5113,6 +5474,7 @@ for(const id of ['gridW','gridD'])$(id).onchange=()=>{
 };
 function flavorPair(i,j,a=editorSide,b=editorSide,apply=false){
  const A=stacks[i],B=stacks[j],face=(r,k)=>k==='back'?backAsStack(r):r;
+ if(frozen(A)||frozen(B))return false;
  if(!A||!B||i===j||[A,B].some(r=>isShip(r)||gap(r)))return false;
  const x=face(A,a),y=face(B,b);
  if((x.packageType||'12')!==(y.packageType||'12')||!!x.mixedEnabled!==!!y.mixedEnabled)return false;
@@ -5124,6 +5486,64 @@ function flavorPair(i,j,a=editorSide,b=editorSide,apply=false){
  }
  return true
 }
+function lockSelected(){
+ const p=cells().find(c=>cellKey(c)===chosenDeck);
+ if(!p)return;
+ p.locked=!p.locked;
+ board.active=chosenDeck;selectedIndex=-1;freshRow=priorTarget=recentAdd=null;
+ render()
+}
+$('deckLock').onclick=lockSelected;
+$('activePallet').onchange=e=>activate(e.target.value);
+$('newPallet').onclick=()=>{
+ const list=cells(),p=activeCell(),span=spanOf(list);
+ const c={x:list.length?span.x+span.cols:0,z:p?.z||0};
+ deckChange([...list,c],cellKey(c))
+};
+function syncRun(){
+ const on=run(),s=stacks[selectedIndex],locked=frozen(s);
+ document.body.classList.toggle('palletRun',on);
+ $('dragPallet').hidden=!on;
+ if(!on&&$('dragMode').value==='pallet')$('dragMode').value='move';
+ document.body.classList.toggle('quickRun',quick());
+ $('activeField').hidden=!on||deckMode;
+ $('newPallet').hidden=!on||deckMode;
+ $('baseType').disabled=$('palletFace').disabled=!!locks().length;
+ $('centerBtn').hidden=free()&&!on;
+ for(const id of ['sodaSettings','placed','shipSelection'])$(id).inert=!!locked;
+ $('deleteTopBtn').disabled=!!locked;
+ if(!on)return;
+ const options=cells().map((p,i)=>[cellKey(p),'Pallet '+(i+1)+(p.locked?' · Locked':'')]);
+ optList($('activePallet'),options.length?options:[['','No pallets']],board.active||'');
+ $('activePallet').disabled=!options.length;
+ $('activePallet').classList.toggle('locked',!!activeCell()?.locked);
+ if(deckMode)return;
+ if(movingDecks())return notice(crossEdge(currentView)?'Use Overhead to move pallets horizontally.':moveHint);
+ if(locked||activeCell()?.locked)notice('Locked pallet. Choose another pallet or use Overhead → Pallet Editing to unlock.',true);
+ else if(quick())notice('Adding from '+sideLabel[addEdge()]+' on the selected pallet.');
+}
+function lockOverlay(r,paint){
+ for(const c of locks()){
+  const {w,d}=deckSize(),el=document.createElement('div');
+  el.className='lockShade';el.innerHTML='<span>Locked</span>';
+  paint(el,{x:c.x*w-r.scene.ox,z:c.z*d-r.scene.oz,width:w,depth:d});
+  $('build').append(el)
+ }
+}
+function dropAllowed(s,loc,target,ox=0,oz=0){
+ if(!run())return true;
+ if(frozen(s)||frozen(target?.s))return false;
+ if(blocked({...loc,x:loc.x+ox,z:loc.z+oz}))return false;
+ if(target){
+  const p=footprint(s);
+  if(blocked({...footprint(target.s),x:p.x,z:p.z}))return false
+ }
+ return true
+}
+function assignHome(s){
+ if(run())s.home=keyAt(footprint(s))
+}
+
 function exitDecks(){
  deckMode=false;chosenDeck=null
 }
@@ -5141,20 +5561,22 @@ function syncDecks(){
  const list=cells(),used=occupancy(),count=list.length;
  const i=list.findIndex(v=>cellKey(v)===chosenDeck);
  if(i<0)chosenDeck=null;
- const n=used.get(chosenDeck)?.length||0,empty=list.filter(v=>!used.has(cellKey(v))).length;
- $('deckRemove').disabled=i<0;$('deckPrune').disabled=!empty;
+ const n=used.get(chosenDeck)?.length||0,empty=list.filter(v=>!v.locked&&!used.has(cellKey(v))).length;
+ $('deckRemove').disabled=i<0||!!list[i]?.locked;$('deckPrune').disabled=!empty;
+ $('deckLock').disabled=i<0;$('deckLock').textContent=list[i]?.locked?'Unlock pallet':'Lock pallet';
  $('deckPrune').textContent='Remove all empty'+(empty?' ('+empty+')':'');
  const status=i<0?count+' pallet'+(count===1?'':'s'):'Pallet '+(i+1)+' of '+count+' · '+(n?'Occupied':'Empty');
- notice(status+' · '+(count?'Select or drag a pallet. Products stay in place.':'Use Add pallet to start.'))
+ notice(status+(list[i]?.locked?' · Locked':'')+' · '+(count?'Drag the whole pallet. Drop in the middle to swap or near an edge to insert.':'Use Add pallet to start.'))
 }
 $('deckToggle').onclick=()=>{
  if(deckMode)exitDecks();
- else{deckMode=true;chosenDeck=null;recentAdd=null;waitingForFlavor=false;freshRow=null;priorTarget=null;closeMobilePanels()}
+ else{deckMode=true;chosenDeck=board.active||null;recentAdd=null;waitingForFlavor=false;freshRow=null;priorTarget=null;closeMobilePanels()}
  render()
 };
 $('deckAdd').onclick=()=>{
  const list=cells(),all=new Set(list.map(cellKey)),dir=$('deckDir').value;
  const p={...(list.find(v=>cellKey(v)===chosenDeck)||list[0]||{x:0,z:0})};
+ delete p.locked;
  const [dx,dz]={left:[-1,0],right:[1,0],front:[0,-1],back:[0,1]}[dir];
  while(all.has(cellKey(p))){p.x+=dx;p.z+=dz}
  deckChange([...list,p],cellKey(p))
@@ -5164,68 +5586,120 @@ $('deckRemove').onclick=()=>{
 };
 $('deckPrune').onclick=()=>{
  const used=occupancy();
- deckChange(cells().filter(p=>used.has(cellKey(p))),chosenDeck)
+ deckChange(cells().filter(p=>p.locked||used.has(cellKey(p))),chosenDeck)
+};
+const movingDecks=()=>run()&&$('dragMode').value==='pallet';
+const moveHint='Drop in the middle to swap, or near an edge to insert. Arrow keys move a selected pallet.';
+$('dragMode').onchange=()=>{
+ if(movingDecks()&&crossEdge(currentView))return $('overheadBtn').click();
+ if(movingDecks()){recentAdd=priorTarget=freshRow=null;selectedIndex=-1;waitingForFlavor=false}
+ render()
 };
 function palletHandles(r,paint){
- const {scene:p}=r,{w,d}=deckSize(),list=cells(),keys=new Set(list.map(cellKey));
- const build=$('build');
- // Space to drop beyond any outside edge belongs to the editor only.
- const mx=.62*w,mz=.62*d,originalW=r.w,originalH=r.h;
- r.w+=2*mx;r.h+=2*mz;r.minX-=mx;r.minY-=mz;
- build.style.width=r.w+'px';build.style.height=r.h+'px';
- r.canvas.style.cssText='position:absolute;left:'+mx+'px;top:'+mz+'px;width:'+originalW+'px;height:'+originalH+'px';
+ const p=r.scene,{w,d}=deckSize(),list=cells(),build=$('build'),rev=currentView==='back';
+ // Retain the manual editor's depth-axis drop space. Normal pallet
+ // dragging stays horizontal even when the pointer drifts vertically.
+ if(deckMode){
+  const margin=.6*d,h=r.h;
+  r.h+=2*margin;r.minY-=margin;
+  build.style.height=r.h+'px';
+  r.canvas.style.cssText='position:absolute;left:0;top:'+margin+'px;width:'+r.w+'px;height:'+h+'px'
+ }
  const bounds=v=>({x:v.x*w-p.ox,z:v.z*d-p.oz,width:w,depth:d});
  const mark=key=>{
-  chosenDeck=key;
+  if(deckMode)chosenDeck=key;
+  if(key){board.active=key;$('activePallet').value=key}
   for(const el of build.querySelectorAll('[data-deck]')){
    el.classList.toggle('chosen',el.dataset.deck===key);
    el.setAttribute('aria-pressed',String(el.dataset.deck===key))
   }
-  syncDecks()
+  if(deckMode)syncDecks();else syncRun()
  };
+ const handles=new Map();
  for(const [i,cell] of list.entries()){
   const key=cellKey(cell),el=document.createElement('div');
-  el.className='floorHit deck';el.dataset.deck=key;el.setAttribute('role','button');el.tabIndex=0;
-  el.setAttribute('aria-label','Pallet '+(i+1));
-  const chip=document.createElement('span');chip.textContent=i+1;el.append(chip);
+  handles.set(cell,el);
+  el.className='floorHit deck'+(cell.locked?' locked':'');el.dataset.deck=key;el.setAttribute('role','button');el.tabIndex=0;
+  el.setAttribute('aria-label','Pallet '+(i+1)+(cell.locked?', locked':''));
+  const chip=document.createElement('span');chip.textContent=(i+1)+(cell.locked?' · Locked':'');el.append(chip);
   paint(el,bounds(cell));build.append(el);
   el.onkeydown=e=>{
    if(e.key==='Enter'||e.key===' '){e.preventDefault();mark(key)}
-   if(e.key==='Delete'){e.preventDefault();mark(key);$('deckRemove').click()}
+   if(e.key==='Delete'&&deckMode){e.preventDefault();mark(key);$('deckRemove').click()}
+   if(['ArrowLeft','ArrowRight'].includes(e.key)){
+    e.preventDefault();mark(key);
+    const row=list.filter(c=>c.z===cell.z).sort(deckOrder),step=(e.key==='ArrowLeft'?-1:1)*(rev?-1:1);
+    const dest=row[row.indexOf(cell)+step];
+    if(dest&&reorderDeck(cell,dest))build.querySelector('.deck.chosen')?.focus()
+   }
   };
   el.onpointerdown=e=>{
    if(e.button!==0||e.isPrimary===false)return;
    e.stopPropagation();e.preventDefault();mark(key);
-   const area=build.getBoundingClientRect(),ghost=document.createElement('div');
+   const row=list.filter(c=>c.z===cell.z).sort(deckOrder);
+   const rects=row.map(c=>[c,handles.get(c).getBoundingClientRect()]);
+   const stage=$('displayStage').getBoundingClientRect();
    try{el.setPointerCapture(e.pointerId)}catch{}
-   let dest=null,valid=false;
+   let dest=null,edge=0,highlight,transfer=null;
+   const ghost=document.createElement('div');ghost.className='floorGhost';
+   const start=el.getBoundingClientRect();
+   const clear=()=>{ghost.remove();transfer=null;if(highlight)highlight.classList.remove('swapHere','insertLeft','insertRight');highlight=dest=null};
    const move=t=>{
     if(t.pointerId!==e.pointerId)return;
-    const dx=(t.clientX-e.clientX)*r.w/area.width/w,dz=(e.clientY-t.clientY)*r.h/area.height/d;
-    // A partial-cell drag at the edge still reaches the neighboring slot.
-    const snap=n=>Math.sign(n)*Math.floor(Math.abs(n)+.6);
-    dest={x:cell.x+snap(dx),z:cell.z+snap(dz)};
-    if(cellKey(dest)===key){ghost.remove();dest=null;syncDecks();return}
-    const stage=$('displayStage').getBoundingClientRect();
-    valid=!keys.has(cellKey(dest))&&t.clientX>=stage.left&&t.clientX<=stage.right&&t.clientY>=stage.top&&t.clientY<=stage.bottom;
-    ghost.className='floorGhost'+(valid?'':' bad');paint(ghost,bounds(dest));build.append(ghost);
-    notice(valid?'Release to move this pallet.':'Drop on an open pallet position.',!valid)
+    clear();
+    const x=t.clientX;
+    if(x<stage.left||x>stage.right||t.clientY<stage.top||t.clientY>stage.bottom)return;
+    const dy=e.clientY-t.clientY,dx=x-e.clientX;
+    if(deckMode&&Math.abs(dy)>Math.max(start.height*.45,Math.abs(dx))){
+     const z=cell.z+Math.sign(dy)*Math.floor(Math.abs(dy)/start.height+.55);
+     const adjacent=list.filter(c=>c.z===z);
+     const next={...cell,z};
+     if(adjacent.length){
+      const span=spanOf(adjacent);
+      next.x=Math.max(span.x-1,Math.min(span.x+span.cols,cell.x))
+     }
+     if(adjacent.some(c=>c.x===next.x))return notice('Choose an open position.',true);
+     transfer=next;paint(ghost,bounds(next));build.append(ghost);
+     return notice('Move this pallet and its contents to the highlighted position.')
+    }
+    if(Math.abs(dx)<5)return;
+    let distance=Infinity,ratio=0;
+    for(const [c,b] of rects){
+     const delta=Math.abs(x-b.left-b.width/2);
+     if(delta<distance){distance=delta;dest=c;ratio=(x-b.left)/b.width}
+    }
+    if(!dest||dest===cell){dest=null;return}
+    const side=ratio<.22?-1:ratio>.78?1:0;
+    edge=rev?-side:side;
+    highlight=handles.get(dest);
+    highlight.classList.add(side<0?'insertLeft':side?'insertRight':'swapHere');
+    notice((edge?'Insert pallet '+(i+1)+(edge<0?' before ':' after '):'Swap pallet '+(i+1)+' with ')+(list.indexOf(dest)+1))
    };
    const end=t=>{
     if(t.pointerId!==e.pointerId)return;
     window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',end);window.removeEventListener('pointercancel',end);
-    ghost.remove();
+    if(t.type==='pointerup')move(t);
+    const target=dest,across=transfer;clear();
     if(!el.isConnected)return;
-    if(t.type==='pointerup'&&valid&&dest){
-     const next=list.slice();next[i]=dest;
-     if(deckChange(next,cellKey(dest)))return
+    if(t.type==='pointerup'&&across){
+     const remaining=list.filter(c=>c!==cell);
+     const order=remaining.filter(c=>c.z===cell.z).sort(deckOrder);
+     return layoutDecks(remaining,key,new Map([[cell.z,order]]),[],across)
     }
-    syncDecks()
+    if(t.type==='pointerup'&&target)return reorderDeck(cell,target,edge);
+    mark(key)
    };
    window.addEventListener('pointermove',move);window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end)
   }
  }
- mark(chosenDeck)
+ mark(deckMode?chosenDeck:board.active)
+}
+function faceDecks(scene){
+ const rear=currentView==='back',h=deckSize().h;
+ palletHandles({scene},(el,b)=>{
+  const left=rear?scene.width-b.x-b.width:b.x;
+  el.style.cssText='left:'+left+'px;width:'+b.width+'px;bottom:-'+h+'px;height:'+Math.max(40,scene.height+h)+'px'
+ })
 }
 
 function overheadEditor(r){
@@ -5236,7 +5710,8 @@ function overheadEditor(r){
   el.style.left=(a.x-r.minX)/r.w*100+'%';el.style.top=(r.pad-r.minY-a.z-a.depth)/r.h*100+'%';
   el.style.width=a.width/r.w*100+'%';el.style.height=a.depth/r.h*100+'%'
  };
- if(deckMode){if(usingDecks())palletHandles(r,paint);return}
+ if(deckMode||movingDecks()){if(usingDecks())palletHandles(r,paint);return}
+ if(run())lockOverlay(r,paint);
  for(const a of boxes){
   const el=document.createElement('div');
   el.className='floorHit'+(gap(a.s)?' reserve':'')+(free()&&selectedIndex===a.idx?' chosen':'');
@@ -5245,6 +5720,7 @@ function overheadEditor(r){
   el.onpointerdown=e=>{
    if(e.button!==0||e.isPrimary===false)return;
    e.preventDefault();e.stopPropagation();
+   if(frozen(a.s)){pickObject(a.idx);return}
    const rect=$('build').getBoundingClientRect(),others=boxes.filter(b=>b!==a),flavor=$('dragMode').value==='flavor';
    const ghost=document.createElement('div'),second=document.createElement('div');
    let moved=false,ok=false,hit,loc;
@@ -5282,8 +5758,9 @@ function overheadEditor(r){
      const stage=$('displayStage').getBoundingClientRect();
      ok=opening(loc,others)&&t.clientX>=stage.left&&t.clientX<=stage.right&&t.clientY>=stage.top&&t.clientY<=stage.bottom;
      const pos={...loc,x:loc.x+p.ox,z:loc.z+p.oz};
-     msg=!ok?'Blocked position':W&&!insideBoard(pos,W,D)?'Move and extend pallet base':'Move here'
+     msg=!ok?'Blocked position':W&&!insideBoard(pos,W,D)?'Move and check pallet support':'Move here'
     }
+    if(ok&&!flavor&&!dropAllowed(a.s,loc,hit,p.ox,p.oz)){ok=false;msg="Locked pallet"}
     ghost.className=second.className='floorGhost'+(ok?'':' bad');paint(ghost,loc);$('build').append(ghost);notice(msg,!ok)
    };
    const end=t=>{
@@ -5293,12 +5770,14 @@ function overheadEditor(r){
     if(!el.isConnected||t.type==='pointercancel')return render();
     if(!moved)return pickObject(a.idx,a.name);
     if(!ok){render();return notice('Invalid drop. Original positions kept.',true)}
+    if(!flavor&&!dropAllowed(a.s,loc,hit,p.ox,p.oz))return refuse();
     const s=stacks[a.idx];
     if(flavor)flavorPair(a.idx,hit.idx,a.name,hit.name,true);
     else if(!free()){stacks.splice(a.idx,1);stacks.splice(hit.idx,0,s)}
     else{
      setPoint(s,{x:loc.x+p.ox,z:loc.z+p.oz});
      if(hit)setPoint(stacks[hit.idx],{x:a.x+p.ox,z:a.z+p.oz})
+     recentAdd=null;assignHome(s);if(hit)assignHome(stacks[hit.idx]);
      extendBase()
     }
     pickObject(stacks.indexOf(s),a.name)
@@ -5312,7 +5791,9 @@ function overheadEditor(r){
 function axisDrag(el,i,scene){
  el.onpointerdown=e=>{
   if(e.button!==0||!e.isPrimary)return;
+  if(movingDecks())return;
   const a=scene.boxes[i],side=crossEdge(currentView),reverse=currentView==='left'||currentView==='back';
+  if(frozen(a.s))return;
   const axis=side?'z':'x',span=side?'depth':'width',start=side?scene.oz:scene.ox,extent=scene[span];
   const build=$('build'),area=build.getBoundingClientRect(),k=extent/area.width;
   const others=scene.boxes.filter(b=>a!==b),flavor=$('dragMode').value==='flavor';
@@ -5345,10 +5826,11 @@ function axisDrag(el,i,scene){
    }else{
     target=null;ok=within&&opening(loc,others)
    }
+   if(ok&&!flavor&&!dropAllowed(a.s,loc,target))ok=false;
    const x=loc[axis]-start;
    ghost.style.cssText='bottom:0;height:'+loc.height+'px;width:'+loc[span]+'px;left:'+(reverse?extent-x-loc[span]:x)+'px';
    ghost.className='floorGhost'+(ok?'':' bad');build.append(ghost);
-   notice(!ok?'Invalid placement':flavor?'Swap flavors':target?'Swap positions':w&&!insideBoard(loc,w,d)?'Move and extend pallet base':'Move horizontally',!ok)
+   notice(!ok?'Invalid placement':flavor?'Swap flavors':target?'Swap positions':w&&!insideBoard(loc,w,d)?'Move and check pallet support':'Move horizontally',!ok)
   };
   const end=t=>{
    if(e.pointerId!==t.pointerId)return;
@@ -5357,7 +5839,7 @@ function axisDrag(el,i,scene){
    if(!moved)return pickObject(i);
    if(!ok){render();return notice('Invalid drop. Original positions kept.',true)}
    if(flavor)flavorPair(i,target.idx,'front','front',true);
-   else{setPoint(a.s,loc);if(target)setPoint(target.s,a);extendBase()}
+   else{setPoint(a.s,loc);if(target)setPoint(target.s,a);recentAdd=null;assignHome(a.s);if(target)assignHome(target.s);extendBase()}
    pickObject(i)
   };
   window.addEventListener('pointermove',move);window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end)
@@ -5383,7 +5865,7 @@ function validEmbedded(s){
   Number.isFinite(s.caseHeight)&&s.caseHeight>=15&&s.caseHeight<=100&&validFixture(s.fixture,s.stacks,true)
 }
 function validFloor(t){
- if(t.layout!=='advanced')return !t.stacks.some(gap);
+ if(t.layout!=='advanced'&&!t.board?.quick)return !t.stacks.some(gap);
  const b=t.board;
  return !t.fixture&&b&&validDecks(b)&&Number.isFinite(b.scale)&&b.scale>=15&&b.scale<=100&&[b.cols,b.rows].every(v=>Number.isInteger(v)&&v>0&&v<=2500)&&t.stacks.every(s=>
   s&&s.section==='front'&&directions.includes(s.edge)&&Number.isFinite(s.xIn)&&Number.isFinite(s.zIn)&&!s.backEnabled&&
@@ -5398,10 +5880,11 @@ function libraryStatus(msg){$("libraryStatus").textContent=msg;}
 $("libraryBtn").onclick=()=>{$("libraryOverlay").hidden=false;refreshLibrary();};
 $("libraryClose").onclick=()=>{$("libraryOverlay").hidden=true;};
 $("libraryOverlay").addEventListener("click",e=>{if(e.target===$("libraryOverlay"))$("libraryOverlay").hidden=true;});
-$("libraryLoad").onclick=()=>{const t=allTemplates().find(x=>x.name.toLowerCase()===$("librarySelect").value);if(!t)return;if((stacks.length||fixture||hasDecks())&&!confirm("Replace the current display with '"+t.name+"'? Unsaved edits will be lost."))return;const rows=fixtureCopy(t);if(!rows)return;exitDecks();standardDraft=advancedDraft=null;board=t.layout==='advanced'?copyData(t.board):null;setBase(t.base,t.palletFace,t.store);stacks=rows;fixture=t.fixture?JSON.parse(JSON.stringify(t.fixture)):null;selectedIndex=-1;priorTarget=freshRow=null;waitingForFlavor=false;syncMode();resetCatalog();
+$("libraryLoad").onclick=()=>{const t=allTemplates().find(x=>x.name.toLowerCase()===$("librarySelect").value);if(!t)return;if((stacks.length||fixture||hasDecks())&&!confirm("Replace the current display with '"+t.name+"'? Unsaved edits will be lost."))return;const rows=fixtureCopy(t);if(!rows)return;exitDecks();standardDraft=advancedDraft=null;board=t.layout==='advanced'||t.board?.quick?copyData(t.board):null;setBase(t.base,t.palletFace,t.store);stacks=rows;fixture=t.fixture?JSON.parse(JSON.stringify(t.fixture)):null;selectedIndex=-1;priorTarget=freshRow=null;waitingForFlavor=false;syncMode();resetCatalog();
 if(fixture){editorSide="front";manualHeight=false;resetItem();const i=stacks.findIndex(s=>s.zone===fixture.zone);if(i>=0)pickRow(i);$("frontBtn").click();$("libraryOverlay").hidden=true;return}
+if(usingDecks())adoptRun();else if(!fixture&&!board&&$('baseType').value!=='floor')toAdvanced(true,true);
 editorSide=stacks.some(s=>hasSection(s,"front"))?"front":hasCenter()?"center":stacks.some(s=>hasSection(s,"back"))?"back":"front";priorTarget=null;selectedIndex=stacks.findIndex(s=>hasSection(s));setView(editorSide,editorSide==="back"?"Backside":editorSide==="center"?"Center only":"Front side",editorSide+"Btn");if(selectedIndex>=0)loadControls(stacks[selectedIndex]);render();$("libraryOverlay").hidden=true;};
-$("librarySave").onclick=()=>{const name=$("libraryName").value.trim();if(!name){libraryStatus("Enter a template name first.");return;}if(!fixture&&!stacks.length&&!hasDecks()){libraryStatus("Build a display before saving.");return;}const existing=allTemplates().find(t=>t.name.toLowerCase()===name.toLowerCase());if(existing&&!confirm("Replace your local copy of '"+existing.name+"'? Published templates on GitHub will not change."))return;const t={name,layout:free()?'advanced':'standard',board:free()?copyData(board):undefined,fixture:fixture?JSON.parse(JSON.stringify(fixture)):undefined,base:$("baseType").value,palletFace:$("palletFace").value,stacks:JSON.parse(JSON.stringify(stacks))};localTemplates=localTemplates.filter(x=>x.name.toLowerCase()!==name.toLowerCase());localTemplates.push(t);try{localStorage.setItem(LIBRARY_KEY,JSON.stringify(localTemplates));}catch(e){libraryStatus("Browser storage failed: "+e.message);return;}refreshLibrary();$("librarySelect").value=name.toLowerCase();libraryStatus("Saved locally. Download the library and publish display-library.json to share with everyone.");};
+$("librarySave").onclick=()=>{const name=$("libraryName").value.trim();if(!name){libraryStatus("Enter a template name first.");return;}if(!fixture&&!stacks.length&&!hasDecks()){libraryStatus("Build a display before saving.");return;}const existing=allTemplates().find(t=>t.name.toLowerCase()===name.toLowerCase());if(existing&&!confirm("Replace your local copy of '"+existing.name+"'? Published templates on GitHub will not change."))return;const t={name,layout:free()&&!quick()?'advanced':'standard',board:free()?copyData(board):undefined,fixture:fixture?JSON.parse(JSON.stringify(fixture)):undefined,base:$("baseType").value,palletFace:$("palletFace").value,stacks:JSON.parse(JSON.stringify(stacks))};localTemplates=localTemplates.filter(x=>x.name.toLowerCase()!==name.toLowerCase());localTemplates.push(t);try{localStorage.setItem(LIBRARY_KEY,JSON.stringify(localTemplates));}catch(e){libraryStatus("Browser storage failed: "+e.message);return;}refreshLibrary();$("librarySelect").value=name.toLowerCase();libraryStatus("Saved locally. Download the library and publish display-library.json to share with everyone.");};
 $("libraryExport").onclick=()=>{const data=JSON.stringify({version:1,templates:allTemplates()},null,2);const url=URL.createObjectURL(new Blob([data],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="display-library.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);libraryStatus("Downloaded display-library.json. Upload it alongside index.html on GitHub to publish templates.");};
 $("libraryImport").onclick=()=>$("libraryFile").click();
 $("libraryFile").onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{const incoming=normalizeTemplates(JSON.parse(await file.text()));const map=new Map(localTemplates.map(t=>[t.name.toLowerCase(),t]));incoming.forEach(t=>map.set(t.name.toLowerCase(),t));localTemplates=[...map.values()];localStorage.setItem(LIBRARY_KEY,JSON.stringify(localTemplates));refreshLibrary();libraryStatus("Imported "+incoming.length+" template(s) into this browser. Download and publish to share.");}catch(err){libraryStatus("Import failed: "+err.message);}e.target.value="";};
