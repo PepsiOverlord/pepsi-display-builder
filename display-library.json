@@ -1174,12 +1174,11 @@
     },
     {
       "name": "Meijer Super Bowl",
-      "base": "riser",
       "layout": "advanced",
       "board": {
         "quick": false,
         "scale": 38,
-        "cols": 5,
+        "cols": 6,
         "rows": 1,
         "pallets": [
           {
@@ -1201,12 +1200,17 @@
           {
             "x": 4,
             "z": 0
+          },
+          {
+            "x": 5,
+            "z": 0
           }
         ],
         "active": "4,0",
         "kind": "riser",
         "face": "long"
       },
+      "base": "riser",
       "palletFace": "long",
       "stacks": [
         {
@@ -2215,7 +2219,7 @@
           "backEnabled": false,
           "zoneEdge": "front",
           "home": "3,0",
-          "xIn": 135.97894736842107,
+          "xIn": 135.97894736842102,
           "zIn": 0
         },
         {
@@ -2267,7 +2271,7 @@
           "backEnabled": false,
           "zoneEdge": "front",
           "home": "3,0",
-          "xIn": 154.26315789473685,
+          "xIn": 154.26315789473682,
           "zIn": 0
         },
         {
@@ -2292,7 +2296,7 @@
           "backEnabled": false,
           "zoneEdge": "front",
           "home": "3,0",
-          "xIn": 164.76315789473685,
+          "xIn": 164.76315789473682,
           "zIn": 0
         },
         {
@@ -2318,7 +2322,7 @@
           "backEnabled": false,
           "zoneEdge": "back",
           "home": "3,0",
-          "xIn": 135.97894736842107,
+          "xIn": 135.97894736842102,
           "zIn": 25.3
         },
         {
@@ -2344,7 +2348,7 @@
           "backEnabled": false,
           "zoneEdge": "back",
           "home": "3,0",
-          "xIn": 144.97894736842107,
+          "xIn": 144.97894736842102,
           "zIn": 25.3
         },
         {
@@ -2369,7 +2373,7 @@
           "backEnabled": false,
           "zoneEdge": "front",
           "home": "3,0",
-          "xIn": 153.97894736842107,
+          "xIn": 153.97894736842102,
           "zIn": 23.05
         },
         {
@@ -2401,16 +2405,253 @@
           "tray": false,
           "packageType": "leaf6",
           "product": "pure-leaf-unsweetened-tea",
-          "height": 8,
+          "height": 7,
           "facings": 1,
-          "depth": 1,
+          "depth": 4,
           "depthHeights": [
-            8
+            7,
+            7,
+            7,
+            7
           ],
           "orientation": "long",
           "caseHeight": 38,
           "mixedEnabled": false,
           "mixedFrontProduct": "pure-leaf-sweet-tea",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "section": "front",
+          "edge": "front",
+          "frontEnabled": true,
+          "backEnabled": false,
+          "zoneEdge": "front",
+          "home": "5,0",
+          "xIn": 223.90273684210527,
+          "zIn": -0.30399999999999644
+        },
+        {
+          "tray": false,
+          "packageType": "leaf6",
+          "product": "pure-leaf-sweet-tea",
+          "height": 7,
+          "facings": 1,
+          "depth": 4,
+          "depthHeights": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pure-leaf-sweet-tea",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "section": "front",
+          "edge": "front",
+          "frontEnabled": true,
+          "backEnabled": false,
+          "zoneEdge": "front",
+          "home": "5,0",
+          "xIn": 231.80273684210525,
+          "zIn": -0.30399999999999644
+        },
+        {
+          "tray": false,
+          "packageType": "leaf6",
+          "product": "pure-leaf-extra-sweet-tea",
+          "height": 7,
+          "facings": 1,
+          "depth": 4,
+          "depthHeights": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pure-leaf-sweet-tea",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "section": "front",
+          "edge": "front",
+          "frontEnabled": true,
+          "backEnabled": false,
+          "zoneEdge": "front",
+          "home": "5,0",
+          "xIn": 239.70273684210525,
+          "zIn": 0
+        },
+        {
+          "tray": false,
+          "packageType": "leaf6",
+          "product": "pure-leaf-extra-sweet-tea",
+          "height": 7,
+          "facings": 1,
+          "depth": 2,
+          "depthHeights": [
+            7,
+            7
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pure-leaf-sweet-tea",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "section": "front",
+          "edge": "back",
+          "frontEnabled": true,
+          "backEnabled": false,
+          "zoneEdge": "back",
+          "home": "5,0",
+          "xIn": 239.70273684210525,
+          "zIn": 28.2
+        },
+        {
+          "tray": false,
+          "packageType": "leaf6",
+          "product": "pure-leaf-sweet-tea",
+          "height": 7,
+          "facings": 1,
+          "depth": 2,
+          "depthHeights": [
+            7,
+            7
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pure-leaf-sweet-tea",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "section": "front",
+          "edge": "back",
+          "frontEnabled": true,
+          "backEnabled": false,
+          "zoneEdge": "back",
+          "home": "5,0",
+          "xIn": 231.80273684210525,
+          "zIn": 28.2
+        },
+        {
+          "tray": false,
+          "packageType": "leaf6",
+          "product": "pure-leaf-unsweetened-tea",
+          "height": 7,
+          "facings": 1,
+          "depth": 2,
+          "depthHeights": [
+            7,
+            7
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "pure-leaf-sweet-tea",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "section": "front",
+          "edge": "back",
+          "frontEnabled": true,
+          "backEnabled": false,
+          "zoneEdge": "back",
+          "home": "5,0",
+          "xIn": 223.90273684210527,
+          "zIn": 28.347368421052632
+        },
+        {
+          "tray": false,
+          "packageType": "propel6",
+          "product": "propel-kiwi-strawberry",
+          "height": 6,
+          "facings": 1,
+          "depth": 1,
+          "depthHeights": [
+            6
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "propel-kiwi-strawberry",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "section": "front",
+          "edge": "front",
+          "frontEnabled": true,
+          "backEnabled": false,
+          "zoneEdge": "front",
+          "home": "5,0",
+          "xIn": 247.6027368421053,
+          "zIn": -0.30399999999999644
+        },
+        {
+          "tray": false,
+          "packageType": "propel6",
+          "product": "propel-grape",
+          "height": 6,
+          "facings": 1,
+          "depth": 1,
+          "depthHeights": [
+            6
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "propel-kiwi-strawberry",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "section": "front",
+          "edge": "front",
+          "frontEnabled": true,
+          "backEnabled": false,
+          "zoneEdge": "front",
+          "home": "5,0",
+          "xIn": 247.6027368421053,
+          "zIn": 10.887999999999998
+        },
+        {
+          "tray": false,
+          "packageType": "propel6",
+          "product": "propel-berry",
+          "height": 6,
+          "facings": 1,
+          "depth": 1,
+          "depthHeights": [
+            6
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "propel-kiwi-strawberry",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "section": "front",
+          "edge": "front",
+          "frontEnabled": true,
+          "backEnabled": false,
+          "zoneEdge": "front",
+          "home": "5,0",
+          "xIn": 247.60273684210523,
+          "zIn": 28.347368421052632
+        },
+        {
+          "tray": true,
+          "packageType": "8",
+          "product": "fruit-punch",
+          "height": 7,
+          "facings": 1,
+          "depth": 1,
+          "depthHeights": [
+            7
+          ],
+          "orientation": "short",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "fruit-punch",
           "mixedFrontDepth": 2,
           "stairStep": false,
           "section": "front",
@@ -2423,19 +2664,19 @@
           "zIn": 0
         },
         {
-          "tray": false,
-          "packageType": "leaf6",
-          "product": "pure-leaf-sweet-tea",
-          "height": 8,
+          "tray": true,
+          "packageType": "8",
+          "product": "cool-blue",
+          "height": 7,
           "facings": 1,
           "depth": 1,
           "depthHeights": [
-            8
+            7
           ],
-          "orientation": "long",
+          "orientation": "short",
           "caseHeight": 38,
           "mixedEnabled": false,
-          "mixedFrontProduct": "pure-leaf-sweet-tea",
+          "mixedFrontProduct": "fruit-punch",
           "mixedFrontDepth": 2,
           "stairStep": false,
           "section": "front",
@@ -2444,23 +2685,23 @@
           "backEnabled": false,
           "zoneEdge": "front",
           "home": "4,0",
-          "xIn": 183.16315789473683,
+          "xIn": 190.6578947368421,
           "zIn": 0
         },
         {
-          "tray": false,
-          "packageType": "leaf6",
-          "product": "pure-leaf-extra-sweet-tea",
-          "height": 8,
+          "tray": true,
+          "packageType": "8",
+          "product": "glacier-freeze",
+          "height": 7,
           "facings": 1,
           "depth": 1,
           "depthHeights": [
-            8
+            7
           ],
-          "orientation": "long",
+          "orientation": "short",
           "caseHeight": 38,
           "mixedEnabled": false,
-          "mixedFrontProduct": "pure-leaf-sweet-tea",
+          "mixedFrontProduct": "fruit-punch",
           "mixedFrontDepth": 2,
           "stairStep": false,
           "section": "front",
@@ -2469,8 +2710,58 @@
           "backEnabled": false,
           "zoneEdge": "front",
           "home": "4,0",
-          "xIn": 191.0631578947368,
-          "zIn": 0
+          "xIn": 206.05263157894737,
+          "zIn": -0.30399999999999644
+        },
+        {
+          "tray": true,
+          "packageType": "8",
+          "product": "zero-orange",
+          "height": 7,
+          "facings": 1,
+          "depth": 1,
+          "depthHeights": [
+            7
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "fruit-punch",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "section": "front",
+          "edge": "front",
+          "frontEnabled": true,
+          "backEnabled": false,
+          "zoneEdge": "front",
+          "home": "4,0",
+          "xIn": 175.26315789473685,
+          "zIn": 23.55263157894737
+        },
+        {
+          "tray": true,
+          "packageType": "8",
+          "product": "zero-lemon-lime",
+          "height": 7,
+          "facings": 1,
+          "depth": 1,
+          "depthHeights": [
+            7
+          ],
+          "orientation": "long",
+          "caseHeight": 38,
+          "mixedEnabled": false,
+          "mixedFrontProduct": "fruit-punch",
+          "mixedFrontDepth": 2,
+          "stairStep": false,
+          "section": "front",
+          "edge": "front",
+          "frontEnabled": true,
+          "backEnabled": false,
+          "zoneEdge": "front",
+          "home": "4,0",
+          "xIn": 197.3684210526316,
+          "zIn": 23.55263157894737
         }
       ]
     },
