@@ -6,7 +6,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Display Builder">
-<link rel="manifest" href="manifest.webmanifest">
+<meta name="app-build" content="56">
+<link rel="manifest" href="manifest.webmanifest?v=56">
 <title>Display Builder — Product Catalog</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#eef1f5;color:#111}
@@ -418,8 +419,21 @@ body.free .stack,body.free #build [data-stack-index]{touch-action:none!important
  .cameraMode #storeCanvas{max-height:31dvh}
 }
 </style>
-</head>
-<body><header class="top"><div class="brand"><span class="globe"></span><b>Display Builder</b></div><div class="tools"><button id="libraryBtn" title="Display Library" aria-label="Display Library"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6V4h7l2 3h9v13H3Z"/></svg>Display Library</button><button id="storePreviewBtn" title="Store Preview" aria-label="Store Preview"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 17l6-6 5 5 3-3 4 4 M15 8h1"/></svg>Store Preview</button><button id="exportBtn" title="Preview Display" aria-label="Preview Display"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 14v7h16v-7"/></svg>Preview Display</button></div></header><div class="app">
+<style>
+.top #updateCheck{font-size:11px;letter-spacing:0;color:#34547f;font-variant-numeric:tabular-nums;padding:4px 8px;min-height:28px;gap:5px;background:#f3f7fc;width:auto}
+#updateCheck svg{width:14px;height:14px}
+.top #updateCheck:hover,.top #updateCheck.has-update{color:#0044c5;background:#e4efff;border-color:#86acff}
+#updateNote{position:fixed;z-index:205;right:max(15px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:flex;gap:9px;align-items:center;max-width:min(470px,calc(100% - 30px));font:600 14px/1.4 Arial,sans-serif;background:#132947;color:white;border-radius:12px;padding:10px 13px 10px 17px;box-shadow:0 6px 30px #13294738}
+#updateNote[hidden],#updateReload[hidden]{display:none}
+#updateNote button{font-size:13px;font-weight:bold;border:0;background:none;color:#d8e7fa;min-height:36px;padding:6px;cursor:pointer}
+#updateNote #updateReload{background:white;color:#034ed8;border-radius:7px;padding:7px 12px}
+#updateLock{border:0;border-radius:12px;padding:20px;font:600 16px Arial;color:#132947}
+@media(max-width:1000px){#updateCheck span{display:none}.brand{gap:7px}}
+@media(max-width:810px){.top{gap:6px;padding:0 8px}.top .tools{gap:4px}.top .tools button{font-size:0;gap:0;width:35px}}
+@media(max-width:400px){.top #updateCheck{padding:3px 4px;min-height:34px}.brand{letter-spacing:-.5px;gap:4px}.top #updateCheck svg{display:none}#updateNote{flex-wrap:wrap}}
+@media(max-width:350px){.top .globe{display:none}}
+</style></head>
+<body><header class="top"><div class="brand"><span class="globe"></span><b>Display Builder</b><button id="updateCheck" type="button" title="Check for Updates" aria-label="Check for Updates"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg>v56<span>· Check for Updates</span></button></div><div class="tools"><button id="libraryBtn" title="Display Library" aria-label="Display Library"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6V4h7l2 3h9v13H3Z"/></svg>Display Library</button><button id="storePreviewBtn" title="Store Preview" aria-label="Store Preview"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 17l6-6 5 5 3-3 4 4 M15 8h1"/></svg>Store Preview</button><button id="exportBtn" title="Preview Display" aria-label="Preview Display"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 14v7h16v-7"/></svg>Preview Display</button></div></header><div class="app">
 <aside class="left"><h2>Products</h2><div class="catalog-tabs"><button type="button" id="sodaTab" class="catalog-tab" aria-pressed="false">CSD</button><button type="button" id="gatoradeTab" class="catalog-tab" aria-pressed="false">Isotonic</button><button type="button" class="catalog-tab" id="teaTab" aria-pressed="false">Tea</button><button class="catalog-tab" id="energyTab" type="button" aria-pressed="false">Energy</button><button class="catalog-tab" id="modernTab" type="button" aria-pressed="false">Modern Soda</button></div><div class="segments" id="isotonicBrands" role="group" aria-label="Isotonic brand" hidden></div><div class="segments" id="sizes" hidden role="group" aria-label="Package size"></div><input type="hidden" id="packageType" value=""><label class="search" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6"/></svg><input type="search" id="search" placeholder="Search products" aria-label="Search products"></label><div id="noResults" hidden>No matching products</div><div id="products" class="soda-list"></div></aside>
 <main class="main"><div class="workbar"><div><nav class="views" aria-label="Display angle"><button id="frontBtn" class="active">Front</button><button id="centerBtn" title="Edit only the products between Front and Backside">Center</button><button id="backBtn">Backside</button><button id="leftBtn">Left</button><button id="rightBtn">Right</button><button class="angle" id="overheadBtn">Overhead</button><button class="angle" id="elevatedBtn">Elevated Front</button><button class="angle" id="isoBtn">Isometric Front</button><button class="angle" id="isoBackBtn">Isometric Backside</button></nav><div class="shipActions"><button class="action" id="addBtn">+ Add Product</button><button class="action" id="addShipBtn">+ Add Shipper</button></div></div>
 <div id="shipEditBar" hidden><span id="shipEditTitle"></span><button class="action" id="shipCancel">Cancel</button><button class="action primary" id="shipApply">Apply to display</button></div>
@@ -615,7 +629,11 @@ body.free .stack,body.free #build [data-stack-index]{touch-action:none!important
 
 <div id="libraryOverlay" class="library-overlay" hidden role="dialog" aria-modal="true" aria-label="Display Library"><div class="library-dialog"><h3>Display Library</h3><p>Open a prebuilt display to edit your own copy. Changes never overwrite the original template.</p><label for="librarySelect">Available templates</label><select id="librarySelect"></select><div class="library-actions"><button id="libraryLoad" class="primary" type="button">Open selected display</button><button id="libraryInsert" type="button" hidden>Insert shipper copy</button>
 <button id="libraryClose" type="button">Close</button></div><div class="library-divider"></div><h3>Template management</h3><p>Save your current build as a template in this browser. To publish it for everyone, download the library file and upload it to the root of your GitHub Pages project as <strong>display-library.json</strong>. Existing published templates are included in the download.</p><label for="libraryName">Template name</label><input id="libraryName" type="text" maxlength="100" placeholder="e.g. Kroger Holiday 12-Pack"><div class="library-actions"><button id="librarySave" type="button">Save current build</button><button id="libraryExport" type="button">Download library for GitHub</button><button id="libraryImport" type="button">Import library file</button><input id="libraryFile" type="file" accept=".json,application/json" hidden></div><div id="libraryStatus" class="library-note" aria-live="polite"></div></div></div>
+<aside id="updateNote" hidden aria-label="App updates"><span id="updateText" role="status"></span><button type="button" id="updateReload" hidden>Reload</button><button type="button" id="updateLater">Later</button></aside>
+<dialog id="updateLock" aria-label="Updating">Updating Display Builder…</dialog>
 <script>
+const APP_BUILD=Number(document.querySelector('meta[name="app-build"]').content);
+const releaseAsset=path=>path+'?v='+APP_BUILD;
 const PRODUCTS=[
 {id:"pepsi",name:"Pepsi",color:"#1261c9"},{id:"diet-pepsi",name:"Diet Pepsi",color:"#bbb"},
 {id:"pepsi-wild-cherry",name:"Pepsi Wild Cherry",color:"#c7194a"},
@@ -2041,12 +2059,12 @@ const media=new Map();
 function shipImage(src){
  if(!media.has(src)){
   const img=new Image();
-  const ready=new Promise(resolve=>{img.onload=img.onerror=()=>resolve(img)});img.src=src;
+  const ready=new Promise(resolve=>{img.onload=img.onerror=()=>resolve(img)});img.src=src.startsWith('assets/')&&!src.includes('?')?releaseAsset(src):src;
   media.set(src,{img,ready})
  }
  return media.get(src);
 }
-const artPath=name=>'assets/fixture/'+name+'.png';
+const artPath=name=>releaseAsset('assets/fixture/'+name+'.png');
 function pieces(s,id,face){
  const k=s.packageType,p=PACKS[k],wide=face==='long',f=s.format;
  let src=asset(id,face,k),copies=1,slice=1;
@@ -2487,7 +2505,7 @@ function asset(id,o,key="12"){
  if(key==="g20")return artPath("single-"+id);
  if(key==="s20")return artPath("soda-"+id);
  const pkg=PACKS[key];
- return 'assets/'+id+'-'+pkg.suffix+'-'+o+'.png'+(key==='g28'||id.startsWith('lower-sugar-')?'?v=35':key==='poppi4'||key==='poppi12'?'?v=33':key==='2l'?'?v=31':(pkg.grid||key==='8')?'?v=30':'');
+ return releaseAsset('assets/'+id+'-'+pkg.suffix+'-'+o+'.png');
 }
 function gatoradeAsset(id,o){return asset(id,o,"8")}
 function options(select,values,value){
@@ -2797,7 +2815,7 @@ function energyTray(box,product,orientation){
   print.style.cssText="position:absolute;inset:0;width:100%;height:100%";
   mask.style.opacity=0;layer.insertBefore(print,caption);
  };
- mask.alt="";mask.draggable=false;mask.src="assets/alani-tray-"+orientation+".png?v=30";
+ mask.alt="";mask.draggable=false;mask.src="assets/alani-tray-"+orientation+".png?v="+APP_BUILD;
  mask.dataset.energy=product;caption.textContent=p.name.toUpperCase();
  layer.append(mask,caption);box.appendChild(layer);
 }
@@ -2807,7 +2825,7 @@ function trayLayer(box,product,orientation,pkg){
  const layer=new Image();layer.alt="";layer.className="tray-layer";layer.draggable=false;
  if(pkg==="g28"){
   layer.style.height="28%";
-  layer.src="assets/tray-28oz-"+orientation+".png?v=35";
+  layer.src="assets/tray-28oz-"+orientation+".png?v="+APP_BUILD;
   box.appendChild(layer);return;
  }
  if(pkg==="poppi12"||pkg==="poppi4"){
@@ -2815,10 +2833,10 @@ function trayLayer(box,product,orientation,pkg){
   layer.classList.add("poppi-tray",boxes?"boxes":"singles");
   layer.dataset.poppi=product;
   layer.style.backgroundColor=items.get(product).color;
-  layer.src="assets/poppi-tray-"+(boxes?"4pk":"single")+"-"+orientation+".png?v=33";
+  layer.src="assets/poppi-tray-"+(boxes?"4pk":"single")+"-"+orientation+".png?v="+APP_BUILD;
   box.appendChild(layer);return;
  }
- layer.src="assets/tray-"+(product.startsWith("zero-")?"zero":"regular")+"-"+orientation+".png?v=30";
+ layer.src="assets/tray-"+(product.startsWith("zero-")?"zero":"regular")+"-"+orientation+".png?v="+APP_BUILD;
  box.appendChild(layer);
 }
 function makeStackElement(s,idx,viewOrientation,visibleColumns,productColumns){
@@ -5571,7 +5589,7 @@ onFile('replaceFile',f=>manage(()=>replace(f)));
 $('exportStores').onclick=()=>manage(exportLibrary);
 $('importStores').onclick=()=>$('importFile').click();
 onFile('importFile',f=>manage(()=>importLibrary(f)));
-return {get custom(){return custom},get active(){return active},sync,controls,changeFace,draw,flush,close,scheduleSave,releaseWarp}
+return {get custom(){return custom},get active(){return active},get unsaved(){return !!dirty},sync,controls,changeFace,draw,flush,close,scheduleSave,releaseWarp}
 
 })();
 new ResizeObserver(()=>requestAnimationFrame(fitBuild)).observe($("displayStage"));
@@ -6290,10 +6308,196 @@ function closeMobilePanels(){document.body.classList.remove("products-open","set
 $("mobileProductsBtn").onclick=()=>{document.body.classList.remove("settings-open");document.body.classList.toggle("products-open")};
 $("mobileSettingsBtn").onclick=()=>{document.body.classList.remove("products-open");document.body.classList.toggle("settings-open")};
 $("mobileScrim").onclick=closeMobilePanels;
-if("serviceWorker" in navigator && location.protocol.startsWith("http")){
-  window.addEventListener("pageshow",()=>{sessionStorage.removeItem("display-builder-sw-reloaded")},{once:true});
- const wasControlled=!!navigator.serviceWorker.controller;
- window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>{reg.update().catch(()=>{});navigator.serviceWorker.addEventListener("controllerchange",()=>{if(wasControlled&&!stacks.length&&!sessionStorage.getItem("display-builder-sw-reloaded")){sessionStorage.setItem("display-builder-sw-reloaded","1");location.reload();}});}).catch(()=>{}));
+// Display Builder release checks. A controller change alone never reloads a tab.
+function startUpdates(){
+ const sw=navigator.serviceWorker, scope=new URL('./',location.href).href;
+ const key='display-builder:update:'+new URL(scope).pathname;
+ const note=$('updateNote'),message=$('updateText'),reload=$('updateReload'),check=$('updateCheck');
+ const watched=new WeakSet(),versions=new WeakMap();
+ let reg,offer,checking=false,accepting=false,lastCheck=0,hideTimer;
+ function show(text,action=false,keep=false){
+  clearTimeout(hideTimer);
+  message.textContent=text;reload.hidden=!action;note.hidden=false;
+  $('updateLater').textContent=action?'Later':'Dismiss';
+  if(!action&&!keep)hideTimer=setTimeout(()=>note.hidden=true,6500)
+ }
+ function announce(){
+  if(!offer||accepting)return;
+  show('Update available —',true);
+  check.classList.add('has-update');
+  check.title='Update available · v'+offer.build
+ }
+ $('updateLater').onclick=()=>{note.hidden=true};
+ // Only a confirmed update creates this tab-local, single-use checkpoint.
+ // Do not touch the user's templates or copy photo blobs into web storage.
+ function checkpoint(target){
+  const data={target,display:displaySnapshot(),drafts,standardDraft,advancedDraft,
+   zoom:displayZoom,elevation:$('elevation').value,waiting:waitingForFlavor,
+   prior:stacks.indexOf(priorTarget),fresh:stacks.indexOf(freshRow),query:$('search').value};
+  const encoded=JSON.stringify(data);
+  sessionStorage.setItem(key,encoded);
+  if(sessionStorage.getItem(key)!==encoded)throw Error('Checkpoint unavailable')
+ }
+ function resume(){
+  let raw;
+  try{raw=sessionStorage.getItem(key)}catch{return}
+  if(!raw)return;
+  try{
+   const d=JSON.parse(raw),s=d.display;
+   if(!Array.isArray(s.stacks)||!Array.isArray(s.fields))throw Error('Invalid checkpoint');
+   drafts=d.drafts;standardDraft=d.standardDraft;advancedDraft=d.advancedDraft;
+   $('elevation').value=d.elevation;$('degrees').value=d.elevation+'°';
+   restoreDisplay(s.fixture?.type||'standard',s);
+   selectedIndex=s.selectedIndex;priorTarget=stacks[d.prior]||null;freshRow=stacks[d.fresh]||null;
+   waitingForFlavor=d.waiting;$('search').value=d.query;
+   $('displayZoom').value=Math.round(100*d.zoom);$('displayZoom').oninput();
+   syncButtons();render();
+   sessionStorage.removeItem(key);
+   show(APP_BUILD>=d.target?'Updated to v'+APP_BUILD+'. Your workspace is restored.':'Workspace restored. Check again when the new build is available.')
+  }catch{
+   show('Could not restore the update draft. Its tab backup has been kept. Reload this tab to retry.',false,true)
+  }
+ }
+ resume();
+ function version(worker){
+  if(!worker)return Promise.resolve(0);
+  if(versions.has(worker))return versions.get(worker);
+  const result=new Promise(resolve=>{
+   const channel=new MessageChannel();
+   function finish(n){clearTimeout(timer);channel.port1.close();resolve(Number.isSafeInteger(n)?n:0)}
+   const timer=setTimeout(()=>finish(0),1800);
+   channel.port1.onmessage=e=>finish(e.data);
+   try{worker.postMessage({type:'DB_BUILD'},[channel.port2])}catch{finish(0)}
+  });
+  versions.set(worker,result);
+  result.then(n=>{if(!n)versions.delete(worker)});
+  return result
+ }
+ async function inspect(){
+  if(!reg||accepting)return;
+  const worker=reg.waiting||reg.active;
+  if(!worker)return;
+  const build=await version(worker);
+  if(accepting||!build||worker!==(reg.waiting||reg.active))return;
+  if(build>APP_BUILD || (build===APP_BUILD&&worker===reg.waiting)){
+   offer={worker,build};announce()
+  }else if(offer&&offer.worker!==worker){
+   offer=null;check.classList.remove('has-update');note.hidden=true
+  }
+ }
+ function watch(worker){
+  if(!worker||watched.has(worker))return;
+  watched.add(worker);
+  worker.addEventListener('statechange',()=>{
+   if(worker.state==='installed'||worker.state==='activated')inspect();
+   if(worker.state==='redundant'&&reg?.installing!==worker&&!reg?.waiting&&!offer&&!accepting)
+    show('Update could not be installed. Check again shortly.')
+  })
+ }
+ function track(registration){
+  reg=registration;
+  if(!watched.has(reg)){
+   watched.add(reg);reg.addEventListener('updatefound',()=>watch(reg.installing))
+  }
+  watch(reg.installing);watch(reg.waiting)
+ }
+ async function checkNow(manual=false){
+  if(!sw||!window.isSecureContext){
+   if(manual)show('Updates require HTTPS or localhost.');
+   return
+  }
+  if(checking||accepting)return;
+  checking=true;lastCheck=Date.now();check.disabled=true;
+  if(manual)show('Checking for updates…',false,true);
+  try{
+   const existing=await sw.getRegistration(scope);
+   if(existing?.scope===scope)track(existing);
+   else track(await sw.register('./sw.js',{scope,updateViaCache:'none'}));
+   await inspect();
+   if(offer){announce();return}
+   if(!reg.installing&&reg.active){
+    // Ask the browser for an update, even on a restored standalone window.
+    // A fresh query also detects a stale unversioned sw.js at a Pages edge.
+    await reg.update().catch(()=>{});
+    await inspect();
+    if(!offer&&!reg.installing&&!reg.waiting){
+     const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),10000);
+     let next;
+     try{
+      const response=await fetch('./sw.js?check='+Date.now(),{cache:'no-store',signal:abort.signal});
+      if(!response.ok)throw Error();
+      next=Number((await response.text()).match(/^const BUILD = (\d+);/m)?.[1]);
+      if(!Number.isSafeInteger(next))throw Error()
+     }finally{clearTimeout(timer)}
+     if(next>APP_BUILD||next===APP_BUILD&&await version(reg.active)<APP_BUILD){
+      track(await sw.register('./sw.js?v='+next,{scope,updateViaCache:'none'}))
+     }
+    }
+   }
+   watch(reg.installing);await inspect();
+   if(offer)announce();
+   else if(manual)show(reg.installing?'Downloading update…':'Display Builder v'+APP_BUILD+' is up to date.')
+  }catch{
+   if(offer)announce();
+   else if(manual)show('Unable to check for updates. Check your connection and try again.')
+  }finally{checking=false;check.disabled=false}
+ }
+ function blocked(){
+  if(editingShip)return 'Apply or cancel the shipper edit before updating.';
+  if(storeBusy||previewBusy||!$('storeOverlay').hidden||!$('exportOverlay').hidden||!$('libraryOverlay').hidden)
+   return 'Close the open preview or library before updating.';
+  if(localPhoto.active&&!localPhoto.active.id)return 'Save the temporary photo to My Stores or remove it from Store Preview before updating.';
+  return ''
+ }
+ function activate(worker,build){
+  return new Promise((resolve,reject)=>{
+   const timeout=setTimeout(()=>end(false),30000);
+   function end(ok){
+    clearTimeout(timeout);worker.removeEventListener('statechange',state);
+    sw.removeEventListener('controllerchange',state);ok?resolve():reject(Error('Activation failed'))
+   }
+   function state(){
+    if(worker.state==='redundant')end(false);
+    else if(worker.state==='activated'&&sw.controller===worker)end(true)
+   }
+   worker.addEventListener('statechange',state);
+   sw.addEventListener('controllerchange',state);
+   if(worker.state==='installed')worker.postMessage({type:'DB_RELOAD',build});
+   state()
+  })
+ }
+ reload.onclick=async()=>{
+  if(accepting||!offer)return;
+  const reason=blocked();
+  if(reason){show(reason,true);return}
+  const {worker,build}=offer;
+  if(worker.state==='redundant'){offer=null;return checkNow(true)}
+  accepting=true;
+  $('updateLock').showModal();
+  let stored=false;
+  try{
+   await localPhoto.flush();
+   if(localPhoto.unsaved)throw Error('Photo settings have not been saved. Check My Stores first.');
+   try{checkpoint(build);stored=true}catch{throw Error('Cannot protect your draft. Save your work and check browser storage before updating.')}
+   await activate(worker,build);
+   // Only this button path calls reload, exactly once. Other tabs keep editing.
+   location.reload()
+  }catch(e){
+   if(stored)try{sessionStorage.removeItem(key)}catch{}
+   accepting=false;$('updateLock').close();
+   show(stored?'The update could not finish. Your work is still open.':e.message,true)
+  }
+ };
+ $('updateLock').oncancel=e=>e.preventDefault();
+ check.onclick=()=>checkNow(true);
+ if(!sw)return;
+ sw.addEventListener('controllerchange',inspect);
+ const returning=()=>{if(!document.hidden&&Date.now()-lastCheck>2500)checkNow()};
+ window.addEventListener('online',()=>checkNow());
+ window.addEventListener('focus',returning);
+ window.addEventListener('pageshow',e=>{if(e.persisted)checkNow()});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNow()});
+ checkNow()
 }
 
 // Display Library: published templates load from display-library.json; personal
@@ -6329,8 +6533,9 @@ $("librarySave").onclick=()=>{const name=$("libraryName").value.trim();if(!name)
 $("libraryExport").onclick=()=>{const data=JSON.stringify({version:1,templates:allTemplates()},null,2);const url=URL.createObjectURL(new Blob([data],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="display-library.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);libraryStatus("Downloaded display-library.json. Upload it alongside index.html on GitHub to publish templates.");};
 $("libraryImport").onclick=()=>$("libraryFile").click();
 $("libraryFile").onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{const incoming=normalizeTemplates(JSON.parse(await file.text()));const map=new Map(localTemplates.map(t=>[t.name.toLowerCase(),t]));incoming.forEach(t=>map.set(t.name.toLowerCase(),t));localTemplates=[...map.values()];localStorage.setItem(LIBRARY_KEY,JSON.stringify(localTemplates));refreshLibrary();libraryStatus("Imported "+incoming.length+" template(s) into this browser. Download and publish to share.");}catch(err){libraryStatus("Import failed: "+err.message);}e.target.value="";};
-if(location.protocol.startsWith("http")){fetch("./display-library.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("No published library yet");return r.json();}).then(data=>{publishedTemplates=normalizeTemplates(data);refreshLibrary();}).catch(()=>{});}
+if(location.protocol.startsWith("http")){fetch(releaseAsset("./display-library.json"),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("No published library yet");return r.json();}).then(data=>{publishedTemplates=normalizeTemplates(data);refreshLibrary();}).catch(()=>{});}
 installShippers();
 refreshLibrary();
 resetCatalog();updateEditorLabels();render();
+startUpdates();
 </script></body></html>
