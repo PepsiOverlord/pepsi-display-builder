@@ -6,8 +6,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Display Builder">
-<meta name="app-build" content="58">
-<link rel="manifest" href="manifest.webmanifest?v=58">
+<meta name="app-build" content="59">
+<link rel="manifest" href="manifest.webmanifest?v=59">
 <title>Display Builder — Product Catalog</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#eef1f5;color:#111}
@@ -433,7 +433,7 @@ body.free .stack,body.free #build [data-stack-index]{touch-action:none!important
 @media(max-width:400px){.top #updateCheck{padding:3px 4px;min-height:34px}.brand{letter-spacing:-.5px;gap:4px}.top #updateCheck svg{display:none}#updateNote{flex-wrap:wrap}}
 @media(max-width:350px){.top .globe{display:none}}
 </style></head>
-<body><header class="top"><div class="brand"><span class="globe"></span><b>Display Builder</b><button id="updateCheck" type="button" title="Check for Updates" aria-label="Check for Updates"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg>v58<span>· Check for Updates</span></button></div><div class="tools"><button id="libraryBtn" title="Display Library" aria-label="Display Library"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6V4h7l2 3h9v13H3Z"/></svg>Display Library</button><button id="storePreviewBtn" title="Store Preview" aria-label="Store Preview"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 17l6-6 5 5 3-3 4 4 M15 8h1"/></svg>Store Preview</button><button id="exportBtn" title="Preview Display" aria-label="Preview Display"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 14v7h16v-7"/></svg>Preview Display</button></div></header><div class="app">
+<body><header class="top"><div class="brand"><span class="globe"></span><b>Display Builder</b><button id="updateCheck" type="button" title="Check for Updates" aria-label="Check for Updates"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg>v59<span>· Check for Updates</span></button></div><div class="tools"><button id="libraryBtn" title="Display Library" aria-label="Display Library"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6V4h7l2 3h9v13H3Z"/></svg>Display Library</button><button id="storePreviewBtn" title="Store Preview" aria-label="Store Preview"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 17l6-6 5 5 3-3 4 4 M15 8h1"/></svg>Store Preview</button><button id="exportBtn" title="Preview Display" aria-label="Preview Display"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 14v7h16v-7"/></svg>Preview Display</button></div></header><div class="app">
 <aside class="left"><h2>Products</h2><div class="catalog-tabs"><button type="button" id="sodaTab" class="catalog-tab" aria-pressed="false">CSD</button><button type="button" id="gatoradeTab" class="catalog-tab" aria-pressed="false">Isotonic</button><button type="button" class="catalog-tab" id="teaTab" aria-pressed="false">Tea</button><button class="catalog-tab" id="energyTab" type="button" aria-pressed="false">Energy</button><button class="catalog-tab" id="modernTab" type="button" aria-pressed="false">Modern Soda</button></div><div class="segments" id="isotonicBrands" role="group" aria-label="Isotonic brand" hidden></div><div class="segments" id="sizes" hidden role="group" aria-label="Package size"></div><input type="hidden" id="packageType" value=""><label class="search" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6"/></svg><input type="search" id="search" placeholder="Search products" aria-label="Search products"></label><div id="noResults" hidden>No matching products</div><div id="products" class="soda-list"></div></aside>
 <main class="main"><div class="workbar"><div><nav class="views" aria-label="Display angle"><button id="frontBtn" class="active">Front</button><button id="centerBtn" title="Edit only the products between Front and Backside">Center</button><button id="backBtn">Backside</button><button id="leftBtn">Left</button><button id="rightBtn">Right</button><button class="angle" id="overheadBtn">Overhead</button><button class="angle" id="elevatedBtn">Elevated Front</button><button class="angle" id="isoBtn">Isometric Front</button><button class="angle" id="isoBackBtn">Isometric Backside</button></nav><div class="shipActions"><button class="action" id="addBtn">+ Add Product</button><button class="action" id="addShipBtn">+ Add Shipper</button></div></div>
 <div id="shipEditBar" hidden><span id="shipEditTitle"></span><button class="action" id="shipCancel">Cancel</button><button class="action primary" id="shipApply">Apply to display</button></div>
@@ -2420,7 +2420,6 @@ function showSizes(){
 let waitingForFlavor=false, freshRow=null;
 function resetCatalog(category='',brand='',key=''){
  activeCatalog=category;activeBrand='';isotonicBrand=brand;selectedProduct='';
- $('stackFormat').value='case';
  sizeSelect.value=key;$('search').value='';
  for(const el of groupByBrand.values()){el.open=false;delete el.dataset.open}
  for(const menu of [ps,mixedSelect,$('levelFlavor')])menu.replaceChildren();
@@ -2531,7 +2530,6 @@ function choose(id,key,editing=false){
  
  if(!brand||!allowed(id,key))return;
  const previous=selectedProduct?sizeSelect.value:'';
- if(sizeSelect.value!==key)$('stackFormat').value='case';
  if(activeCatalog!==brand.category||sizeSelect.value!==key){
   for(const el of groupByBrand.values())el.open=false;
   $('search').value=''
@@ -2740,7 +2738,9 @@ function loadControls(row){
  $("search").value="";
  const s=sectionForEditor(row);if(!s)return;
  choose(s.product,s.packageType||"12",true);
- $('stackFormat').value=retailUnit(s)?'pack':'case';
+ // Only an editable stack with both modes can restore its own selection.
+ // Browsing other packages leaves the Stack by control untouched.
+ if(!fixture&&unitGrids[s.packageType])$('stackFormat').value=retailUnit(s)?'pack':'case';
  $('tray').checked=hasTray(s.packageType)&&(retailUnit(s)?s.caseTray===true:s.tray===true);
  const dh=s.depthHeights||Array(s.depth||1).fill(s.height||1);
  $("packageType").value=s.packageType||"12";ps.value=s.product||"pepsi";
@@ -2798,9 +2798,6 @@ function addForCurrentView(){
  // a distinct logical section; it never silently modifies an existing front.
  priorTarget=null;
  $("tray").checked=preferredTray(sizeSelect.value);
- if(selectedIndex>=0&&unitGrids[sizeSelect.value]){
-  $('stackFormat').value='case';syncStackFormat()
- }
  const section=readEditor(), isBack=editorSide==="back";
  if(free())return addObject({...section,caseHeight:board.scale});
  const row=isBack?writeSection({frontEnabled:false,backEnabled:true,packageType:"12",product:"pepsi",facings:1,depth:1,height:1,depthHeights:[1],orientation:"long",caseHeight:section.caseHeight},section):writeSection({backEnabled:false},section);
@@ -5733,7 +5730,7 @@ $("stairStep").onchange=()=>{
 for(const [id,max,min] of [["depth",null,1],["facings",null,1],["height",15,1],["caseHeight",100,15],["mixedFrontDepth",12,1]]){
  $(id).onblur=()=>{$(id).value=integer(id,max??+$(id).max,min)};
 }
-function resetTray(){priorTarget=null;$('stackFormat').value='case';syncStackFormat();$("tray").checked=preferredTray(sizeSelect.value);showReplacement()}
+function resetTray(){priorTarget=null;syncStackFormat();$("tray").checked=preferredTray(sizeSelect.value);showReplacement()}
 function deleteSelected(){
  if(fixture){if(selectedIndex>=0)stacks.splice(selectedIndex,1);resetItem();render();return}
  if(frozen(stacks[selectedIndex]))return refuse();
