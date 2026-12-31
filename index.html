@@ -6,8 +6,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Display Builder">
-<meta name="app-build" content="62">
-<link rel="manifest" href="manifest.webmanifest?v=62">
+<meta name="app-build" content="63">
+<link rel="manifest" href="manifest.webmanifest?v=63">
 <title>Display Builder — Product Catalog</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#eef1f5;color:#111}
@@ -452,7 +452,7 @@ body.shipping .catalog-tabs #modernTab{white-space:normal;line-height:1.05}
 #fixturePanel #hexWarning{color:#a40f2d}
 .counts .snackHeading{display:block;margin-top:15px}
 </style></head>
-<body><header class="top"><div class="brand"><span class="globe"></span><b>Display Builder</b><button id="updateCheck" type="button" title="Check for Updates" aria-label="Check for Updates"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg>v62<span>· Check for Updates</span></button></div><div class="tools"><button id="libraryBtn" title="Display Library" aria-label="Display Library"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6V4h7l2 3h9v13H3Z"/></svg>Display Library</button><button id="storePreviewBtn" title="Store Preview" aria-label="Store Preview"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 17l6-6 5 5 3-3 4 4 M15 8h1"/></svg>Store Preview</button><button id="exportBtn" title="Preview Display" aria-label="Preview Display"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 14v7h16v-7"/></svg>Preview Display</button></div></header><div class="app">
+<body><header class="top"><div class="brand"><span class="globe"></span><b>Display Builder</b><button id="updateCheck" type="button" title="Check for Updates" aria-label="Check for Updates"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg>v63<span>· Check for Updates</span></button></div><div class="tools"><button id="libraryBtn" title="Display Library" aria-label="Display Library"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6V4h7l2 3h9v13H3Z"/></svg>Display Library</button><button id="storePreviewBtn" title="Store Preview" aria-label="Store Preview"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 17l6-6 5 5 3-3 4 4 M15 8h1"/></svg>Store Preview</button><button id="exportBtn" title="Preview Display" aria-label="Preview Display"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 14v7h16v-7"/></svg>Preview Display</button></div></header><div class="app">
 <aside class="left"><h2>Products</h2><div class="catalog-tabs"><button type="button" id="sodaTab" class="catalog-tab" aria-pressed="false">CSD</button><button type="button" id="gatoradeTab" class="catalog-tab" aria-pressed="false">Isotonic</button><button type="button" class="catalog-tab" id="teaTab" aria-pressed="false">Tea</button><button class="catalog-tab" id="energyTab" type="button" aria-pressed="false">Energy</button><button class="catalog-tab" id="modernTab" type="button" aria-pressed="false">Modern Soda</button><button class="catalog-tab" id="snackTab" type="button" aria-pressed="false" hidden>Snacks</button></div><div class="segments" id="isotonicBrands" role="group" aria-label="Isotonic brand" hidden></div><div class="segments" id="sizes" hidden role="group" aria-label="Package size"></div><input type="hidden" id="packageType" value=""><label class="search" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6"/></svg><input type="search" id="search" placeholder="Search products" aria-label="Search products"></label><div id="noResults" hidden>No matching products</div><div id="products" class="soda-list"></div></aside>
 <main class="main"><div class="workbar"><div><nav class="views" aria-label="Display angle"><button id="frontBtn" class="active">Front</button><button id="centerBtn" title="Edit only the products between Front and Backside">Center</button><button id="backBtn">Backside</button><button id="leftBtn">Left</button><button id="rightBtn">Right</button><button class="angle" id="overheadBtn">Overhead</button><button class="angle" id="elevatedBtn">Elevated Front</button><button class="angle" id="isoBtn">Isometric Front</button><button class="angle" id="isoBackBtn">Isometric Backside</button></nav><div class="shipActions"><button class="action" id="addBtn">+ Add Product</button><button class="action" id="addShipBtn">+ Add Shipper</button></div></div>
 <div id="shipEditBar" hidden><span id="shipEditTitle"></span><button class="action" id="shipCancel">Cancel</button><button class="action primary" id="shipApply">Apply to display</button></div>
@@ -507,6 +507,7 @@ body.shipping .catalog-tabs #modernTab{white-space:normal;line-height:1.05}
 
 <section id="fixturePanel" hidden>
  <h3>Shipper settings</h3>
+ <label class="checkrow"><input type="checkbox" id="showHeader" checked>Show Header</label>
  <details id="finish">
   <summary>Shipper color <span><i id="colorChip"></i><span id="colorName"></span></span></summary>
   <div id="swatches" role="group" aria-label="Shipper color presets"></div>
@@ -1944,7 +1945,7 @@ function installFinish(){
 }
 
 const shelf=()=>({gap:1.25,y:null});
-const preset=type=>({type,brand:'pepsi',color:shipColors[0][1],bottom:type==='stacker',zone:type==='stacker'?0:1,
+const preset=type=>({type,brand:'pepsi',showHeader:true,color:shipColors[0][1],bottom:type==='stacker',zone:type==='stacker'?0:1,
  shelves:Array.from({length:type==='stacker'?0:5},shelf),W:null,D:null,H:null});
 // Shipper-only packages. An 8-pack SKU never grants single-bottle eligibility.
 const single20={height:1,label:'20oz Single',suffix:'20oz',unitsPerLayer:1,unitsPerCase:24};
@@ -2027,6 +2028,7 @@ function syncMode(){
  for(let id of ['brandField','zoneField','fixturePanel'])$(id).hidden=!fixture;
  $('displayType').value=fixture?.type||'standard';switchCatalog(!!fixture);
  if(fixture){
+  $('showHeader').checked=fixture.showHeader!==false;
   $('fixBrand').value=fixture.brand;syncFinish();zoneControls();
   for(let d of 'WDH')$('fix'+d).value=fixture[d]??'';
   $('mixedEnabled').checked=$('stairStep').checked=false;toggleMixedFields();
@@ -2154,7 +2156,7 @@ function fixturePlan(f=fixture,contents=stacks){
   return v??needs[i]
  });
  const [w,d,h]=size,outer=Math.max(w,width),maxD=Math.max(d,depth),rise=Math.max(h,y);
- const wall=.43,base=2.35,sign=Math.min(11,Math.max(5,w*.52));
+ const wall=.43,base=2.35,sign=f.showHeader===false?0:Math.min(11,Math.max(5,w*.52));
  return {bays,needs,w,d,h,outer,maxD,rise,wall,base,sign,warnings,color:fixtureColor(f),px:(contents[0]?.caseHeight||integer('caseHeight',100,15))/5}
 }
 function shipTotals(rows){
@@ -2321,8 +2323,10 @@ function paintFixture(c,p,view,brand,jobs){
  const put=(job)=>paintItem(c,job.art,job.x-dx,job.y,job.w,job.h);
  c.save();c.translate(dx,0);
  if(side){
-  const rear=flip?0:W-.22;
-  rect(rear,top-sign,.22,sign,deep);rect(rear,top-sign,.06,sign,'#d4b382');
+  if(sign){
+   const rear=flip?0:W-.22;
+   rect(rear,top-sign,.22,sign,deep);rect(rear,top-sign,.06,sign,'#d4b382');
+  }
   rect(0,top,W,h,'#423528');jobs.forEach(put);
   c.save();if(flip){c.translate(W,0);c.scale(-1,1)}
   // A shoulder cutout exposes the top row from each end.
@@ -2336,8 +2340,10 @@ function paintFixture(c,p,view,brand,jobs){
   }
   c.restore()
  }else{
-  c.save();c.beginPath();c.moveTo(.06,top+.1);c.lineTo(.06,top-sign*.84);c.quadraticCurveTo(.1,top-sign,W*.15,top-sign);c.lineTo(W*.85,top-sign);c.quadraticCurveTo(W-.06,top-sign,W-.06,top-sign*.84);c.lineTo(W-.06,top+.1);c.closePath();c.clip();
-  print(0,top-sign,W,sign+.1,'header');c.restore();
+  if(sign){
+   c.save();c.beginPath();c.moveTo(.06,top+.1);c.lineTo(.06,top-sign*.84);c.quadraticCurveTo(.1,top-sign,W*.15,top-sign);c.lineTo(W*.85,top-sign);c.quadraticCurveTo(W-.06,top-sign,W-.06,top-sign*.84);c.lineTo(W-.06,top+.1);c.closePath();c.clip();
+   print(0,top-sign,W,sign+.1,'header');c.restore();
+  }
   if(back){
    print(.02,top,W-.04,h,'wall');
    for(let x of [.29,W-.46]){rect(x,top,.09,h,'#0e133659');rect(x+.09,top,.055,h,'#ffffff5e')}
@@ -2447,6 +2453,7 @@ function validFixture(f,rows,legacy=false){
  if(f==null)return true;
  const range=(n,a,b)=>Number.isFinite(n)&&n>=a&&n<=b;
  const whole=(n,max)=>Number.isInteger(n)&&range(n,1,max);
+ if(f.showHeader!==undefined&&typeof f.showHeader!=='boolean')return false;
  if(f.color!=null&&!validColor(f.color))return false;
  if(!['shelved','stacker'].includes(f.type)||!Object.hasOwn(marks,f.brand)||typeof f.bottom!=='boolean'||!Array.isArray(f.shelves)||f.shelves.length>12||(!f.bottom&&!f.shelves.length))return false;
  const zone=n=>n===0?f.bottom:whole(n,f.shelves.length);
@@ -2464,6 +2471,7 @@ function installShippers(){
  optList($('shelves'),Array.from({length:13},(_,i)=>[i,i]),5);
  $('displayType').onchange=e=>switchDisplay(e.target.value);
  installFinish();
+ $('showHeader').onchange=e=>{fixture.showHeader=e.target.checked;render()};
  $('fixBrand').onchange=e=>{
   fixture.color=fixtureColor(fixture);
   fixture.brand=e.target.value;syncFinish();render()
@@ -4530,7 +4538,7 @@ function projectSpace(view,detail,camera=null){
   if(!overhead){
    if(!visible('back')){
     wallFace(L,B,R,B,0,T,flat(deep));
-    wallFace(L,B,R,B,T,sign,print('front',T,sign,L,R-L))
+    if(sign)wallFace(L,B,R,B,T,sign,print('front',T,sign,L,R-L))
    }
    if(!visible('left'))wallFace(L,0,L,B,0,T,flat(deep));
    if(!visible('right'))wallFace(R,0,R,B,0,T,flat(deep));
