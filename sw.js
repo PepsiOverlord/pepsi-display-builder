@@ -1,5 +1,5 @@
 // Release number must match the app-build meta tag. Keep this line machine-readable.
-const BUILD = 59;
+const BUILD = 62;
 const root = self.registration.scope;
 const scoped = path => new URL(path, root).href;
 const prefix = 'display-builder:' + new URL(root).pathname + ':';

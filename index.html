@@ -6,8 +6,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Display Builder">
-<meta name="app-build" content="59">
-<link rel="manifest" href="manifest.webmanifest?v=59">
+<meta name="app-build" content="62">
+<link rel="manifest" href="manifest.webmanifest?v=62">
 <title>Display Builder — Product Catalog</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#eef1f5;color:#111}
@@ -432,9 +432,28 @@ body.free .stack,body.free #build [data-stack-index]{touch-action:none!important
 @media(max-width:810px){.top{gap:6px;padding:0 8px}.top .tools{gap:4px}.top .tools button{font-size:0;gap:0;width:35px}}
 @media(max-width:400px){.top #updateCheck{padding:3px 4px;min-height:34px}.brand{letter-spacing:-.5px;gap:4px}.top #updateCheck svg{display:none}#updateNote{flex-wrap:wrap}}
 @media(max-width:350px){.top .globe{display:none}}
+/* Fixture finishes are edited on the current shipper only. */
+#snackTab[hidden]{display:none!important}
+body.shipping .catalog-tabs .catalog-tab:nth-child(n+4){grid-column:span 2}
+body.shipping .catalog-tabs #modernTab{white-space:normal;line-height:1.05}
+#finish{margin:0 0 12px;border:1px solid var(--line);border-radius:9px;padding:9px;background:#f8faff}
+#finish summary{cursor:pointer;font-size:12px;font-weight:650;line-height:21px}
+#finish summary>span{display:inline-flex;align-items:center;float:right;font-size:11px;font-weight:550;color:#304362}
+#finish summary i{display:inline-block;width:14px;height:14px;margin-right:5px;vertical-align:-3px;box-shadow:inset 0 0 0 1px #172a462e;border-radius:4px}
+#swatches{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:10px 0}
+#fixturePanel #swatches button{min-width:0;min-height:28px;padding:0;border:1px solid #0e234225;position:relative;background:var(--swatch)}
+#swatches button[aria-pressed=true]{outline:2px solid #1768eb;outline-offset:1px}
+#swatches button[aria-pressed=true]::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:var(--contrast);font-weight:800;font-size:16px}
+#finish .hexRow{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:650}
+#finish .hexRow input{border:1px solid #cbd5e1;background:white;height:33px;border-radius:6px;min-width:0}
+#finish #fixColor{padding:2px;width:44px;cursor:pointer}
+#finish #fixHex{width:96px;flex:1;padding:4px 6px;font:600 14px monospace}
+#finish #fixHex[aria-invalid=true]{border-color:#bd2233}
+#fixturePanel #hexWarning{color:#a40f2d}
+.counts .snackHeading{display:block;margin-top:15px}
 </style></head>
-<body><header class="top"><div class="brand"><span class="globe"></span><b>Display Builder</b><button id="updateCheck" type="button" title="Check for Updates" aria-label="Check for Updates"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg>v59<span>· Check for Updates</span></button></div><div class="tools"><button id="libraryBtn" title="Display Library" aria-label="Display Library"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6V4h7l2 3h9v13H3Z"/></svg>Display Library</button><button id="storePreviewBtn" title="Store Preview" aria-label="Store Preview"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 17l6-6 5 5 3-3 4 4 M15 8h1"/></svg>Store Preview</button><button id="exportBtn" title="Preview Display" aria-label="Preview Display"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 14v7h16v-7"/></svg>Preview Display</button></div></header><div class="app">
-<aside class="left"><h2>Products</h2><div class="catalog-tabs"><button type="button" id="sodaTab" class="catalog-tab" aria-pressed="false">CSD</button><button type="button" id="gatoradeTab" class="catalog-tab" aria-pressed="false">Isotonic</button><button type="button" class="catalog-tab" id="teaTab" aria-pressed="false">Tea</button><button class="catalog-tab" id="energyTab" type="button" aria-pressed="false">Energy</button><button class="catalog-tab" id="modernTab" type="button" aria-pressed="false">Modern Soda</button></div><div class="segments" id="isotonicBrands" role="group" aria-label="Isotonic brand" hidden></div><div class="segments" id="sizes" hidden role="group" aria-label="Package size"></div><input type="hidden" id="packageType" value=""><label class="search" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6"/></svg><input type="search" id="search" placeholder="Search products" aria-label="Search products"></label><div id="noResults" hidden>No matching products</div><div id="products" class="soda-list"></div></aside>
+<body><header class="top"><div class="brand"><span class="globe"></span><b>Display Builder</b><button id="updateCheck" type="button" title="Check for Updates" aria-label="Check for Updates"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg>v62<span>· Check for Updates</span></button></div><div class="tools"><button id="libraryBtn" title="Display Library" aria-label="Display Library"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6V4h7l2 3h9v13H3Z"/></svg>Display Library</button><button id="storePreviewBtn" title="Store Preview" aria-label="Store Preview"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 17l6-6 5 5 3-3 4 4 M15 8h1"/></svg>Store Preview</button><button id="exportBtn" title="Preview Display" aria-label="Preview Display"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 14v7h16v-7"/></svg>Preview Display</button></div></header><div class="app">
+<aside class="left"><h2>Products</h2><div class="catalog-tabs"><button type="button" id="sodaTab" class="catalog-tab" aria-pressed="false">CSD</button><button type="button" id="gatoradeTab" class="catalog-tab" aria-pressed="false">Isotonic</button><button type="button" class="catalog-tab" id="teaTab" aria-pressed="false">Tea</button><button class="catalog-tab" id="energyTab" type="button" aria-pressed="false">Energy</button><button class="catalog-tab" id="modernTab" type="button" aria-pressed="false">Modern Soda</button><button class="catalog-tab" id="snackTab" type="button" aria-pressed="false" hidden>Snacks</button></div><div class="segments" id="isotonicBrands" role="group" aria-label="Isotonic brand" hidden></div><div class="segments" id="sizes" hidden role="group" aria-label="Package size"></div><input type="hidden" id="packageType" value=""><label class="search" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6"/></svg><input type="search" id="search" placeholder="Search products" aria-label="Search products"></label><div id="noResults" hidden>No matching products</div><div id="products" class="soda-list"></div></aside>
 <main class="main"><div class="workbar"><div><nav class="views" aria-label="Display angle"><button id="frontBtn" class="active">Front</button><button id="centerBtn" title="Edit only the products between Front and Backside">Center</button><button id="backBtn">Backside</button><button id="leftBtn">Left</button><button id="rightBtn">Right</button><button class="angle" id="overheadBtn">Overhead</button><button class="angle" id="elevatedBtn">Elevated Front</button><button class="angle" id="isoBtn">Isometric Front</button><button class="angle" id="isoBackBtn">Isometric Backside</button></nav><div class="shipActions"><button class="action" id="addBtn">+ Add Product</button><button class="action" id="addShipBtn">+ Add Shipper</button></div></div>
 <div id="shipEditBar" hidden><span id="shipEditTitle"></span><button class="action" id="shipCancel">Cancel</button><button class="action primary" id="shipApply">Apply to display</button></div>
 <div class="shop"><label id="angleField" hidden>Elevation <input type="range" min="10" max="65" step="1" value="30" id="elevation"><output id="degrees" for="elevation">30°</output></label><span id="surfaceError" hidden></span><label>Display type<select id="displayType"><option value="standard">Standard Display</option><option value="shelved">Shelved Shipper</option><option value="stacker">Case Stacker</option></select></label>
@@ -488,6 +507,17 @@ body.free .stack,body.free #build [data-stack-index]{touch-action:none!important
 
 <section id="fixturePanel" hidden>
  <h3>Shipper settings</h3>
+ <details id="finish">
+  <summary>Shipper color <span><i id="colorChip"></i><span id="colorName"></span></span></summary>
+  <div id="swatches" role="group" aria-label="Shipper color presets"></div>
+  <div class="hexRow">
+   <input type="color" id="fixColor" aria-label="Custom shipper color">
+   <label for="fixHex">HEX</label>
+   <input type="text" id="fixHex" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="#003DD8" aria-describedby="hexWarning">
+  </div>
+  <p id="hexWarning" hidden>Use six hex digits, for example #E0075B.</p>
+ </details>
+
  <div class="field pair"><label for="shelves">Shelves</label><select id="shelves"></select></div>
  <label class="checkrow"><input type="checkbox" id="bottomArea">Bottom stacking area</label>
  <details id="measurements">
@@ -649,6 +679,9 @@ const PRODUCTS=[
 {id:"mtn-dew-zero",name:"Mtn Dew Zero Sugar",color:"#111"},
 {id:"mtn-dew-baja-blast",name:"Mtn Dew Baja Blast",color:"#16b9b4"},
 {id:"mtn-dew-cabo",name:"Mountain Dew Baja Cabo Citrus",color:"#ed8725"},
+ // Baja Berry Sol LTOs stay in the Mountain Dew brand list.
+ {id:"mtn-dew-baja-berry-sol",name:"Mountain Dew Baja Berry Sol",color:"#e0075b"},
+ {id:"mtn-dew-zero-baja-berry-sol",name:"Mountain Dew Baja Berry Sol Zero Sugar",color:"#20151d"},
 {id:"mtn-dew-code-red",name:"Mtn Dew Code Red",color:"#e3132b"},
 {id:"dr-pepper",name:"Dr Pepper",color:"#a31327"},{id:"diet-dr-pepper",name:"Diet Dr Pepper",color:"#ddd"},
 {id:"dr-pepper-zero",name:"Dr Pepper Zero Sugar",color:"#111"},
@@ -664,6 +697,8 @@ const PRODUCTS=[
  {id:"dr-pepper-zero-blackberry",name:"Dr Pepper Blackberry Zero Sugar",color:"#41134d"},
  {id:"dr-pepper-strawberries-&-cream",name:"Dr Pepper Strawberries & Cream",color:"#dd7f9c"},
  {id:"dr-pepper-zero-strawberries-&-cream",name:"Dr Pepper Zero Strawberries & Cream",color:"#b88d9d"},
+ {id:"dr-pepper-ice-cream-float",name:"Dr Pepper Ice Cream Float",color:"#881229"},
+ {id:"dr-pepper-zero-ice-cream-float",name:"Dr Pepper Ice Cream Float Zero Sugar",color:"#402017"},
  {id:"coke",name:"Coca-Cola",color:"#e41d2d"},
  {id:"mug",name:"Mug Root Beer",color:"#a05b22"},
  {id:"mug-zero",name:"Mug Zero Sugar",color:"#29201c"},
@@ -773,7 +808,14 @@ const alaniBoxes={
  'alani-variety-3':{name:'Variety Pack 3',flavors:'Strawberry Sunrise, Cotton Candy, Sherbet Swirl',color:'#16b4a6'}
 };
 const alaniHeight=9;
+const snackItems=[
+ {id:'lays-classic',name:'Lay’s Classic Potato Chips',color:'#FFCB05',brand:'Frito-Lay'},
+ {id:'kroger-original',name:'Kroger Original Potato Chips',color:'#134C9B',brand:'Kroger'}
+];
 const PACKS={
+ // One nominal upright footprint for the two flexible 8 oz bags.
+ bag:{label:'8 oz bag',suffix:'bag',height:1,grid:[1,1],individualOnly:true,unitsPerLayer:1,
+  inches:[7.4,3.1,11.9],ids:snackItems.map(p=>p.id)},
  mini10:{
   label:"7.5oz Mini Can 10pk",suffix:"mini10",height:8,
   deckScale:true,inches:[11.429,4.591,4.184],canGrid:[5,2],shippingGrid:[1,3],
@@ -861,6 +903,8 @@ const PACKS={
    "dr-pepper-zero-cherry",
    "dr-pepper-zero-cream-soda",
    "dr-pepper-zero-strawberries-&-cream",
+   "dr-pepper-ice-cream-float",
+   "dr-pepper-zero-ice-cream-float",
    "mtn-dew",
    "mtn-dew-baja-blast",
    "mtn-dew-code-red",
@@ -868,6 +912,8 @@ const PACKS={
    "mtn-dew-voltage",
    "mtn-dew-zero",
    "mtn-dew-zero-baja-blast",
+   "mtn-dew-baja-berry-sol",
+   "mtn-dew-zero-baja-berry-sol",
    "mtn-dew-zero-code-red",
    "pepsi",
    "pepsi-real-sugar",
@@ -1115,6 +1161,7 @@ const PACKS={
  }
 };
 const groupsByCategory={
+ Snacks:snackItems.map(p=>({name:p.brand,keys:['bag']})),
  "Modern Soda":[{name:"Poppi",keys:["poppi12","poppi4"]}],
  Energy:[{name:"Alani Nu",keys:["alani12","alaniBox"]}],
  CSD:PRODUCT_GROUPS,
@@ -1124,6 +1171,7 @@ const groupsByCategory={
 const brandOf=new Map(),items=new Map(),buttonById=new Map(),groupByBrand=new Map();
 const rememberedChoice=new Map(),lastSize=new Map();
 const sizeGroups={
+ Snacks:[['8 oz bag','bag']],
  "Modern Soda":[["12oz Single","poppi12"],["12oz 4pk","poppi4"]],
  Energy:[["12oz Can","alani12"],["12oz 12pk","alaniBox"]],
  CSD:[["12pk","12"],["7.5oz 10pk","mini10"],["0.5L 6pk","6pk"],["24pk","24"],["2 Liter","2l"]],
@@ -1843,9 +1891,60 @@ function baseOffset(view){
 let priorTarget=null, isotonicBrand="";
 // Shared shipper state. Standard, shelf and stacker drafts keep independent working rows.
 let fixture=null, drafts={},shipReady=Promise.resolve();
-const marks={pepsi:'Pepsi',dew:'Mountain Dew',pepper:'Dr Pepper',gatorade:'Gatorade',alani:'Alani Nu',poppi:'Poppi',celsius:'Celsius'};
+const marks={pepsi:'Pepsi',dew:'Mountain Dew',pepper:'Dr Pepper',gatorade:'Gatorade',alani:'Alani Nu',poppi:'Poppi',celsius:'Celsius',frito:'Frito-Lay',kroger:'Kroger',none:'Unbranded'};
+// Legacy displays derive their initial color from the saved brand.
+// Freeze that color when the user changes the logo for the first time.
+const shipColors=[
+ ['Pepsi Blue','#003DD8'],['Royal Blue','#375BEE'],['Navy','#10214B'],['Light Blue','#82CDFF'],
+ ['Dew Green','#008540'],['Lime','#A5E521'],['Baja Teal','#00B9AC'],['Dark Green','#114630'],
+ ['Red','#E31B29'],['Burgundy','#881229'],['Berry Pink','#E0075B'],['Hot Pink','#FF3BA5'],
+ ['Light Pink','#FFC1D9'],['Purple','#8141C9'],['Dark Purple','#42216B'],['Orange','#FF7217'],
+ ['Yellow','#FFDA13'],['Dark Brown','#421E16'],['Chocolate','#80432A'],['Tan','#CCA477'],
+ ['Cream','#FFF1D4'],['White','#FFFFFF'],['Gray','#838B97'],['Black','#000000']
+];
+const validColor=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v);
+const fixtureColor=f=>validColor(f.color)?f.color.toUpperCase():defaultColors[f.brand]||shipColors[0][1];
+const contrast=hex=>{
+ const [r,g,b]=hex.slice(1).match(/../g).map(x=>parseInt(x,16));
+ return .299*r+.587*g+.114*b>151?'#111827':'#FFFFFF'
+};
+function tint(hex,target,amount){
+ return '#'+hex.slice(1).match(/../g).map(pair=>Math.round(parseInt(pair,16)*(1-amount)+target*amount).toString(16).padStart(2,'0')).join('')
+}
+function syncFinish(editing=false){
+ const color=fixtureColor(fixture);
+ $('colorChip').style.background=color;
+ $('colorName').textContent=shipColors.find(([,v])=>color===v)?.[0]||'Custom';
+ $('fixColor').value=color;
+ if(!editing)$('fixHex').value=color;
+ $('fixHex').removeAttribute('aria-invalid');$('hexWarning').hidden=true;
+ for(const b of $('swatches').children)b.setAttribute('aria-pressed',String(b.value===color))
+}
+function setFinish(color,editing=false){
+ if(!fixture||!validColor(color))return;
+ fixture.color=color.toUpperCase();syncFinish(editing);render()
+}
+function installFinish(){
+ for(const [name,color] of shipColors){
+  const b=document.createElement('button');b.type='button';b.title=name;b.value=color;
+  b.setAttribute('aria-label',name);b.style.setProperty('--swatch',color);b.style.setProperty('--contrast',contrast(color));
+  b.onclick=()=>setFinish(color);$('swatches').append(b)
+ }
+ const field=$('fixHex'),picker=$('fixColor');
+ picker.oninput=picker.onchange=()=>{if(picker.value.toUpperCase()!==fixtureColor(fixture))setFinish(picker.value)};
+ field.oninput=()=>{
+  const v='#'+field.value.trim().replace(/^#/,'');
+  if(validColor(v))setFinish(v,true);
+  else{field.setAttribute('aria-invalid','true');$('hexWarning').hidden=false}
+ };
+ field.onchange=()=>{if(fixture)syncFinish()};
+ field.onkeydown=e=>{
+  if(e.key==='Enter'||e.key==='Escape'){e.preventDefault();syncFinish();field.blur()}
+ };
+}
+
 const shelf=()=>({gap:1.25,y:null});
-const preset=type=>({type,brand:'pepsi',bottom:type==='stacker',zone:type==='stacker'?0:1,
+const preset=type=>({type,brand:'pepsi',color:shipColors[0][1],bottom:type==='stacker',zone:type==='stacker'?0:1,
  shelves:Array.from({length:type==='stacker'?0:5},shelf),W:null,D:null,H:null});
 // Shipper-only packages. An 8-pack SKU never grants single-bottle eligibility.
 const single20={height:1,label:'20oz Single',suffix:'20oz',unitsPerLayer:1,unitsPerCase:24};
@@ -1853,7 +1952,9 @@ const singles={
  s20:{...single20,inches:[2.8,2.8,9.35],ids:[
   'pepsi','diet-pepsi','pepsi-zero','pepsi-wild-cherry','pepsi-zero-wild-cherry',
   'mtn-dew','diet-mtn-dew','mtn-dew-zero','mtn-dew-code-red','mtn-dew-baja-blast','mtn-dew-zero-baja-blast','mtn-dew-cabo',
+  'mtn-dew-baja-berry-sol','mtn-dew-zero-baja-berry-sol',
   'dr-pepper','diet-dr-pepper','dr-pepper-zero','dr-pepper-cherry','dr-pepper-cream-soda','dr-pepper-strawberries-&-cream','dr-pepper-blackberry',
+  'dr-pepper-ice-cream-float','dr-pepper-zero-ice-cream-float',
   'mug','pepsi-lto','mtn-dew-lto','dr-pepper-lto']},
  g20:{...single20,ids:['cool-blue','glacier-freeze','fruit-punch','lemon-lime','orange','zero-glacier-freeze']}
 };
@@ -1881,6 +1982,7 @@ const activeZone=()=>stacks.map((s,i)=>[i,s]).filter(([,s])=>s.zone===fixture.zo
 const fmt=n=>Number(n.toFixed(2));
 
 function formats(k){
+ if(k==='bag')return [['single','Individual bag']];
  const pack=PACKS[k],arr=[];
  if(['alani12','poppi12','g28','2l','g20','s20'].includes(k))arr.push(['single',k==='alani12'||k==='poppi12'?'Individual can':'Individual bottle']);
  if(!arr.length)arr.push(['pack',k==='24'?'24-pack slab':'Retail multipack']);
@@ -1896,7 +1998,7 @@ function formatPanel(reload=false){
  el.dataset.key=k;optList(el,opts,value);$('shipFormat').hidden=opts.length<2;
  $('trayRow').hidden=!hasTray(k)||el.value!=='case';
  const unit=el.value==='case'?PACKS[k].unitsPerCase:1;
- $('placementNote').textContent=el.value==='case'?unit+' '+(unit===1?'retail unit':'retail units')+' per case.':el.value==='single'?PACKS[k].unitsPerCase+' per case. Facings and depth count singles.':'Facings and depth count retail packs.';
+ $('placementNote').textContent=k==='bag'?'Each bag counts as one snack, separate from beverage cases.':el.value==='case'?unit+' '+(unit===1?'retail unit':'retail units')+' per case.':el.value==='single'?PACKS[k].unitsPerCase+' per case. Facings and depth count singles.':'Facings and depth count retail packs.';
  $('facings').max=24;
  const h=integer('height',15);
  $('levelChoice').hidden=h<2||!row;
@@ -1921,10 +2023,11 @@ function zoneControls(){
 }
 function syncMode(){
  document.body.classList.toggle('shipping',!!fixture);
+ $('snackTab').hidden=!fixture;
  for(let id of ['brandField','zoneField','fixturePanel'])$(id).hidden=!fixture;
  $('displayType').value=fixture?.type||'standard';switchCatalog(!!fixture);
  if(fixture){
-  $('fixBrand').value=fixture.brand;zoneControls();
+  $('fixBrand').value=fixture.brand;syncFinish();zoneControls();
   for(let d of 'WDH')$('fix'+d).value=fixture[d]??'';
   $('mixedEnabled').checked=$('stairStep').checked=false;toggleMixedFields();
  }else{
@@ -2052,11 +2155,19 @@ function fixturePlan(f=fixture,contents=stacks){
  });
  const [w,d,h]=size,outer=Math.max(w,width),maxD=Math.max(d,depth),rise=Math.max(h,y);
  const wall=.43,base=2.35,sign=Math.min(11,Math.max(5,w*.52));
- return {bays,needs,w,d,h,outer,maxD,rise,wall,base,sign,warnings,px:(contents[0]?.caseHeight||integer('caseHeight',100,15))/5}
+ return {bays,needs,w,d,h,outer,maxD,rise,wall,base,sign,warnings,color:fixtureColor(f),px:(contents[0]?.caseHeight||integer('caseHeight',100,15))/5}
 }
 function shipTotals(rows){
- const totals=new Map();let total=0;
+ const totals=new Map(),bags=new Map();let total=0,bagCount=0;
  for(const s of rows){
+  if(s.packageType==='bag'){
+   const units=s.facings*s.depth;
+   for(let i=0;i<s.height;i++){
+    const id=s.levels?.[i]||s.product;
+    bags.set(id,(bags.get(id)||0)+units);bagCount+=units
+   }
+   continue
+  }
   const key=s.packageType,p=PACKS[key]||singles[key],bottles=key==='8',per=p.unitsPerCase*(bottles?8:1);
   const factor=s.format==='case'?per:s.format==='single'?1:bottles?8:1;
   for(let i=0;i<s.height;i++){
@@ -2066,7 +2177,7 @@ function shipTotals(rows){
   }
  }
  for(const e of totals.values()){e.cases=Math.ceil(e.units/e.per);total+=e.cases}
- return {totals,total}
+ return {totals,total,bags,bagCount}
 }
 const media=new Map();
 function shipImage(src){
@@ -2150,74 +2261,60 @@ function paintTray(c,art,x,y,w,h){
  }
 }
 // Ink and dimensions are independent. All marks are local transparent assets.
-const inks={
- pepsi:['#003dd8','#001867','#2690ff','#ffffff'],
- dew:['#008540','#003821','#98dc24','#fff348'],
- pepper:['#9d092f','#51041b','#e54456','#ffedc7'],
- gatorade:['#ff6517','#1c2024','#ffb81b','#fff'],
- alani:['#452275','#26134d','#bd73db','#6be4d1'],
- poppi:['#e60c70','#a90c55','#ff74a2','#fff1b9'],
- celsius:['#eef0ee','#afb7bd','#ff7c29','#171b1d']
-};
+// The same finish and unmodified logo artwork feed flat and projected views.
+const defaultColors={pepsi:'#003DD8',dew:'#008540',pepper:'#9D092F',gatorade:'#FF6517',alani:'#452275',poppi:'#E60C70',celsius:'#EEF0EE',frito:'#D91D2E',kroger:'#124C9F',none:'#FFFFFF'};
+const fixtureInks=main=>[main,tint(main,0,.32),tint(main,255,.15)];
+const outlinedMarks=new Map();
+function fixtureLogo(brand){
+ if(brand==='none')return null;
+ const im=shipImage(artPath('mark-'+brand)).img;
+ if(!im.naturalWidth)return null;
+ if(outlinedMarks.has(brand))return outlinedMarks.get(brand);
+ // Thin white keyline separates original ink from arbitrary backgrounds.
+ const r=Math.ceil(Math.min(im.naturalWidth,im.naturalHeight)*.036),pad=r+2;
+ const cv=document.createElement('canvas');cv.width=im.naturalWidth+pad*2;cv.height=im.naturalHeight+pad*2;
+ const g=cv.getContext('2d');
+ for(let i=0;i<20;i++){
+  const a=i*Math.PI/10;g.drawImage(im,pad+r*Math.cos(a),pad+r*Math.sin(a))
+ }
+ g.globalCompositeOperation='source-in';g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);
+ g.globalCompositeOperation='source-over';g.drawImage(im,pad,pad);
+ outlinedMarks.set(brand,cv);return cv
+}
 function paintFixture(c,p,view,brand,jobs){
  const side=view==='left'||view==='right',back=view==='back',flip=view==='left';
- const {wall,base,sign,h}=p,[main,deep,pop,light]=inks[brand];
+ const {wall,base,sign,h}=p,[main,deep,light]=fixtureInks(p.color);
  const W=(side?p.d:p.w)+wall*2,A=(side?p.maxD:p.outer)+wall*2,H=p.rise+sign+base,top=H-base-h;
  const foot=H-base,dx=(A-W)/2;
- const logo=shipImage(artPath('mark-'+brand)).img;
+ const logo=fixtureLogo(brand);
  const rect=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
  function shade(x,y,w,h,stops,hor=false){
   const g=c.createLinearGradient(x,y,x+(hor?w:0),y+(hor?0:h));stops.forEach(([v,col])=>g.addColorStop(v,col));rect(x,y,w,h,g)
  }
- function disc(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
- function stripe(x,y,w,h,t,col){c.save();c.translate(x,y);c.rotate(t);rect(-w/2,-h/2,w,h,col);c.restore()}
- function mark(x,y,w,h,turn=0,lit=false){
-  if(!logo.naturalWidth||w<=0||h<=0)return;
-  const zoom=Math.min(w/logo.naturalWidth,h/logo.naturalHeight),a=zoom*logo.naturalWidth,b=zoom*logo.naturalHeight;
-  c.save();c.translate(x,y);c.rotate(turn);
-  if(lit){
-   const m=document.createElement('canvas');m.width=logo.naturalWidth;m.height=logo.naturalHeight;
-   const g=m.getContext('2d');g.drawImage(logo,0,0);g.globalCompositeOperation='source-in';g.fillStyle='white';g.fillRect(0,0,m.width,m.height);c.drawImage(m,-a/2,-b/2,a,b)
-  }else c.drawImage(logo,-a/2,-b/2,a,b);
-  c.restore()
+ function mark(x,y,w,h,turn=0){
+  if(!logo||w<=0||h<=0)return;
+  const zoom=Math.min(w/logo.width,h/logo.height),a=zoom*logo.width,b=zoom*logo.height;
+  c.save();c.translate(x,y);c.rotate(turn);c.drawImage(logo,-a/2,-b/2,a,b);c.restore()
  }
  function print(x,y,w,h,kind){
   c.save();c.translate(x,y);c.beginPath();c.rect(0,0,w,h);c.clip();
-  const tall=kind==='wall',band=kind==='rail',size=Math.min(w,h),big=Math.max(w,h);
-  shade(0,0,w,h,[[0,main],[1,deep]],!tall);
-  if(brand==='pepsi'||brand==='pepper'){
-   for(let i=0;i<6;i++){
-    c.strokeStyle=i===0?pop:'#ffffff28';c.lineWidth=size*(i?.025:.12);c.beginPath();c.arc(w*.07,h*.17,size*(.65+i*.14),0,7);c.stroke()
-   }
-   if(brand==='pepper')for(let i=0;i<23;i++)disc(w*(.76+.21*Math.sin(i*4)),h*((i*31%67)/67),size*.026,'#ffdda85e');
-   if(brand==='pepsi')stripe(.91*w,.83*h,w*.51,h*.115,-.46,'#ee163b')
-  }else if(brand==='poppi'||brand==='alani'){
-   for(let i=0;i<11;i++){
-    let xx=w*(i%2?.95:.02),yy=h*(i*.117-.04);
-    disc(xx,yy,size*(.15+.08*Math.sin(i*8)),i%3===0?light+'73':pop+'90')
-   }
-   if(brand==='alani')for(let i=0;i<7;i++)stripe(w*.13,h*.78,size*.21,size*.025,i*.45,light)
-  }else{
-   for(let i=0;i<5;i++)stripe(w*(i*.31-.07),h*(.24+.12*i),big*1.9,size*(i===2?.15:.075),brand==='dew'?-1.02:-1.19,i%2?pop+'a0':deep+'70');
-   if(brand==='gatorade'){
-    rect(0,h*.84,w,h*.16,deep);stripe(w*.19,h*.56,h*1.8,size*.24,-1.17,'#fff4dd55')
-   }
-  }
-  if(brand==='gatorade'&&!band)rect(0,0,w,h,'#ff7a13a6');
+  const tall=kind==='wall',band=kind==='rail';
+  shade(0,0,w,h,[[0,light],[.14,main],[.6,main],[1,tint(main,0,tall?.23:.12)]],!tall);
   if(!band){
-   const wideMark=['pepper','poppi','celsius','alani'].includes(brand);
-   if(tall){
-    const rotated=wideMark&&h>1.6*w;
-    mark(w*.5,h*.54,rotated?h*.6:w*.83,rotated?w*.79:h*.48,rotated?(flip?Math.PI/2:-Math.PI/2):0,['pepper','poppi'].includes(brand));
-    if(h>2.6*w)mark(w*.5,h*.87,w*.56,h*.15,0,['pepper','poppi'].includes(brand))
-   }else mark(w/2,h*.5,w*.84,h*.84,0,['pepper','poppi'].includes(brand))
-  }else{
-   const name=marks[brand],dark=brand==='celsius';
-   c.save();c.translate(w/2,h*.57);c.scale(h/100,h/100);c.fillStyle=dark?'#13161e':'white';c.font='900 57px Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';
-   c.fillText(name.toUpperCase(),0,0,Math.min(520,w/h*78));c.restore();
-   if(w>7*h){mark(w*.105,h*.47,h*1.45,h*.79,0,['pepper','poppi'].includes(brand));mark(w*.895,h*.47,h*1.45,h*.79,0,['pepper','poppi'].includes(brand))}
+   c.fillStyle='#ffffff13';c.beginPath();c.moveTo(0,0);c.lineTo(w*.7,0);
+   c.quadraticCurveTo(w*.36,h*.12,0,h*.7);c.closePath();c.fill();
+   c.fillStyle='#00000012';c.beginPath();c.moveTo(w,h);c.lineTo(w*.23,h);
+   c.quadraticCurveTo(w*.84,h*.87,w,h*.45);c.closePath();c.fill()
   }
   shade(0,0,w,h,[[0,'#ffffff28'],[.026,'#ffffff00'],[.95,'#00000000'],[1,'#00000025']],true);
+  if(tall){
+   const rotated=logo&&logo.width>logo.height*1.22&&h>1.6*w;
+   mark(w*.5,h*.53,rotated?h*.55:w*.83,rotated?w*.79:h*.45,rotated?(flip?Math.PI/2:-Math.PI/2):0);
+   if(h>2.6*w)mark(w*.5,h*.87,w*.56,h*.15)
+  }else if(band){
+   mark(w*.5,h*.5,w*.62,h*.81);
+   if(w>9*h){mark(w*.105,h*.5,h*1.6,h*.75);mark(w*.895,h*.5,h*1.6,h*.75)}
+  }else mark(w/2,h*.5,w*.84,h*.84);
   rect(0,0,w,.054,'#f1ce9a');rect(0,.054,w,.055,'#ffffff6c');rect(0,h-.075,w,.075,'#130e134f');
   c.restore()
  }
@@ -2281,7 +2378,7 @@ function drawFixtureCanvas(build,p,v,brand,editing=false){
   build.classList.remove('side-mode');build.style.width=W*scale+'px';build.style.height=H*scale+'px';
  }else cvs.dataset.surface=v;
  build.replaceChildren(cvs);
- const jobs=[],files=new Set([artPath('mark-'+brand)]),art=new Map();
+ const jobs=[],files=new Set(brand==='none'?[]:[artPath('mark-'+brand)]),art=new Map();
  function hit(x,y,w,h,label,css,fn){
   const el=document.createElement('button');el.className='hit '+css;el.title=label;el.setAttribute('aria-label',label);
   el.style.cssText='left:'+x/W*100+'%;top:'+y/H*100+'%;width:'+w/W*100+'%;height:'+h/H*100+'%';
@@ -2350,6 +2447,7 @@ function validFixture(f,rows,legacy=false){
  if(f==null)return true;
  const range=(n,a,b)=>Number.isFinite(n)&&n>=a&&n<=b;
  const whole=(n,max)=>Number.isInteger(n)&&range(n,1,max);
+ if(f.color!=null&&!validColor(f.color))return false;
  if(!['shelved','stacker'].includes(f.type)||!Object.hasOwn(marks,f.brand)||typeof f.bottom!=='boolean'||!Array.isArray(f.shelves)||f.shelves.length>12||(!f.bottom&&!f.shelves.length))return false;
  const zone=n=>n===0?f.bottom:whole(n,f.shelves.length);
  return zone(f.zone)&&['W','D','H'].every(k=>f[k]===null||range(f[k],1,480))&&f.shelves.every(s=>s&&range(s.gap,0,48)&&(s.y===null||range(s.y,0,480)))&&rows.every(s=>{
@@ -2365,7 +2463,11 @@ function installShippers(){
  optList($('fixBrand'),Object.entries(marks),'pepsi');
  optList($('shelves'),Array.from({length:13},(_,i)=>[i,i]),5);
  $('displayType').onchange=e=>switchDisplay(e.target.value);
- $('fixBrand').onchange=e=>{fixture.brand=e.target.value;render()};
+ installFinish();
+ $('fixBrand').onchange=e=>{
+  fixture.color=fixtureColor(fixture);
+  fixture.brand=e.target.value;syncFinish();render()
+ };
  $('fixZone').onchange=e=>pickZone(+e.target.value);
  $('shelves').onchange=e=>changeStructure(+e.target.value,fixture.bottom);
  $('bottomArea').onchange=e=>changeStructure(fixture.shelves.length,e.target.checked);
@@ -2388,6 +2490,7 @@ function installShippers(){
 }
 
 function sizesFor(category){
+ if(category==="Snacks"&&!fixture)return [];
  if(!category||category==='Isotonic'&&!isotonicBrand)return [];
  const keys=new Set(groupsByCategory[category].filter(g=>category!=="Isotonic"||g.name===isotonicBrand).flatMap(g=>g.keys).filter(k=>PACKS[k]?.ids.length));
  return sizeGroups[category].map(([title,...members])=>[title,...members.filter(k=>keys.has(k))]).filter(row=>row.length>1);
@@ -2434,7 +2537,7 @@ function browse(category,row){
 }
 function chooseCatalog(category){
  if(category===activeCatalog)return;
- isotonicBrand='';browse(category)
+ isotonicBrand='';browse(category,category==='Snacks'?sizesFor(category)[0]:undefined)
 }
 function beginProduct(){
  if(frozen(stacks[selectedIndex])){selectedIndex=-1;priorTarget=freshRow=null}
@@ -2511,9 +2614,9 @@ function productName(p,key){
 }
 function fullName(id,key){
  const p=items.get(id),group=brandOf.get(id);
- return group.category==="CSD"?productName(p,key):group.name+" "+p.name;
+ return (group.category==="CSD"||key==="bag")?productName(p,key):group.name+" "+p.name;
 }
-function allowed(id,key){return !!PACKS[key]?.ids.includes(id)}
+function allowed(id,key){return (key!=="bag"||!!fixture)&&!!PACKS[key]?.ids.includes(id)}
 function asset(id,o,key="12"){
  if(key==="g20")return artPath("single-"+id);
  if(key==="s20")return artPath("soda-"+id);
@@ -2563,6 +2666,9 @@ for(const [category,groups] of Object.entries(groupsByCategory)){
    const priority=PRIORITY_FLAVORS[group.name]||[];
    const rank=p=>priority.includes(p.id)?priority.indexOf(p.id):999;
    group.members=PRODUCTS.filter(group.matches).sort((a,b)=>rank(a)-rank(b));
+  }else if(category==="Snacks"){
+   // Each snack brand owns a single SKU in the shared bag size.
+   group.members=snackItems.filter(p=>p.brand===group.name);
   }else if(group.name==="Gatorade"){
    group.members=GATORADE_PRODUCTS;
   }else{
@@ -2655,7 +2761,7 @@ function updateCatalog(){
     first??=p;thumbnail(b.firstChild,p.id,key,"long");
    }
    section.hidden=!first;
-   if(first){found=true;thumbnail(section.querySelector("summary .sample"),first.id,key,"short")}
+   if(first){found=true;thumbnail(section.querySelector("summary .sample"),first.id,key,key==='bag'?'long':'short')}
 
  }
  $("noResults").hidden=found;
@@ -3386,7 +3492,7 @@ const closedCarton=k=>k==='12'||k==='24'||k==='alaniBox'||k==='mini10';
 const surfaceProfiles={
  propel6:{},
  alaniBox:{}, mini10:{},
- '12':{}, '24':{legacy:true}, '6pk':{shell:[2,2]}, '2l':{shell:[4,2]}, s20:{}
+ '12':{}, '24':{legacy:true}, '6pk':{shell:[2,2]}, '2l':{shell:[4,2]}, s20:{}, bag:{}
 };
 // Physical counts for a single retail unit and a complete shipping layer.
 // Radius samples follow the silhouette at 4% height intervals.
@@ -4243,7 +4349,42 @@ function projectSpace(view,detail,camera=null){
   g.fillStyle=edge;g.fillRect(0,0,720,558);return c
  }
 
+ // Flexible bags taper to a seam. Share one projected bag per orientation
+ // instead of rendering a horizontal carton lid over the crimp.
+ function snackBag(s,id,x,z,y,w,d,h,rot){
+  if(overhead)return plane(x,z,y+h,w,d,top(s,id,rot,false,w,d));
+  const turned=rot%2,bw=turned?d:w,bd=turned?w:d;
+  const C=turned?Math.abs(sn):cs,S=turned?-(left?-1:1)*cs:sn;
+  const W=C*bw+Math.abs(S)*bd,H=h*vert+(Math.abs(S)*bw+C*bd)*lift;
+  const sprite=cached(['snack',id,w,d,h,turned].join('/'),async()=>{
+   const [bag,edge]=await Promise.all(['long','short'].map(dir=>shipImage(asset(id,dir,'bag')).ready));
+   if(!bag.naturalWidth||!edge.naturalWidth)throw Error('Missing chip bag artwork');
+   const scale=Math.min(6,Math.max(detail*1.5,2)),cv=surfaceCanvas(W*scale,H*scale),g=cv.getContext('2d');
+   const sx=cv.width/W,sy=cv.height/H;
+   const step=Math.min(200,Math.ceil(h*scale));
+   const width=t=>1-(id==='lays-classic'?.146:.089)*Math.min(1,t*5,(1-t)*5);
+   const depth=t=>Math.sqrt(Math.max(0,1-Math.pow(2*t-1,4)));
+   // Each band follows the taper of the photographed front and edge.
+   for(let i=0;i<step;i++){
+    const t=(i+.5)/step,v=H/2+h*vert*(t-.5),a=width(t),b=depth(t);
+    function strip(im,du,dv,u0,v0){
+     g.setTransform(du*sx,dv*sy,0,1,(W/2+u0-du/2)*sx,(v+v0-dv/2)*sy);
+     const rise=h*vert*sy/step;
+     g.drawImage(im,0,i*im.height/step,im.width,im.height/step,0,-rise/2-.72,1,rise+1.44)
+    }
+    if(Math.abs(S)>.001){
+     const sign=S>0?1:-1;
+     strip(edge,Math.abs(S)*bd,-sign*C*bd*lift,sign*C*bw*a*.475,Math.abs(S)*bw*a*lift*.475)
+    }
+    if(C>.001)strip(bag,C*bw,S*bw*lift,-S*bd*b*.47,C*bd*lift*b*.47)
+   }
+   return cv
+  });
+  const [u,v]=point([x+w/2,z+d/2,y+h/2]);
+  queue.push(c=>c.drawImage(sprite.img,u-W/2,v-H/2,W,H))
+ }
  function box(s,id,x,z,y,w,d,h,rot,standard,last,contact,hideFront=false,hideSide=false){
+  if(s.packageType==='bag')return snackBag(s,id,x,z,y,w,d,h,rot);
   if(teaPacks[s.packageType])return teaUnit(s,id,x,z,y,w,d,h,rot,standard,last);
   if(s.packageType==='poppi4')return poppiCarton(s,id,x,z,y,w,d,h,rot,standard,last);
   if(hydration[s.packageType]||cans[s.packageType])return roundPack(s,id,x,z,y,w,d,h,rot,standard);
@@ -4361,7 +4502,7 @@ function projectSpace(view,detail,camera=null){
  function fixtureSpace(l){
   const p=l.plan,brand=l.s.fixture.brand,turn=(directions.indexOf(l.s.facing)+(rear?2:0))%4;
   const {wall,base,sign,outer,maxD,rise}=p,U=outer+wall*2,V=maxD+wall*2,F=rise+base,H=F+sign;
-  const [main,deep]=inks[brand],L=(outer-p.w)/2,R=U-L,B=p.d+wall*2,T=p.h+base;
+  const [main,deep]=fixtureInks(p.color),L=(outer-p.w)/2,R=U-L,B=p.d+wall*2,T=p.h+base;
   function loc(u,v,y){
    const [dx,dz]=[[u,v],[V-v,u],[U-u,V-v],[v,U-u]][turn];
    return [l.x+dx*px,l.z+dz*px,y*px]
@@ -4372,7 +4513,7 @@ function projectSpace(view,detail,camera=null){
    if(!surfaces[view]){
     const side=['left','right'].includes(view),size=side?V:U;
     surfaces[view]=cached('wall:'+loads.size,async()=>{
-     await shipImage(artPath('mark-'+brand)).ready;
+     if(brand!=='none')await shipImage(artPath('mark-'+brand)).ready;
      const scale=Math.min(24,3500/H,2500/size);
      const panel=surfaceCanvas(size*scale,H*scale),g=panel.getContext('2d');
      g.scale(panel.width/size,panel.height/H);paintFixture(g,p,view,brand,[]);return panel
@@ -5659,24 +5800,34 @@ function caseTotals(rows){
  }
  // Standard Gatorade 8pk rows count packs. Fixture placements count bottles.
  // Combine in a single unit before rounding the combined quantity per SKU.
- if(embedded.length)for(const [sku,entry] of shipTotals(embedded).totals){
+ const extras=shipTotals(embedded);
+ for(const [sku,entry] of extras.totals){
   const prior=totals.get(sku);
   if(prior)entry.units+=prior.units*(entry.key==='8'?8:1);
   totals.set(sku,entry)
  }
  let total=0;
  for(const item of totals.values()){item.cases=Math.ceil(item.units/(item.per||PACKS[item.key].unitsPerCase));total+=item.cases}
- return {totals,total};
+ return {totals,total,bags:extras.bags,bagCount:extras.bagCount};
 }
 function renderCounts(){
- const {totals,total}=caseTotals(stacks);
+ const {totals,total,bags,bagCount}=caseTotals(stacks);
  let html="<b>Case count</b>";
  for(const p of items.values())for(const key of new Set([...brandOf.get(p.id).keys,'s20','g20'])){
    const row=totals.get(key+"|"+p.id);if(!row)continue;
    const pkg=PACKS[key]||singles[key];
    html+='<div class="countrow" data-sku="'+key+'|'+p.id+'"><span><i style="background:'+p.color+'"></i><span class="itemText">'+fullName(p.id,key)+'<small>'+pkg.label+' · '+row.units+(key==='2l'||key==='g28'||is20(key)||(row.per&&key==='8')?' bottles':key==='alani12'||key==='poppi12'?' cans':key==='propel6'?(row.units===1?' six-pack':' six-packs'):key==='alaniBox'?(row.units===1?' box':' boxes'):key==='poppi4'?(row.units===1?' four-pack box':' four-pack boxes'):' retail unit'+(row.units===1?'':'s'))+'</small></span></span><b>'+row.cases+'</b></div>';
  }
- $("counts").innerHTML=html+'<div class="countrow"><b>Total cases</b><b id="grandCases">'+total+'</b></div>';
+ html+='<div class="countrow"><b>Total cases</b><b id="grandCases">'+total+'</b></div>';
+ if(bagCount){
+  html+='<b class="snackHeading">Snacks</b>';
+  for(const [id,n] of bags){
+   const p=items.get(id);
+   html+='<div class="countrow" data-sku="bag|'+id+'"><span><i style="background:'+p.color+'"></i><span class="itemText">'+p.name+'<small>8 oz · '+(n===1?'bag':'bags')+'</small></span></span><b>'+n+'</b></div>'
+  }
+  html+='<div class="countrow"><b>Total bags</b><b id="grandBags">'+bagCount+'</b></div>'
+ }
+ $("counts").innerHTML=html;
 }
 $("mixedEnabled").onchange=()=>{
  const on=$('mixedEnabled').checked;
