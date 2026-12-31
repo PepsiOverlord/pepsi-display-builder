@@ -6,8 +6,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Display Builder">
-<meta name="app-build" content="59">
-<link rel="manifest" href="manifest.webmanifest?v=59">
+<meta name="app-build" content="61">
+<link rel="manifest" href="manifest.webmanifest?v=61">
 <title>Display Builder — Product Catalog</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#eef1f5;color:#111}
@@ -433,7 +433,7 @@ body.free .stack,body.free #build [data-stack-index]{touch-action:none!important
 @media(max-width:400px){.top #updateCheck{padding:3px 4px;min-height:34px}.brand{letter-spacing:-.5px;gap:4px}.top #updateCheck svg{display:none}#updateNote{flex-wrap:wrap}}
 @media(max-width:350px){.top .globe{display:none}}
 </style></head>
-<body><header class="top"><div class="brand"><span class="globe"></span><b>Display Builder</b><button id="updateCheck" type="button" title="Check for Updates" aria-label="Check for Updates"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg>v59<span>· Check for Updates</span></button></div><div class="tools"><button id="libraryBtn" title="Display Library" aria-label="Display Library"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6V4h7l2 3h9v13H3Z"/></svg>Display Library</button><button id="storePreviewBtn" title="Store Preview" aria-label="Store Preview"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 17l6-6 5 5 3-3 4 4 M15 8h1"/></svg>Store Preview</button><button id="exportBtn" title="Preview Display" aria-label="Preview Display"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 14v7h16v-7"/></svg>Preview Display</button></div></header><div class="app">
+<body><header class="top"><div class="brand"><span class="globe"></span><b>Display Builder</b><button id="updateCheck" type="button" title="Check for Updates" aria-label="Check for Updates"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg>v61<span>· Check for Updates</span></button></div><div class="tools"><button id="libraryBtn" title="Display Library" aria-label="Display Library"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6V4h7l2 3h9v13H3Z"/></svg>Display Library</button><button id="storePreviewBtn" title="Store Preview" aria-label="Store Preview"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 17l6-6 5 5 3-3 4 4 M15 8h1"/></svg>Store Preview</button><button id="exportBtn" title="Preview Display" aria-label="Preview Display"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 14v7h16v-7"/></svg>Preview Display</button></div></header><div class="app">
 <aside class="left"><h2>Products</h2><div class="catalog-tabs"><button type="button" id="sodaTab" class="catalog-tab" aria-pressed="false">CSD</button><button type="button" id="gatoradeTab" class="catalog-tab" aria-pressed="false">Isotonic</button><button type="button" class="catalog-tab" id="teaTab" aria-pressed="false">Tea</button><button class="catalog-tab" id="energyTab" type="button" aria-pressed="false">Energy</button><button class="catalog-tab" id="modernTab" type="button" aria-pressed="false">Modern Soda</button></div><div class="segments" id="isotonicBrands" role="group" aria-label="Isotonic brand" hidden></div><div class="segments" id="sizes" hidden role="group" aria-label="Package size"></div><input type="hidden" id="packageType" value=""><label class="search" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6"/></svg><input type="search" id="search" placeholder="Search products" aria-label="Search products"></label><div id="noResults" hidden>No matching products</div><div id="products" class="soda-list"></div></aside>
 <main class="main"><div class="workbar"><div><nav class="views" aria-label="Display angle"><button id="frontBtn" class="active">Front</button><button id="centerBtn" title="Edit only the products between Front and Backside">Center</button><button id="backBtn">Backside</button><button id="leftBtn">Left</button><button id="rightBtn">Right</button><button class="angle" id="overheadBtn">Overhead</button><button class="angle" id="elevatedBtn">Elevated Front</button><button class="angle" id="isoBtn">Isometric Front</button><button class="angle" id="isoBackBtn">Isometric Backside</button></nav><div class="shipActions"><button class="action" id="addBtn">+ Add Product</button><button class="action" id="addShipBtn">+ Add Shipper</button></div></div>
 <div id="shipEditBar" hidden><span id="shipEditTitle"></span><button class="action" id="shipCancel">Cancel</button><button class="action primary" id="shipApply">Apply to display</button></div>
@@ -649,6 +649,9 @@ const PRODUCTS=[
 {id:"mtn-dew-zero",name:"Mtn Dew Zero Sugar",color:"#111"},
 {id:"mtn-dew-baja-blast",name:"Mtn Dew Baja Blast",color:"#16b9b4"},
 {id:"mtn-dew-cabo",name:"Mountain Dew Baja Cabo Citrus",color:"#ed8725"},
+ // Baja Berry Sol LTOs stay in the Mountain Dew brand list.
+ {id:"mtn-dew-baja-berry-sol",name:"Mountain Dew Baja Berry Sol",color:"#e0075b"},
+ {id:"mtn-dew-zero-baja-berry-sol",name:"Mountain Dew Baja Berry Sol Zero Sugar",color:"#20151d"},
 {id:"mtn-dew-code-red",name:"Mtn Dew Code Red",color:"#e3132b"},
 {id:"dr-pepper",name:"Dr Pepper",color:"#a31327"},{id:"diet-dr-pepper",name:"Diet Dr Pepper",color:"#ddd"},
 {id:"dr-pepper-zero",name:"Dr Pepper Zero Sugar",color:"#111"},
@@ -664,6 +667,8 @@ const PRODUCTS=[
  {id:"dr-pepper-zero-blackberry",name:"Dr Pepper Blackberry Zero Sugar",color:"#41134d"},
  {id:"dr-pepper-strawberries-&-cream",name:"Dr Pepper Strawberries & Cream",color:"#dd7f9c"},
  {id:"dr-pepper-zero-strawberries-&-cream",name:"Dr Pepper Zero Strawberries & Cream",color:"#b88d9d"},
+ {id:"dr-pepper-ice-cream-float",name:"Dr Pepper Ice Cream Float",color:"#881229"},
+ {id:"dr-pepper-zero-ice-cream-float",name:"Dr Pepper Ice Cream Float Zero Sugar",color:"#402017"},
  {id:"coke",name:"Coca-Cola",color:"#e41d2d"},
  {id:"mug",name:"Mug Root Beer",color:"#a05b22"},
  {id:"mug-zero",name:"Mug Zero Sugar",color:"#29201c"},
@@ -861,6 +866,8 @@ const PACKS={
    "dr-pepper-zero-cherry",
    "dr-pepper-zero-cream-soda",
    "dr-pepper-zero-strawberries-&-cream",
+   "dr-pepper-ice-cream-float",
+   "dr-pepper-zero-ice-cream-float",
    "mtn-dew",
    "mtn-dew-baja-blast",
    "mtn-dew-code-red",
@@ -868,6 +875,8 @@ const PACKS={
    "mtn-dew-voltage",
    "mtn-dew-zero",
    "mtn-dew-zero-baja-blast",
+   "mtn-dew-baja-berry-sol",
+   "mtn-dew-zero-baja-berry-sol",
    "mtn-dew-zero-code-red",
    "pepsi",
    "pepsi-real-sugar",
@@ -1853,7 +1862,9 @@ const singles={
  s20:{...single20,inches:[2.8,2.8,9.35],ids:[
   'pepsi','diet-pepsi','pepsi-zero','pepsi-wild-cherry','pepsi-zero-wild-cherry',
   'mtn-dew','diet-mtn-dew','mtn-dew-zero','mtn-dew-code-red','mtn-dew-baja-blast','mtn-dew-zero-baja-blast','mtn-dew-cabo',
+  'mtn-dew-baja-berry-sol','mtn-dew-zero-baja-berry-sol',
   'dr-pepper','diet-dr-pepper','dr-pepper-zero','dr-pepper-cherry','dr-pepper-cream-soda','dr-pepper-strawberries-&-cream','dr-pepper-blackberry',
+  'dr-pepper-ice-cream-float','dr-pepper-zero-ice-cream-float',
   'mug','pepsi-lto','mtn-dew-lto','dr-pepper-lto']},
  g20:{...single20,ids:['cool-blue','glacier-freeze','fruit-punch','lemon-lime','orange','zero-glacier-freeze']}
 };
